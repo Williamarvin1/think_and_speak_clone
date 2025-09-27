@@ -1,0 +1,187 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.filterList {
+  @apply flex flex-wrap items-center gap-4;
+
+  :global(.mobile) &,
+  :global(.tablet) & {
+    // @apply flex-col;
+  }
+
+  :global(.tablet) & {
+    @apply gap-2;
+  }
+  :global(.mobile) & {
+    @apply gap-1;
+  }
+}
+
+.filterItem {
+  padding: 12px 32px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  color: $color-neutral-900;
+  background-color: #ffffff;
+  border: 1px solid $color-neutral-400;
+  border-radius: 32px;
+  box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.15);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  :global(.mobile) &,
+  :global(.tablet) & {
+    // @apply w-full;
+  }
+
+  :global(.tablet) & {
+    padding: 12px 24px;
+  }
+
+  :global(.mobile) & {
+    padding: 8px 12px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+.filterItemLayout {
+  @apply flex items-center gap-2;
+
+  :global(.mobile) & {
+    @apply gap-1;
+  }
+}
+
+.filterIcon {
+  width: 32px;
+  height: 32px;
+
+  :global(.mobile) & {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.filterTitle {
+  :global(.mobile) &,
+  :global(.tablet) & {
+    @apply flex-1;
+  }
+}
+
+.filterDropdownIcon {
+  transition: all 0.2s ease-in-out;
+}
+
+.dropdownContent {
+  min-width: 320px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.16);
+}
+.dropdownContentMain {
+  padding: 16px 32px 0;
+
+  & :global(.ant-form-item):last-child {
+    margin-bottom: 0;
+  }
+
+  &:last-child {
+    padding-bottom: 16px;
+  }
+}
+.dropdownContentFooter {
+  border-top: 1px solid $color-neutral-300;
+  padding: 12px 32px 16px;
+
+  button {
+    min-height: 42px;
+    padding: 0;
+  }
+}
+.dropdownContentTitle {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: $color-neutral-800;
+}
+.dropdownCheckboxGroupWrapper {
+  & :global(.ant-checkbox-group) {
+    display: block;
+  }
+}
+.dropdownCheckboxItemWrapper {
+  height: 32px;
+  display: flex;
+  align-items: center;
+
+  & :global(.ant-checkbox-inner) {
+    width: 20px;
+    height: 20px;
+  }
+
+  & :global(.ant-checkbox-checked) {
+    & :global(.ant-checkbox-inner) {
+      background-color: $color-primary-500;
+      border-color: $color-primary-500;
+    }
+  }
+
+  & :global(.ant-checkbox-wrapper) {
+    & > span:last-child {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 28px;
+      color: $color-neutral-800;
+    }
+  }
+}
+.dropdownRadioGroupWrapper {
+}
+.dropdownRadioItemWrapper {
+  height: 32px;
+  display: flex;
+  align-items: center;
+
+  & :global(.ant-radio-inner) {
+    width: 20px;
+    height: 20px;
+  }
+
+  & :global(.ant-radio-checked) {
+    & :global(.ant-radio-inner) {
+      background-color: $color-primary-500;
+      border-color: $color-primary-500;
+    }
+  }
+
+  & :global(.ant-radio-wrapper) {
+    & > span:last-child {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 28px;
+      color: $color-neutral-800;
+    }
+  }
+}
+
+.dropdownCheckboxGroupWrapper {
+  & :global(.ant-tree-checkbox .ant-tree-checkbox-inner) {
+    width: 20px;
+    height: 20px;
+  }
+
+  & :global(.ant-tree-checkbox-checked .ant-tree-checkbox-inner) {
+    background-color: $color-primary-500;
+    border-color: $color-primary-500;
+  }
+
+  & :global(.ant-tree-title) {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+    color: $color-neutral-800;
+  }
+}

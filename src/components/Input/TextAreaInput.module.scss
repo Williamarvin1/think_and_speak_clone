@@ -1,0 +1,13 @@
+@forward '/src/styles/theme/color.module';
+@forward './Input.module';
+
+.textAreaInput {
+  min-height: 50px;
+  padding: 5px;
+  border: 1px solid $input-border;
+  border-radius: 2px;
+  margin: 0;
+  background: $input-background;
+  color: $input-color;
+  resize: vertical;
+}

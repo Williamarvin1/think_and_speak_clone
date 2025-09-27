@@ -1,0 +1,433 @@
+.root {
+  @apply relative w-full h-full overflow-hidden;
+}
+
+.headerWrapper {
+  @apply absolute top-0 left-0 right-[16px] pl-5 pt-5;
+  -webkit-backdrop-filter: blur(3px) saturate(150%);
+  backdrop-filter: blur(3px) saturate(150%);
+  background: rgba(255, 255, 255, 0.2);
+
+  :global(.mobile) & {
+    @apply right-2 pl-3 pt-3;
+  }
+}
+.header {
+  @apply font-semibold text-[24px] leading-none overflow-hidden whitespace-nowrap text-ellipsis
+        text-[#3695E5];
+
+  :global(.mobile) & {
+    @apply text-[18px] leading-[24px];
+  }
+}
+
+.main {
+  @apply w-full h-full overflow-auto pt-[64px];
+
+  :global(.mobile) & {
+    @apply pt-[48px];
+  }
+
+  .showingFooter & {
+    @apply pb-[90px];
+
+    :global(.mobile) & {
+      @apply pb-[82px];
+    }
+  }
+}
+
+.footer {
+  @apply absolute bottom-5 left-0 right-0 h-0;
+}
+
+.markButtonGroup {
+  @apply absolute bottom-0 left-0 right-0
+        flex justify-center items-center gap-2;
+
+  button {
+    @apply min-w-[216px];
+  }
+
+  :global(.mobile) & {
+    @apply flex-col left-6 right-6;
+
+    button {
+      @apply min-w-0 w-full;
+    }
+  }
+}
+
+.practice {
+  @apply w-full h-full overflow-hidden flex flex-col;
+
+  > * {
+    @apply flex-none;
+  }
+  > .practiceMain {
+    @apply flex-auto overflow-hidden;
+  }
+}
+
+.practiceHeading {
+  @apply px-8
+          flex flex-col gap-8;
+
+  :global(.mobile) & {
+    @apply px-3;
+  }
+}
+.practiceMain {
+  @apply flex flex-col;
+}
+
+.questionWrapper {
+  @apply rounded-[32px] p-3;
+  background: linear-gradient(89.6deg, #53a7ee 20.41%, #61c7ff 100.85%);
+
+  :global(.mobile) & {
+    @apply p-2 rounded-[24px];
+  }
+}
+.question {
+  @apply flex flex-col gap-2 py-3 px-6
+        bg-[#F1FBFF] rounded-[28px];
+  box-shadow: 0px 4px 0px 0px #0000001a;
+
+  :global(.mobile) & {
+    @apply gap-2 py-2 px-3 rounded-[16px];
+  }
+}
+.questionNumber {
+  @apply font-semibold text-[14px] leading-[22px]
+        text-[#3695E5];
+
+  :global(.mobile) & {
+    @apply text-[12px] leading-[15px];
+  }
+}
+.questionTitle {
+  @apply font-semibold text-[24px] leading-[32px]
+        text-[#262626];
+
+  :global(.mobile) & {
+    @apply text-[15px] leading-[20px];
+  }
+}
+
+.helperWrapper {
+  @apply flex;
+
+  :global(.mobile) & {
+    // @apply mt-6;
+  }
+}
+.helper {
+  @apply min-w-0 mt-1
+        font-normal text-[16px] leading-[24px] text-center
+        text-[#444] rounded-[24px];
+  // @apply bg-[#6EDCC226];
+  // min-width: 320px;
+
+  :global(.mobile) & {
+    @apply min-w-0 text-[12px] leading-[20px];
+  }
+}
+
+.mc {
+  @apply w-full h-full overflow-auto py-6 px-10
+        flex flex-col gap-4;
+
+  :global(.mobile) & {
+    @apply py-4 px-3;
+  }
+
+  .options {
+    @apply px-8 flex flex-col gap-4;
+
+    :global(.mobile) & {
+      @apply p-0;
+    }
+  }
+  .option {
+    @apply px-6 py-3
+          flex gap-4 items-center
+          font-semibold text-[18px] leading-[26px] whitespace-normal break-words
+          text-[#262626] rounded-[16px];
+    background: #ebf9ff;
+    box-shadow: 0px 4px 4px 0px #00000014;
+    transition: all 0.2s ease-out;
+
+    :global(.mobile) & {
+      @apply p-3 gap-2 text-[14px] leading-[18px];
+    }
+
+    > * {
+      @apply flex-none;
+    }
+    > .optionLabel {
+      @apply flex-auto;
+    }
+
+    &:not(.selectable) {
+      @apply cursor-default pointer-events-none;
+    }
+    &.selectable {
+      @apply cursor-pointer;
+
+      &:not(.selected):hover {
+        @apply bg-[#D6F0FF];
+        box-shadow: 0px 6px 8px 0px #0000001a;
+      }
+      &:not(.selected):active {
+        @apply bg-[#BDE7FF];
+        box-shadow: 0px 2px 4px 0px #0000001a;
+        transform: translateY(2px);
+      }
+    }
+
+    &.selected {
+      @apply bg-[#BDE7FF];
+      box-shadow: 0px 4px 4px 0px #00000014;
+    }
+    &.correct {
+      @apply text-white;
+      background: linear-gradient(90deg, #3695e5 0%, #39b9ff 100%);
+
+      .optionNumber {
+        @apply text-[#3695E5] bg-white;
+      }
+    }
+    &.incorrect {
+      @apply text-white;
+      background: linear-gradient(90deg, #ff7077 0%, #ff7575 100%);
+
+      .optionNumber {
+        @apply text-[#F26E6E] bg-white;
+      }
+    }
+  }
+  .optionNumber {
+    @apply w-[32px] h-[32px] flex justify-center items-center
+          text-[#000000A6] bg-[#C1DEF7] rounded-full;
+    box-shadow: 0.73px 1.45px 0px 0px #00000033;
+    transition: all 0.2s ease-out;
+
+    :global(.mobile) & {
+      @apply w-[24px] h-[24px];
+    }
+  }
+  .optionLabel {
+    @apply relative top-[1px];
+    transition: all 0.2s ease-out;
+  }
+}
+
+.summary {
+  @apply relative w-full h-full overflow-hidden rounded-[40px];
+
+  :global(.mobile) & {
+    @apply rounded-[32px];
+  }
+
+  > .bgLayer {
+    @apply absolute top-0 left-0 w-full h-full overflow-hidden;
+    background: linear-gradient(175.95deg, #d1ffee 3.31%, #cbe7ff 70.33%);
+
+    img {
+      @apply w-full object-contain object-top;
+    }
+  }
+  > .contentLayer {
+    @apply absolute top-0 left-0 w-full h-full overflow-hidden flex flex-col;
+
+    :global(.mobile) & {
+      @apply overflow-x-hidden overflow-y-auto;
+
+      > .contentMain {
+        @apply flex-none;
+      }
+    }
+
+    > * {
+      @apply flex-none;
+    }
+    > .contentMain {
+      @apply flex-auto;
+    }
+  }
+}
+
+.contentHeading {
+  @apply flex flex-col gap-10 py-10;
+
+  :global(.mobile) & {
+    @apply gap-6 py-6;
+  }
+}
+.contentMain {
+  @apply px-10 pb-[90px] overflow-hidden;
+
+  :global(.mobile) & {
+    @apply px-3 pb-[132px];
+  }
+}
+.contentTrailing {
+  @apply absolute bottom-5 left-0 right-0 h-0;
+}
+
+.summaryTitle {
+  @apply font-bold text-[32px] leading-[40px] text-[#262626] text-center;
+
+  :global(.mobile) & {
+    @apply text-[24px] leading-[30px];
+  }
+}
+.scoreAndMascot {
+  @apply flex justify-center items-center gap-9;
+
+  :global(.mobile) & {
+    @apply flex-col gap-6;
+  }
+  :global(.tablet) & {
+    @apply gap-6;
+  }
+}
+.progressWrapper {
+  @apply relative w-[160px] h-[160px] bg-white rounded-full;
+
+  :global(.mobile) & {
+    @apply w-[144px] h-[144px];
+  }
+}
+.progressText {
+  @apply absolute top-1/2 left-1/2
+        flex flex-col items-center;
+  transform: translate(-50%, -50%);
+
+  .value {
+    @apply h-[56px] font-semibold text-[48px] leading-[56px] text-[#3695E5];
+  }
+  .unit {
+    @apply text-[20px];
+  }
+  .label {
+    @apply font-medium text-[16px] leading-none text-[#3695E5];
+  }
+}
+
+.mascot {
+  @apply flex;
+
+  :global(.mobile) & {
+    @apply relative left-3;
+  }
+}
+.mascotImage {
+  @apply relative w-[136px] h-[150px];
+
+  :global(.tablet) &,
+  :global(.mobile) & {
+    @apply w-[110px] h-[125px];
+  }
+
+  img {
+    @apply absolute top-[48px] -left-[24px] w-full h-full object-contain;
+
+    :global(.mobile) & {
+      @apply top-[28px] -left-[20px];
+    }
+  }
+}
+.mascotWords {
+  @apply relative w-[288px] h-[120px];
+
+  :global(.tablet) &,
+  :global(.mobile) & {
+    @apply w-[240px] h-[100px];
+  }
+
+  img {
+    @apply absolute top-0 left-0 w-full h-full object-contain;
+  }
+
+  .mascotWordsText {
+    @apply absolute top-0 left-0 pb-[24px] w-full h-full flex justify-center items-center flex-col;
+
+    :global(.mobile) & {
+      @apply pb-[12px];
+    }
+    :global(.tablet) & {
+      @apply pb-[16px];
+    }
+  }
+  .mascotWordsTextTitle {
+    @apply font-semibold text-[20px] leading-[30px] text-[#444];
+
+    :global(.mobile) & {
+      @apply text-[16px] leading-[24px];
+    }
+    :global(.tablet) & {
+      @apply text-[18px] leading-[24px];
+    }
+  }
+  .mascotWordsTextEncourage {
+    @apply font-bold text-[24px] leading-[30px] text-[#31D08E];
+
+    :global(.tablet) &,
+    :global(.mobile) & {
+      @apply text-[20px] leading-[28px];
+    }
+  }
+}
+
+.questionResultListWrapper {
+  @apply w-full h-full overflow-hidden
+        bg-white rounded-[32px];
+}
+.questionResultList {
+  @apply w-full h-full overflow-auto px-8 py-4 flex flex-col gap-2;
+  border: 1px solid #e1ebf4;
+  box-shadow: 0px 4px 24px 0px #0000000d;
+}
+.questionResultItem {
+  @apply flex flex-col py-1 whitespace-normal break-words;
+  border-bottom: 1px solid #e1ebf4;
+
+  &.correct {
+    .questionResult {
+      @apply text-[#3695E5];
+    }
+  }
+  &.incorrect {
+    .questionResult {
+      @apply text-[#F26E6E];
+    }
+  }
+}
+.questionResultHeading {
+  @apply flex items-center gap-1;
+
+  > * {
+    @apply flex-none;
+  }
+}
+.questionResultNumber {
+  @apply flex-auto
+        text-[14px] leading-[22px] text-[#666];
+}
+.questionResult {
+  @apply flex items-center gap-2;
+}
+.questionResultIcon {
+  @apply text-[14px];
+}
+.questionResultLabel {
+  @apply font-semibold text-[16px] leading-[24px];
+}
+
+.questionResultMain {
+}
+.questionResultTitle {
+  @apply font-semibold text-[18px] leading-[26px] text-[#262626];
+}

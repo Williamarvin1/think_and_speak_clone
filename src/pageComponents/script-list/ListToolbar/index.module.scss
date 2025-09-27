@@ -1,0 +1,20 @@
+.listControl {
+}
+
+.listFilterTagsAndSort {
+  @apply flex gap-4;
+
+  :global(.mobile) &,
+  :global(.tablet) & {
+    @apply flex-col gap-3;
+  }
+}
+
+.listFilterFormAndAction {
+  @apply flex gap-4;
+
+  :global(.mobile) &,
+  :global(.tablet) & {
+    @apply flex-col gap-3;
+  }
+}

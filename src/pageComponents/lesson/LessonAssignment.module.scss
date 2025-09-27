@@ -1,0 +1,19 @@
+@use '/src/styles/theme/color.module' as *;
+
+.container {
+  padding: 10px;
+  margin: auto;
+}
+
+.header {
+  display: flex;
+  color: $lesson-title;
+  font-size: 24px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  margin-left: 12px;
+  font-weight: 500;
+}

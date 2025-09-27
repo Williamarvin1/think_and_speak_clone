@@ -1,0 +1,158 @@
+.root {
+  @apply relative w-full h-full overflow-hidden;
+}
+
+.headerWrapper {
+  @apply absolute top-0 left-0 right-[16px] pl-5 pt-5;
+  -webkit-backdrop-filter: blur(3px) saturate(150%);
+  backdrop-filter: blur(3px) saturate(150%);
+  background: rgba(255, 255, 255, 0.2);
+
+  :global(.mobile) & {
+    @apply right-2 pl-3 pt-3;
+  }
+}
+.header {
+  @apply font-semibold text-[24px] leading-none overflow-hidden whitespace-nowrap text-ellipsis
+        text-[#3695E5];
+
+  :global(.mobile) & {
+    @apply text-[18px] leading-[24px];
+  }
+}
+
+.main {
+  @apply w-full h-full overflow-auto pt-[64px];
+
+  :global(.mobile) & {
+    @apply pt-[48px];
+  }
+
+  .showingFooter & {
+    @apply pb-[90px];
+
+    :global(.mobile) & {
+      @apply pb-[132px];
+    }
+  }
+}
+
+.footer {
+  @apply absolute bottom-5 left-0 right-0 h-0;
+}
+
+.markButtonGroup {
+  @apply absolute bottom-0 left-0 right-0
+        flex justify-center items-center gap-2;
+
+  button {
+    @apply min-w-[216px];
+  }
+
+  :global(.mobile) & {
+    @apply flex-col left-6 right-6;
+
+    button {
+      @apply min-w-0 w-full;
+    }
+  }
+}
+
+.contentWrapper {
+  @apply w-full h-full overflow-hidden
+        px-5;
+
+  :global(.mobile) & {
+    @apply px-3;
+  }
+}
+
+.content {
+  @apply w-full h-full overflow-hidden
+        rounded-[32px] p-[10px];
+  background: linear-gradient(89.6deg, #53a7ee 20.41%, #61c7ff 100.85%);
+
+  :global(.mobile) & {
+    @apply rounded-[24px] p-2;
+  }
+
+  > .layout {
+    @apply w-full h-full overflow-hidden
+          flex flex-col gap-4
+          bg-[#F1FBFF] rounded-[28px];
+    box-shadow: 0px 4px 0px 0px #0000001a;
+
+    :global(.mobile) & {
+      @apply rounded-[16px];
+    }
+
+    > * {
+      @apply flex-none;
+    }
+    > .previewWrapper {
+      @apply flex-auto;
+    }
+  }
+}
+
+.previewWrapper {
+  @apply relative overflow-hidden;
+}
+
+.previewer {
+  @apply w-full h-full overflow-auto flex flex-col items-center pt-4;
+
+  :global(.mobile) & {
+    @apply pt-0;
+  }
+}
+
+.pageControls {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  background: #fff;
+  opacity: 0;
+  transform: translate(-50%);
+  transition: opacity ease-in-out 0.2s;
+  box-shadow: 0 30px 40px 0 rgba(16, 36, 94, 0.2);
+  border-radius: 4px;
+  z-index: 2;
+
+  .previewWrapper:hover & {
+    opacity: 1;
+  }
+
+  :global(.mobile) & {
+    opacity: 1;
+  }
+}
+.pageControls span {
+  font: inherit;
+  font-size: 0.8em;
+  padding: 0 0.5em;
+}
+.pageControls button {
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  border: 0;
+  font: inherit;
+  font-size: 0.8em;
+  border-radius: 4px;
+}
+.pageControls button:enabled:hover {
+  cursor: pointer;
+}
+.pageControls button:enabled:hover,
+.pageControls button:enabled:focus {
+  background-color: #e6e6e6;
+}
+.pageControls button:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.pageControls button:last-child {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}

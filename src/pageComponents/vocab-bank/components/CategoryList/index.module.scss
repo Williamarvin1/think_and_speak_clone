@@ -1,0 +1,20 @@
+.list {
+  // @apply h-full overflow-auto;
+
+  :global(.mobile) & {
+  }
+
+  // @apply flex flex-wrap gap-10;
+
+  // :global(.mobile) & {
+  //   @apply grid grid-cols-3 gap-2;
+  // }
+}
+
+.row {
+  @apply flex flex-wrap gap-10;
+
+  :global(.mobile) & {
+    @apply grid grid-cols-3 gap-2;
+  }
+}

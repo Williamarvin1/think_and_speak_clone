@@ -1,0 +1,157 @@
+.userProfile {
+  @apply px-10 py-8
+        font-normal text-[20px] leading-[32px]
+        text-[#595959];
+
+  :global(.mobile) & {
+    @apply px-5 py-4
+          text-[16px] leading-[24px];
+  }
+
+  > .layout {
+    @apply flex flex-col gap-6;
+
+    :global(.mobile) & {
+      @apply flex-row items-center gap-3;
+    }
+
+    > .heading {
+    }
+    > .main {
+      @apply flex flex-col gap-6;
+
+      :global(.mobile) & {
+        @apply flex-auto items-center gap-4;
+      }
+    }
+  }
+}
+
+.textPrimary {
+  @apply font-bold text-[32px] leading-[48px] text-[#222222];
+
+  :global(.mobile) & {
+    @apply text-[20px] leading-[32px];
+  }
+}
+
+.avatar {
+  // @apply ;
+
+  > .layout {
+    @apply flex justify-center;
+
+    > .main {
+      @apply w-[168px] h-[168px];
+
+      :global(.mobile) & {
+        @apply w-[96px] h-[96px];
+      }
+    }
+  }
+
+  .imgWrapper {
+    @apply w-full h-full flex justify-center items-center
+          text-white font-bold text-[48px] leading-[48px] rounded-full;
+    background: linear-gradient(170.63deg, #81d9ff 7.08%, #0a83fc 69.97%);
+    border: 4px solid #f0f0f0;
+
+    :global(.mobile) & {
+      @apply text-[32px] leading-[32px];
+    }
+
+    img {
+      @apply w-full h-full object-cover;
+    }
+  }
+}
+
+.info {
+  // @apply ;
+
+  > .layout {
+    @apply flex flex-col gap-3 text-center;
+
+    :global(.mobile) & {
+      @apply gap-2;
+    }
+  }
+}
+
+.progress {
+  @apply leading-none;
+
+  :global(.ant-progress) {
+  }
+  :global(.ant-progress),
+  :global(.ant-progress .ant-progress-inner),
+  :global(.ant-progress .ant-progress-bg) {
+    height: 20px !important;
+
+    :global(.mobile) & {
+      height: 12px !important;
+    }
+  }
+  :global(.ant-progress .ant-progress-outer) {
+    @apply flex;
+  }
+  :global(.ant-progress .ant-progress-inner) {
+    background: #d9d9d9;
+  }
+  :global(.ant-progress .ant-progress-bg) {
+    background: #3695e5;
+  }
+
+  > .layout {
+    @apply flex items-center gap-4;
+
+    :global(.mobile) & {
+      @apply gap-3;
+    }
+
+    > .heading {
+      @apply font-semibold text-[20px] leading-[32px] text-[#3188D0];
+
+      :global(.mobile) & {
+        @apply text-[14px] leading-[22px];
+      }
+    }
+
+    > .main {
+      @apply flex-auto;
+    }
+  }
+}
+
+.reward {
+  @apply px-3 py-4 
+    text-[#222222] bg-[#fff6e2] rounded-[24px];
+
+  :global(.mobile) & {
+    @apply px-3 py-2;
+  }
+
+  > .layout {
+    @apply flex flex-col gap-4;
+
+    :global(.mobile) & {
+      @apply gap-3;
+    }
+  }
+
+  .item {
+    @apply flex items-center gap-3;
+
+    :global(.mobile) & {
+      // @apply gap-2;
+    }
+
+    .icon {
+      @apply w-[40px] h-[40px];
+
+      :global(.mobile) & {
+        @apply w-[24px] h-[24px];
+      }
+    }
+  }
+}

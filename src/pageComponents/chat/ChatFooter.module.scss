@@ -1,0 +1,44 @@
+.chatFooter {
+  @apply flex;
+  // @apply flex flex-wrap;
+
+  // display: grid;
+  width: 100%;
+  height: 100%;
+  gap: 10px;
+  // grid-template-columns: auto;
+  align-items: center;
+
+  &[data-record='true'] {
+    // grid-template-columns: 1fr auto;
+
+    @apply flex-nowrap;
+
+    & > *:nth-child(1) {
+      @apply flex-auto;
+    }
+    & > *:nth-child(2) {
+      @apply flex-none;
+    }
+  }
+  &[data-done='true'] {
+    // grid-template-columns: repeat(3, 1fr);
+
+    & > * {
+      @apply flex-1;
+    }
+
+    &[data-viewing-result='true'][data-no-next-lesson='true'] {
+      // grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  :global(.mobile) &[data-done='true'],
+  :global(.tablet) &[data-done='true'] {
+    // grid-template-columns: repeat(2, 1fr);
+
+    & > button:nth-child(3):last-child {
+      // grid-column: 1 / -1;
+    }
+  }
+}

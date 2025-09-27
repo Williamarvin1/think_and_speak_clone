@@ -1,0 +1,37 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.textScript {
+  padding: 12px 16px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  color: $color-neutral-800;
+}
+
+.textParagraph {
+  text-indent: 2em;
+
+  &:not(:last-child) {
+    margin-bottom: 16px;
+  }
+}
+
+.textSentence {
+  transition: all 0.2s ease-in-out;
+}
+
+.textRead {
+  @apply text-[#dcdcdc];
+}
+
+.textToRead {
+  @apply bg-white px-2 rounded-[6px];
+
+  + .textToRead {
+    @apply rounded-l-none pl-0;
+  }
+
+  &:has(+ .textToRead) {
+    @apply rounded-r-none pr-0;
+  }
+}

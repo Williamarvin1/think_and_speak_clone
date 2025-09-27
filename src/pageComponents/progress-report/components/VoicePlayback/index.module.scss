@@ -1,0 +1,104 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.root {
+  // padding: 20px 56px;
+  // background-color: #ffffff;
+  // border: 1px solid $color-neutral-400;
+  // border-radius: 16px;
+  // box-shadow:
+  //   0px 12px 24px 0px rgba(46, 42, 91, 0.1),
+  //   0px -2px 4px 0px rgba(38, 106, 163, 0.2) inset,
+  //   2px 4px 4px 0px rgba(255, 255, 255, 0.25) inset;
+
+  // :global(.mobile) & {
+  //   padding: 20px 24px;
+  // }
+}
+
+.layout {
+  @apply flex items-center gap-6;
+
+  // :global(.mobile) & {
+  //   @apply gap-6;
+  // }
+}
+
+.score {
+  color: $color-neutral-900;
+
+  &.score-blue {
+    .scoreValue {
+      color: var(--word-blue-fgc);
+    }
+  }
+  &.score-green {
+    .scoreValue {
+      color: var(--word-green-fgc);
+    }
+  }
+  &.score-yellow {
+    .scoreValue {
+      color: var(--word-yellow-fgc);
+    }
+  }
+  &.score-orange {
+    .scoreValue {
+      color: var(--word-orange-fgc);
+    }
+  }
+  &.score-red {
+    .scoreValue {
+      color: var(--word-red-fgc);
+    }
+  }
+  &.score-gray {
+    .scoreValue {
+      color: var(--word-gray-fgc);
+    }
+  }
+}
+.scoreValue {
+  font-size: 32px;
+  font-weight: 700;
+  // line-height: 56px;
+  line-height: 1;
+  color: #444444;
+
+  // :global(.mobile) & {
+  //   font-size: 44px;
+  //   line-height: 48px;
+  // }
+}
+.scoreText {
+  font-size: 14px;
+  font-weight: 600;
+  // line-height: 28px;
+  line-height: 1;
+  color: #444444;
+
+  // :global(.mobile) & {
+  //   font-size: 18px;
+  //   line-height: 26px;
+  // }
+}
+
+.audioControlLayout {
+  @apply flex items-start gap-2;
+
+  // :global(.mobile) & {
+  //   @apply gap-4;
+  // }
+}
+
+.audioPlayedDuration {
+  color: #595959;
+  font-size: 14px;
+  font-weight: 400;
+  // line-height: 26px;
+  line-height: 1;
+
+  // :global(.mobile) & {
+  //   font-size: 14px;
+  //   line-height: 20px;
+  // }
+}

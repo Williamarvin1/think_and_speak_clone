@@ -1,0 +1,28 @@
+@use '/src/styles/theme/color.module' as *;
+
+.container {
+  display: flex;
+  overflow: hidden;
+  width: 400px;
+  max-width: 100%;
+  align-items: center;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  border: 1px solid $btn-border;
+  border-radius: 5px;
+
+  @media screen and (max-width: 768px) {
+    width: 100%;
+  }
+
+  .button {
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+  .input {
+    flex: 1;
+    border: none;
+    outline: none;
+  }
+}

@@ -1,0 +1,10 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.pageHeader {
+  padding: 24px;
+  border-bottom: 1px solid $color-neutral-400;
+
+  :global(.mobile) & {
+    padding: 24px 16px 16px;
+  }
+}

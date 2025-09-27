@@ -1,0 +1,82 @@
+.root {
+  @apply relative w-[76px] h-[76px];
+}
+
+.button {
+  @apply absolute top-1/2 left-1/2 w-[64px] h-[64px] bg-[#FFFFFFF2] rounded-full;
+
+  border: 4px solid #10c340;
+  transform: translate(-50%, -50%);
+
+  &.animate {
+    border-color: #fffffff2;
+  }
+
+  .icon {
+    @apply w-[40px] h-[40px] *:fill-[#26A347];
+  }
+}
+
+.outer-ring-1 {
+  @apply absolute top-1/2 left-1/2 w-[100px] h-[100px]
+        bg-[#10C34040] rounded-full;
+
+  opacity: 0;
+  transform: translate(-50%, -50%);
+
+  &.animate {
+    animation: ring-appear-1 1.5s infinite;
+  }
+}
+@keyframes ring-appear-1 {
+  0%,
+  33%,
+  66% {
+    opacity: 0;
+  } /* 隐藏状态 */
+  100% {
+    opacity: 1;
+  } /* 保持可见状态 */
+}
+
+.outer-ring-2 {
+  @apply absolute top-1/2 left-1/2 w-[88px] h-[88px]
+        bg-[#10C34073] rounded-full;
+
+  opacity: 0;
+  transform: translate(-50%, -50%);
+
+  &.animate {
+    animation: ring-appear-2 1.5s infinite;
+  }
+}
+@keyframes ring-appear-2 {
+  0%,
+  33% {
+    opacity: 0;
+  } /* 隐藏状态 */
+  66%,
+  100% {
+    opacity: 1;
+  } /* 保持可见状态 */
+}
+
+.outer-ring-3 {
+  @apply absolute top-1/2 left-1/2 w-[76px] h-[76px]
+        bg-[#10C340] rounded-full;
+
+  opacity: 0;
+  transform: translate(-50%, -50%);
+
+  &.animate {
+    animation: ring-appear-3 1.5s infinite;
+  }
+}
+@keyframes ring-appear-3 {
+  0%,
+  33%,
+  66%,
+  100% {
+    opacity: 1;
+  } /* 保持可见状态 */
+}

@@ -1,0 +1,16 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.pageAction {
+  @apply flex items-center gap-5;
+
+  :global(.mobile) & {
+    > * {
+      width: auto !important;
+
+      @apply flex-1;
+    }
+  }
+  :global(.tablet) & {
+    @apply justify-end;
+  }
+}

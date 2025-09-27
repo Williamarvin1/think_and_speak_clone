@@ -1,0 +1,15 @@
+.table {
+  :global(.ant-table-content) {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+}
+
+.courseList {
+  :global(.ant-list-item) {
+    @apply items-center justify-start;
+  }
+  :global(.ant-list-item .ant-list-item-meta) {
+    @apply flex-none;
+  }
+}

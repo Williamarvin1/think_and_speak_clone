@@ -1,0 +1,17 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.pageTitle {
+  @apply flex flex-wrap items-center gap-6;
+
+  :global(.mobile) & {
+    @apply flex-col items-start gap-3;
+  }
+}
+
+.textTitle {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  color: $color-primary-900;
+  word-break: break-all;
+}

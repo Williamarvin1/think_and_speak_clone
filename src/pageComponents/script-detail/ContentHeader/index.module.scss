@@ -1,0 +1,23 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.textTitle {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  color: $color-primary-900;
+}
+.textType {
+  font-size: 24px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 32px;
+  color: $color-primary-700;
+}
+
+.textScript {
+  padding: 12px 16px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  color: $color-neutral-800;
+}

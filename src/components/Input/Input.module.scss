@@ -1,0 +1,106 @@
+@use '/src/styles/theme/color.module' as *;
+
+$input-font-size: 14px;
+$input-line-height: 1.5;
+
+:export {
+  inputFontSize: $input-font-size;
+  inputLineHeight: $input-line-height;
+}
+
+.root {
+  width: 100%;
+  container-name: root;
+  container-type: inline-size;
+}
+
+.layout {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  background-color: var(--input-label);
+  font-size: $input-font-size;
+  white-space: pre-wrap;
+  word-break: break-word;
+  $input-line-height: $input-line-height;
+}
+
+.inputLabel {
+  width: min-content;
+  min-width: 150px;
+  padding: 4px;
+  margin-right: 34px;
+  color: var(--input-label);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 160%;
+  text-align: right;
+  text-wrap: wrap;
+}
+.switchLabel {
+  width: min-content;
+  min-width: 150px;
+  padding: 4px;
+  margin-right: 34px;
+  color: var(--input-label);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 160%;
+  text-align: right;
+  text-wrap: nowrap;
+}
+.asterisk {
+  color: var(--input-asterisk);
+}
+
+@mixin vertical {
+  flex-direction: column;
+  align-items: initial;
+
+  .inputLabel {
+    width: auto;
+    float: right;
+    text-align: left;
+  }
+}
+
+%vertical {
+  @include vertical;
+}
+
+.vertical {
+  @extend %vertical;
+}
+
+@container root (max-width: 768px) {
+  .layout:not(.noVerticalOnMobile) {
+    @include vertical;
+  }
+}
+
+.inputContainer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  span {
+    margin: 0px; //override the button margin.
+  }
+}
+
+.inputDescription {
+  color: var(--input-description);
+  font-size: 14px;
+}
+
+.inputError {
+  color: var(--error-text);
+}
+
+.paddingLabel {
+  padding: 0 !important;
+  border-color: transparent !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  background-color: transparent !important;
+}

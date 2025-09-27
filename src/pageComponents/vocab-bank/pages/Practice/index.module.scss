@@ -1,0 +1,43 @@
+.page {
+  @apply h-full w-full relative;
+
+  :global(.mobile) & {
+  }
+}
+
+.pageBg {
+  @apply absolute top-0 left-0 w-full h-full overflow-hidden;
+
+  img {
+    @apply w-full h-full object-fill;
+  }
+}
+
+.pageContainer {
+  @apply absolute top-0 left-0 h-full w-full overflow-hidden;
+
+  :global(.mobile) & {
+  }
+
+  > .layout {
+    @apply h-full flex flex-col;
+
+    > .heading {
+      @apply flex-none px-10 pt-6 pb-4;
+
+      :global(.mobile) & {
+        @apply px-4 pt-4 pb-4;
+      }
+    }
+    > .main {
+      @apply flex-auto overflow-hidden;
+    }
+    > .footer {
+      @apply flex-none px-10 pb-6 pt-4;
+
+      :global(.mobile) & {
+        @apply p-0;
+      }
+    }
+  }
+}

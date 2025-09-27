@@ -1,0 +1,48 @@
+.layout {
+  @apply flex items-center gap-10;
+
+  :global(.mobile) & {
+    @apply gap-5;
+  }
+
+  > .heading {
+    @apply flex-none;
+  }
+  > .main {
+    @apply flex-auto;
+  }
+  > .trailing {
+    @apply font-normal text-[20px] leading-[28px] text-[#595959];
+
+    :global(.mobile) & {
+      @apply text-[14px] leading-[22px];
+    }
+  }
+}
+
+.close {
+  @apply flex justify-center items-center p-1 text-[24px] cursor-pointer;
+
+  :global(.mobile) & {
+    @apply p-1 text-[16px];
+  }
+
+  .icon {
+    @apply text-[#7F7F7F80];
+  }
+}
+
+.progress {
+  :global(.ant-progress),
+  :global(.ant-progress .ant-progress-inner),
+  :global(.ant-progress .ant-progress-bg) {
+    height: 16px !important;
+
+    :global(.mobile) & {
+      height: 8px !important;
+    }
+  }
+  :global(.ant-progress .ant-progress-bg) {
+    background: linear-gradient(90deg, #3696e5 0%, #90fc9b 100%);
+  }
+}

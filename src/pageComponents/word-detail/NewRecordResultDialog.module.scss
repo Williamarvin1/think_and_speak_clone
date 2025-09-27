@@ -1,0 +1,101 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.dialog {
+  width: 791px !important;
+
+  :global(.ant-modal-content) {
+    padding: 80px;
+    border-radius: 16px;
+  }
+
+  :global(.mobile) & {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    position: absolute !important;
+    top: auto !important;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    & :global(.ant-modal-content) {
+      padding: 40px 20px;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+  }
+
+  :global(.tablet) & {
+    width: 564px !important;
+
+    & :global(.ant-modal-content) {
+      padding: 40px;
+    }
+  }
+}
+
+.dialogBody {
+  padding: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 26px;
+  color: $color-neutral-800;
+}
+
+.dialogBodyLayout {
+  @apply flex flex-col gap-10;
+
+  :global(.mobile) & {
+    @apply gap-5;
+  }
+}
+
+.scoreLayout {
+  @apply flex flex-col gap-6;
+
+  :global(.mobile) & {
+    @apply gap-4;
+  }
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  color: $color-neutral-900;
+  text-align: center;
+}
+
+.progressWrapper {
+  position: relative;
+  width: 248px;
+  height: 248px;
+}
+
+.overallScoreWrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.overallScoreValue {
+  // color: #31d05b;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 56px;
+
+  // :global(.mobile) & {
+  //   font-size: 44px;
+  //   line-height: 48px;
+  // }
+}
+.overallScoreText {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+
+  // :global(.mobile) & {
+  //   font-size: 16px;
+  //   line-height: 24px;
+  // }
+}

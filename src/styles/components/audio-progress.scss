@@ -1,0 +1,128 @@
+.botAudioPlayerSlider {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  overflow: hidden;
+
+  &.sm {
+    height: 24px;
+  }
+}
+.botAudioPlayerSliderThumb {
+  height: 28px;
+  width: 28px;
+  border-radius: 50%;
+  background-color: $color-secondary-500;
+  border: none;
+  outline: none;
+
+  &.sm {
+    height: 18px;
+    width: 18px;
+  }
+
+  .mobile & {
+    height: 22px;
+    width: 22px;
+
+    &.sm {
+      height: 18px;
+      width: 18px;
+    }
+  }
+}
+.botAudioPlayerSliderTrack {
+  // width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background-color: #d9d9d9;
+
+  &.sm {
+    height: 6px;
+  }
+}
+.botAudioPlayerSliderTrack.botAudioPlayerSliderTrack-0 {
+  background-color: $color-secondary-500;
+}
+
+.userAudioPlayerSlider {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  overflow: hidden;
+
+  &.sm {
+    height: 20px;
+  }
+}
+.userAudioPlayerSliderThumb {
+  height: 28px;
+  width: 28px;
+  border-radius: 50%;
+  background-color: $color-primary-600;
+  border: none;
+  outline: none;
+
+  &.sm {
+    height: 20px;
+    width: 20px;
+  }
+
+  .mobile & {
+    height: 22px;
+    width: 22px;
+
+    &.sm {
+      height: 10px;
+      width: 10px;
+    }
+  }
+}
+.userAudioPlayerSliderTrack {
+  // width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background-color: #ffffff;
+
+  .mobile & {
+    &.sm {
+      height: 4px;
+    }
+  }
+}
+.userAudioPlayerSliderTrack.userAudioPlayerSliderTrack-0 {
+  background-color: $color-primary-600;
+}
+
+.whiteAudioPlayerSlider {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+.whiteAudioPlayerSliderThumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: none;
+  outline: none;
+}
+.whiteAudioPlayerSliderTrack {
+  // width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background-color: #d9d9d9;
+
+  .mobile & {
+    &.sm {
+      height: 4px;
+    }
+  }
+}
+.whiteAudioPlayerSliderTrack.whiteAudioPlayerSliderTrack-0 {
+  background-color: #ffffff;
+}

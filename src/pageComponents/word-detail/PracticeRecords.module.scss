@@ -1,0 +1,33 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.practiceRecordsContainer {
+  @apply h-full flex flex-col gap-6;
+
+  :global(.mobile) & {
+    @apply gap-5;
+  }
+}
+.practiceRecordsHeader {
+  @apply flex justify-between items-center gap-6;
+
+  :global(.mobile) & {
+    @apply flex-col items-stretch gap-0;
+  }
+}
+.practiceRecordsMain {
+  // height: 0;
+  // overflow: auto;
+  @apply flex-1;
+}
+
+.practiceRecordsTitle {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 36px;
+  color: $color-neutral-900;
+
+  :global(.mobile) & {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}

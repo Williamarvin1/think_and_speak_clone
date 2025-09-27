@@ -1,0 +1,27 @@
+.chatDialogues {
+  @apply relative h-full overflow-hidden;
+}
+
+.chatMessages {
+  @apply h-full flex flex-col overflow-y-auto;
+
+  padding: 60px 16px calc(48px + 16px + 16px);
+  gap: 24px;
+
+  :global(.mobile) & {
+    padding: 24px 12px calc(32px + 12px + 12px);
+    gap: 20px;
+  }
+}
+
+.chatActions {
+  @apply absolute;
+
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  :global(.mobile) & {
+    bottom: 12px;
+  }
+}

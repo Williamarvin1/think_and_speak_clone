@@ -1,0 +1,5 @@
+.tabsWrapper {
+  :global(.ant-tabs > .ant-tabs-nav) {
+    @apply m-0;
+  }
+}

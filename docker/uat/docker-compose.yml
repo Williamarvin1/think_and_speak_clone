@@ -1,0 +1,11 @@
+version: '3'
+
+services:
+  subcontractor-web-uat-docker:
+    platform: linux/amd64
+    build:
+      context: ../../
+      dockerfile: docker/uat/Dockerfile
+    image: source.chunwo.com:5050/aai/seechange-frontendcodebase:uat
+    ports:
+      - '2998:3000'

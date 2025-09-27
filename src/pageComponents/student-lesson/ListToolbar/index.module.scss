@@ -1,0 +1,9 @@
+.listControl {
+}
+
+.listFilterTagsAndSort {
+  :global(.mobile) &,
+  :global(.tablet) & {
+    @apply flex-col;
+  }
+}

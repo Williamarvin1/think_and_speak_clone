@@ -1,0 +1,37 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.pageHeader {
+  @apply flex items-center gap-4;
+
+  :global(.mobile) &,
+  :global(.tablet) & {
+    @apply flex-col items-start;
+  }
+}
+
+.pageHeaderMain {
+  @apply flex-1;
+}
+
+.pageHeaderExtra {
+  :global(.mobile) &,
+  :global(.tablet) & {
+    @apply w-full;
+
+    button {
+      @apply w-full;
+    }
+  }
+}
+
+.pageTitle {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  color: $color-neutral-900;
+
+  :global(.mobile) & {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}

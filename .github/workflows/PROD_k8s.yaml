@@ -1,0 +1,113 @@
+name: Production
+
+permissions:
+  contents: write
+  actions: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Select Tag'
+        required: true
+        type: string
+  release:
+    types: [released]
+
+env:
+  NAME: speaking-exercise-web
+  IMAGE: registry.digitalocean.com/seechange/speaking-exercise-web
+
+jobs:
+  determine-tag:
+    runs-on: ubuntu-latest
+    outputs:
+      tag_name: ${{ steps.set-tag.outputs.tag_name }}
+    steps:
+      - name: Determine Tag Name
+        id: set-tag
+        run: |
+          # 如果是 Release
+          if [ "${{ github.event_name }}" == "release" ]; then
+            echo "tag_name=${{ github.event.release.tag_name }}" >> $GITHUB_OUTPUT
+          else
+            # 否则使用手动输入的 Tag
+            echo "tag_name=${{ github.event.inputs.tag }}" >> $GITHUB_OUTPUT
+          fi
+
+  build:
+    needs: [determine-tag]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.determine-tag.outputs.tag_name }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: yarn
+      - name: Build Yarn
+        run: |
+          yarn --frozen-lockfile
+          cp ./env/prod.env .env.production
+          yarn build
+      - name: Build and push Docker image
+        run: |
+          echo ${{ secrets.TOKEN }} | docker login registry.digitalocean.com -u hilton.lam@asiaalliedgroup.com --password-stdin
+          docker build --tag ${{ env.IMAGE }}:${{ needs.determine-tag.outputs.tag_name }} --file Dockerfile-Self .
+          docker push ${{ env.IMAGE }}:${{ needs.determine-tag.outputs.tag_name }}
+
+  merge-tags:
+    if: ${{ needs.build.result == 'success' }}
+    needs: [determine-tag, build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Setup Git
+        run: |
+          git config --global user.name "GitHub Actions"
+          git config --global user.email "actions@github.com"
+      - name: Merge tag to prod
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git checkout prod
+          git pull origin prod
+          git fetch --tags --force
+          git merge ${{ needs.determine-tag.outputs.tag_name }} --no-edit
+          git push origin prod
+
+  notify-teams:
+    if: always()
+    needs: [determine-tag, build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Teams Notification
+        env:
+          WEBHOOK: ${{ vars.PROD_TEAMS_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          curl -X POST -H "Content-Type: application/json" \
+          -d '{
+            "@type": "MessageCard",
+            "@context": "http://schema.org/extensions",
+            "themeColor": "${{ needs.build.result == 'success' && '00FF00' || 'FF0000' }}",
+            "summary": "${{ needs.build.result == 'success' && '🎉 Build succeeded!' || '❌ Build failed!' }}:${{ github.repository }}:${{ github.workflow }}:${{needs.determine-tag.outputs.tag_name}}",
+            "title": "${{ needs.build.result == 'success' && '🎉 Build succeeded!' || '❌ Build failed!' }}:${{ github.repository }}:${{ github.workflow }}:${{needs.determine-tag.outputs.tag_name}}",
+            "sections": [{
+              "facts": [
+                { "name": "Repository", "value": "${{ github.repository }}" },
+                { "name": "Tag", "value": "${{ needs.determine-tag.outputs.tag_name }}" },
+                { "name": "Triggered by", "value": "${{ github.event_name }}" },
+                { "name": "Author", "value": "<at>@${{ github.actor }}</at>" },
+                { "name": "Result", "value": "${{ needs.build.result }}" }
+              ],
+              "text": "[View Workflow Run](${{ env.RUN_URL }})"
+            }]
+          }' \
+          "$WEBHOOK"

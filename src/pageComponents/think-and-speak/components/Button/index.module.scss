@@ -1,0 +1,68 @@
+.btn {
+  @apply py-3 px-8
+        font-semibold text-[16px] leading-[24px] text-center whitespace-nowrap
+        text-[#3695E5] bg-white rounded-[32px] outline-none;
+  border: 1px solid #3695e5;
+  box-shadow: 0px 4px 0px 0px #bad6ee;
+  transition: all 0.2s ease-out;
+
+  &:disabled {
+    @apply cursor-not-allowed shadow-none text-[#9CA3AF] bg-[#F3F4F6] border-[#D1D5DB];
+    opacity: 0.6;
+  }
+  &:not(:disabled) {
+    @apply cursor-pointer;
+  }
+  &:not(:disabled):hover {
+    @apply text-[#61b6f2] border-[#61b6f2];
+  }
+  &:not(:disabled):active {
+    @apply text-[#2474bf] border-[#2474bf];
+    box-shadow: 0px 2px 0px 0px #bad6ee;
+    transform: translateY(2px);
+  }
+
+  :global(.mobile) & {
+    @apply py-2 px-6;
+  }
+}
+
+.btn-primary {
+  @apply text-white border-0 py-[13px];
+  box-shadow: 0px 4px 0px 0px #2e7dc2;
+  background: linear-gradient(88.7deg, #3695e5 0.35%, #28b3ff 99.52%);
+
+  &:not(:disabled):hover {
+    @apply text-white;
+    background: linear-gradient(88.7deg, #4ca6f0 0.35%, #40c3ff 99.52%);
+    box-shadow: 0px 4px 0px 0px #2a6fb0;
+  }
+  &:not(:disabled):active {
+    @apply text-white;
+    background: linear-gradient(88.7deg, #2e86d2 0.35%, #1fa4e9 99.52%);
+    box-shadow: 0px 2px 0px 0px #245d8f;
+    transform: translateY(2px);
+  }
+
+  :global(.mobile) & {
+    @apply py-[9px];
+  }
+
+  &:disabled {
+    @apply cursor-not-allowed shadow-none text-white bg-[#9CA3AF] border-0;
+    background: #9ca3af;
+    opacity: 0.6;
+  }
+}
+
+.layoutWithIcon {
+  @apply flex justify-center items-center gap-3;
+
+  .icon {
+    @apply text-[20px] w-[20px] h-[20px];
+
+    svg {
+      @apply w-full h-full;
+    }
+  }
+}

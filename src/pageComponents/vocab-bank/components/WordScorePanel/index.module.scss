@@ -1,0 +1,48 @@
+.container {
+  @apply px-10 py-6
+        font-normal text-[16px] leading-[24px] text-[#444] bg-white rounded-full;
+
+  :global(.mobile) & {
+    @apply px-4 py-3 text-[14px] rounded-none;
+  }
+
+  > .layout {
+    @apply flex items-center gap-6;
+
+    :global(.mobile) & {
+      // @apply flex-col items-start gap-1;
+      @apply gap-1;
+    }
+  }
+
+  .title {
+    @apply text-[#999] text-nowrap;
+  }
+}
+
+.assessGray {
+  color: var(--word-gray-fgc);
+}
+.assessRed {
+  color: var(--word-red-fgc);
+}
+.assessOrange {
+  color: var(--word-orange-fgc);
+}
+.assessYellow {
+  color: var(--word-yellow-fgc);
+}
+.assessGreen {
+  color: var(--word-green-fgc);
+}
+.assessBlue {
+  color: var(--word-blue-fgc);
+}
+
+.scores {
+  @apply flex items-center *:mr-6 text-nowrap;
+
+  :global(.mobile) & {
+    @apply *:mr-3;
+  }
+}

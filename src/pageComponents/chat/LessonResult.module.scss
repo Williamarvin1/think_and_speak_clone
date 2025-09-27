@@ -1,0 +1,320 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.lessonResultContainer {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  // padding: 32px 80px;
+  padding: 0;
+  background-color: #ffffff;
+  overflow-y: auto;
+
+  :global(.mobile) & {
+    // padding: 32px 20px;
+  }
+  :global(.tablet) & {
+    // padding: 32px 40px;
+  }
+}
+
+.lessonResult {
+  // width: min(791px, 70%);
+  width: 791px;
+  padding: 32px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  :global(.mobile) & {
+    width: 100%;
+    padding: 32px 20px;
+    gap: 12px;
+  }
+  :global(.tablet) & {
+    width: 720px;
+    padding: 32px 40px;
+  }
+}
+
+.scoreSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 32px;
+
+  :global(.mobile) & {
+    gap: 8px;
+    padding-top: 16px;
+  }
+}
+.wordSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  :global(.mobile) & {
+    gap: 8px;
+  }
+}
+.gameSection {
+}
+
+.mascotImageWrapper {
+  width: 260px;
+  height: 260px;
+
+  img {
+    @apply w-full h-full object-contain;
+  }
+
+  :global(.mobile) & {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+.completeIconWrapper {
+  width: 300px;
+  height: 300px;
+
+  :global(.mobile) & {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+.overallScoreTextWrapper {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  color: $color-neutral-900;
+
+  :global(.mobile) & {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+.overallScoreValue {
+  // color: #31d05b;
+}
+
+.starIconAnimationWrapper {
+  display: flex;
+  align-items: center;
+}
+.starIconWrapper {
+  width: 72px;
+  height: 72px;
+
+  :global(.mobile) & {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.assessmentHolder {
+  // padding: 32px;
+  border-radius: 16px;
+  background-color: var(--white);
+  color: $color-neutral-800;
+  font-size: 24px;
+  line-height: 32px;
+  & > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    // display: grid;
+    // grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    align-items: center;
+    gap: 12px;
+
+    & > div[data-score] {
+      flex: 1 1 0%;
+      display: flex;
+      // width: max-content;
+      // width: 200px;
+      flex-direction: column;
+      // margin-right: 12px;
+      -webkit-border-radius: 16px;
+      -moz-border-radius: 16px;
+      -ms-border-radius: 16px;
+      -o-border-radius: 16px;
+      border-radius: 16px;
+      padding: 12px 24px;
+      text-align: center;
+      min-width: 140px;
+
+      :global(.mobile) & {
+        padding: 6px 12px;
+      }
+
+      // Use CSS variables to get property values and style them
+      // color: var(--outstanding-word-c);
+
+      // // Calculate and set the color
+      // @for $i from 0 through 100 {
+      //   &[data-score='#{$i}'] {
+      //     @if $i <= 50 {
+      //       background-color: var(--word-red-bgc);
+      //       & > span:first-child {
+      //         color: var(--word-red-fgc);
+      //       }
+      //     } @else if $i <= 60 {
+      //       background-color: var(--word-orange-bgc);
+      //       & > span:first-child {
+      //         color: var(--word-orange-fgc);
+      //       }
+      //     } @else if $i <= 70 {
+      //       background-color: var(--word-yellow-bgc);
+      //       & > span:first-child {
+      //         color: var(--word-yellow-fgc);
+      //       }
+      //     } @else if $i <= 90 {
+      //       background-color: var(--word-green-bgc);
+      //       & > span:first-child {
+      //         color: var(--word-green-fgc);
+      //       }
+      //     } @else {
+      //       background-color: var(--word-blue-bgc);
+      //       & > span:first-child {
+      //         color: var(--word-blue-fgc);
+      //       }
+      //     }
+      //   }
+      // }
+
+      & > span {
+        // display: flex;
+        // justify-content: center;
+        // padding: 4px 16px;
+      }
+      & > span:last-child {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 24px;
+
+        :global(.mobile) & {
+          font-size: 13px;
+          line-height: 18px;
+        }
+      }
+      & > span:first-child {
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 40px;
+
+        :global(.mobile) & {
+          font-size: 24px;
+          line-height: 32px;
+        }
+      }
+    }
+  }
+}
+
+.assessRed {
+  background-color: var(--word-red-bgc);
+  & > span:first-child {
+    color: var(--word-red-fgc);
+  }
+}
+.assessOrange {
+  background-color: var(--word-orange-bgc);
+  & > span:first-child {
+    color: var(--word-orange-fgc);
+  }
+}
+.assessYellow {
+  background-color: var(--word-yellow-bgc);
+  & > span:first-child {
+    color: var(--word-yellow-fgc);
+  }
+}
+.assessGreen {
+  background-color: var(--word-green-bgc);
+  & > span:first-child {
+    color: var(--word-green-fgc);
+  }
+}
+.assessBlue {
+  background-color: var(--word-blue-bgc);
+  & > span:first-child {
+    color: var(--word-blue-fgc);
+  }
+}
+
+.gamePointContainer {
+  padding: 16px 24px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  color: $secondary-color1;
+  background-color: $color-secondary-50;
+  border-radius: 12px;
+
+  :global(.mobile) & {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+  }
+}
+
+.wordsMissingWrapper {
+  color: #222222;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+
+  :global(.mobile) & {
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+.wordsToImprovedWrapper {
+  color: #222222;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+
+  :global(.mobile) & {
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+
+.word {
+  padding: 4px 16px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  color: #454545;
+  background-color: #ffffff;
+  border: 1px solid #bfbfbf;
+  border-radius: 4px;
+
+  :global(.mobile) & {
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+
+.feedbackText {
+  @apply text-center;
+
+  padding: 12px 24px;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 32px;
+  color: $color-neutral-900;
+  background-color: #e9f7ff;
+  border-radius: 12px;
+
+  :global(.mobile) & {
+    padding: 8px 16px;
+    font-size: 15px;
+    line-height: 24px;
+  }
+}

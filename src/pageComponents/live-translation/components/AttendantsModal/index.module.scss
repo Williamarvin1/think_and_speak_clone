@@ -1,0 +1,97 @@
+// Modal styles - Flat UI
+.attendantsModal {
+  .ant-modal-header {
+    @apply bg-blue-500 text-white;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .ant-modal-title {
+    @apply text-white;
+  }
+
+  .ant-modal-close {
+    @apply text-white;
+
+    &:hover {
+      @apply text-gray-200;
+    }
+  }
+
+  .ant-modal-body {
+    @apply p-0;
+  }
+}
+
+.modalContent {
+  @apply p-4;
+}
+
+.globalActions {
+  @apply mb-4 border-b border-gray-200;
+}
+
+.searchContainer {
+  @apply mb-4;
+}
+
+.searchInput {
+  @apply w-full;
+}
+
+.inviteAllButton {
+  @apply w-full;
+}
+
+.classGroup {
+  @apply mb-6;
+}
+
+.classHeader {
+  @apply flex justify-between items-center mb-3;
+}
+
+.classTitleContainer {
+  @apply flex items-center;
+  @apply cursor-pointer;
+  @apply hover:opacity-80;
+  @apply transition-opacity duration-200;
+}
+
+.collapseIcon {
+  @apply mr-2;
+  @apply text-gray-500;
+  @apply transition-transform duration-200;
+}
+
+.className {
+  @apply text-gray-700 mb-0;
+}
+
+.inviteClassButton {
+  @apply text-blue-500 border-blue-500;
+
+  &:hover {
+    @apply bg-blue-50 border-blue-600;
+  }
+}
+
+.studentItem {
+  @apply border-b border-gray-100;
+
+  &:last-child {
+    @apply border-b-0;
+  }
+}
+
+.statusTag {
+  @apply text-xs;
+}
+
+.inviteButton {
+  @apply text-blue-500;
+
+  &:hover {
+    @apply text-blue-600;
+  }
+}

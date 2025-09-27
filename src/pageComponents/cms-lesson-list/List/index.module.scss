@@ -1,0 +1,6 @@
+.table {
+  :global(.ant-table-content) {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+}

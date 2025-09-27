@@ -1,0 +1,91 @@
+@use '/src/styles/theme/color.module' as *;
+$header-font-size-xlg: 48px;
+$header-font-size-lg: 44px;
+$font-size-lg: 28px;
+$font-size-md: 24px;
+$font-size-sm: 20px;
+
+.logo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200px;
+  height: 48px;
+  margin-top: 24px;
+  margin-left: 20px;
+}
+
+.currentDateTime {
+  position: fixed;
+  right: 0;
+  padding: 0 20px;
+  border-radius: 16px;
+  margin-right: 20px;
+}
+
+.pageContainer {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  max-height: 100vh;
+  flex-direction: column;
+  padding: 20px;
+  background: var(--gradient-background);
+}
+
+.noDataText {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--background-dark-primary3);
+  color: var(--status-error);
+  font-size: $header-font-size-xlg;
+  font-weight: 700;
+}
+
+.contentContainer {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: calc(100% - 88px);
+}
+
+.noConfinedSpaceId {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.noConfinedSpaceCard {
+  display: flex;
+  width: 50%;
+  height: 40%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  border-radius: 16px;
+  background-color: var(--background-dark-primary3);
+  gap: 40px;
+}
+
+.hyPathLabel {
+  display: flex;
+  color: var(--white);
+  font-size: $header-font-size-lg;
+  font-weight: 700;
+}
+
+.hyPathLabelIcon {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+}

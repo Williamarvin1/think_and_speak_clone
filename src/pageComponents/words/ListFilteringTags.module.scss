@@ -1,0 +1,19 @@
+.listFilteringTagsContainer {
+  @apply flex items-center;
+
+  :global(.mobile) & {
+    @apply flex-col items-start gap-2;
+  }
+}
+
+.listFilteringTagList {
+  :global(.ant-tag) {
+    margin-inline-end: 0;
+    padding-inline: 0;
+    padding: 0 12px;
+    height: 32px;
+    line-height: 32px;
+    border-radius: 16px;
+    background: #ffffff;
+  }
+}

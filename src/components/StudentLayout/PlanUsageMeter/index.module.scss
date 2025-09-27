@@ -1,0 +1,50 @@
+.container {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: #0a2f79;
+  background: linear-gradient(
+    89.9deg,
+    #ffffff 0.01%,
+    #ffffff 14.28%,
+    #f1fff6 21.68%,
+    #dcfaff 35.1%,
+    #f0ffee 77.23%,
+    #fffbe2 103.48%
+  );
+}
+
+.progress {
+  :global(.ant-progress .ant-progress-bg) {
+    height: 16px !important;
+    background: linear-gradient(
+      90deg,
+      #1296db 1.31%,
+      #81e8ff 62.64%,
+      #58d2ad 100%
+    );
+  }
+
+  :global(.ant-progress .ant-progress-text) {
+    display: none;
+    // margin-left: 12px;
+    // font-size: 16px;
+    // font-weight: 700;
+    // line-height: 24px;
+    // color: #2ccc56;
+  }
+}
+
+.imageWrapper {
+  @apply w-[180px] h-full relative;
+
+  :global(.mobile) & {
+    @apply w-[120px];
+  }
+}
+
+.label {
+  :global(.mobile) & {
+    @apply text-[13px] leading-[18px];
+  }
+}

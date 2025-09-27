@@ -1,0 +1,85 @@
+//Speack exercise
+
+//color
+$primary-color1: #3695e5;
+$primary-color2: #cadefe;
+$primary-color3: #004f8c;
+$secondary-color1: #fd7a24;
+$secondary-color2: #ffefe4;
+$secondary-color3: #c44c00;
+$tertiary-color1: #36e564;
+$tertiary-color2: #e7f8e7;
+$tertiary-color3: #008906;
+$other-color1: #222222;
+$other-color2: #d7d7d7;
+$other-color3: #ffffff;
+$disabled-color: #bfbfbf;
+
+$color-neutral-50: #ffffff;
+$color-neutral-100: #fcfcfc;
+$color-neutral-200: #f5f5f5;
+$color-neutral-300: #f0f0f0;
+$color-neutral-400: #d9d9d9;
+$color-neutral-500: #bfbfbf;
+$color-neutral-600: #8c8c8c;
+$color-neutral-700: #595959;
+$color-neutral-800: #454545;
+$color-neutral-900: #222222;
+$color-primary-50: #ebf4fc;
+$color-primary-100: #c1def7;
+$color-primary-200: #a3cef3;
+$color-primary-300: #78b8ee;
+$color-primary-400: #5eaaea;
+$color-primary-500: #3695e5;
+$color-primary-600: #3188d0;
+$color-primary-700: #266aa3;
+$color-primary-800: #1e527e;
+$color-primary-900: #173f60;
+$color-secondary-50: #fff2e9;
+$color-secondary-100: #fed6bb;
+$color-secondary-200: #fec29a;
+$color-secondary-300: #fea66c;
+$color-secondary-400: #fd9550;
+$color-secondary-500: #fd7a24;
+$color-secondary-600: #e66f21;
+$color-secondary-700: #b4571a;
+$color-secondary-800: #8b4314;
+$color-secondary-900: #6a330f;
+$color-success-50: #e7f8e7;
+$color-success-100: #c1f7cf;
+$color-success-200: #a3f3b8;
+$color-success-300: #78ee97;
+$color-success-400: #5eea83;
+$color-success-500: #36e564;
+$color-success-600: #31d05b;
+$color-success-700: #26a347;
+$color-success-800: #1e7e37;
+$color-success-900: #17602a;
+$color-error-50: #fde9e9;
+$color-error-100: #f9bcbc;
+$color-error-200: #f69b9b;
+$color-error-300: #f26e6e;
+$color-error-400: #f05151;
+$color-error-500: #ec2626;
+$color-error-600: #d72323;
+$color-error-700: #a81b1b;
+$color-error-800: #821515;
+$color-error-900: #631010;
+
+:export {
+  otherColor1: $other-color1;
+  otherColor2: $other-color2;
+  otherColor3: $other-color3;
+  primaryColor1: $primary-color1;
+  primaryColor2: $primary-color2;
+  primaryColor3: $primary-color3;
+  primaryColor600: $color-primary-600;
+  secondaryColor1: $secondary-color1;
+  secondaryColor2: $secondary-color2;
+  secondaryColor3: $secondary-color3;
+  secondaryColor50: $color-secondary-50;
+  tertiaryColor1: $tertiary-color1;
+  tertiaryColor2: $tertiary-color2;
+  tertiaryColor3: $tertiary-color3;
+  disabledColor: $disabled-color;
+}

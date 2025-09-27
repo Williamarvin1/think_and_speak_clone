@@ -1,0 +1,110 @@
+.listItem {
+  @apply rounded-xl relative
+        transition-all ease-out cursor-pointer;
+
+  &:hover {
+    @apply shadow-md;
+  }
+
+  > .layout {
+    @apply flex flex-col text-center;
+
+    :global(.mobile) & {
+    }
+  }
+
+  &.locked {
+    // @apply cursor-default;
+
+    .listItemCard {
+      // @apply bg-[#D9D9D9];
+    }
+
+    &:hover {
+      // @apply shadow-none;
+    }
+  }
+}
+
+.listItemCard {
+  @apply relative w-[200px] h-[220px]
+        bg-[#fff] rounded-xl overflow-hidden;
+
+  :global(.mobile) & {
+    @apply w-auto h-[120px];
+  }
+}
+
+.tag {
+  @apply absolute top-[12px] left-0 min-w-[106px];
+
+  padding: 4px 8px 4px 12px;
+  font-size: 16px;
+  line-height: 24px;
+  color: #ffffff;
+  background-color: #48c5fa;
+  // border-radius: 4px;
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+
+  :global(.mobile) & {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &.latest {
+    color: #ff9617;
+    background-color: #fffae5;
+  }
+
+  &.typeTag {
+    @apply top-auto bottom-[12px] left-1/2 rounded-[8px];
+    transform: translateX(-50%);
+  }
+}
+
+.listItemInfo {
+  @apply flex flex-col p-2 max-w-[200px]
+        text-[#222] font-medium text-[14px] leading-[18px] text-center
+        whitespace-normal;
+  word-break: break-word;
+
+  :global(.mobile) & {
+    @apply p-1;
+  }
+
+  .primary {
+    @apply font-bold text-[24px] leading-[32px];
+
+    :global(.mobile) & {
+      @apply text-[16px] leading-[24px];
+    }
+  }
+  .secondary {
+    @apply text-[#666];
+  }
+}
+
+.lockedOverlay {
+  @apply absolute top-0 left-0 w-full h-full rounded-xl;
+  background: rgba(34, 34, 34, 0.5);
+}
+
+.lockInfo {
+  @apply absolute top-1/2 left-1/2 flex flex-col items-center gap-2
+        font-bold text-[20px] leading-[28px] text-white;
+  transform: translate(-50%, -50%);
+
+  :global(.mobile) & {
+    @apply text-[16px] leading-[24px];
+  }
+}
+
+.lockIcon {
+  @apply w-[64px] h-[64px] bg-[#3695E5] rounded-full
+        text-[24px] text-white flex justify-center items-center;
+
+  :global(.mobile) & {
+    @apply w-[48px] h-[48px];
+  }
+}

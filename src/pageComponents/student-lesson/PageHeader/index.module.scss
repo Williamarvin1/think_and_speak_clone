@@ -1,0 +1,28 @@
+.pageHeader {
+  @apply flex items-center gap-4;
+
+  :global(.mobile) &,
+  :global(.tablet) & {
+    // @apply flex-col items-start;
+  }
+}
+
+.pageHeaderMain {
+  @apply flex-1 pr-[164px] text-center;
+
+  :global(.tablet) &,
+  :global(.mobile) & {
+    @apply text-left pr-0;
+  }
+}
+
+.pageHeaderExtra {
+  :global(.mobile) &,
+  :global(.tablet) & {
+    // @apply w-full;
+
+    // button {
+    //   @apply w-full;
+    // }
+  }
+}

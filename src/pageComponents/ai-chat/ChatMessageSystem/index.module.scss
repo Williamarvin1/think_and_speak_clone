@@ -1,0 +1,203 @@
+.chatMessageSystem {
+  @apply relative flex justify-start items-start;
+
+  gap: 16px;
+
+  :global(.mobile) & {
+    gap: 0;
+  }
+
+  &.activeOutput {
+    .avatarIcon {
+      animation: nodRocket 2.4s cubic-bezier(0.2, 0.7, 0.4, 1) infinite;
+    }
+  }
+}
+
+.meta {
+  margin-top: 12px;
+}
+
+.avatar {
+  @apply flex flex-col;
+
+  width: 52px;
+
+  :global(.mobile) & {
+    @apply hidden;
+  }
+}
+.avatarIcon {
+  height: 40px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+.avatarShadow {
+  height: 12px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+@keyframes nodRocket {
+  /* 快速点头两次 */
+  0%,
+  10% {
+    transform: translateY(0) scaleY(1);
+  }
+  5%,
+  15% {
+    transform: translateY(8px) scaleY(0.9);
+  }
+
+  /* 短暂停顿 */
+  20%,
+  40% {
+    transform: translateY(0);
+  }
+
+  /* 火箭发射（弹性上升） */
+  50% {
+    transform: translateY(-20px);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.7, 1);
+  }
+
+  /* 悬浮回弹 */
+  60% {
+    transform: translateY(-10px);
+  }
+
+  /* 缓慢坠落 */
+  80% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.1, 0.3, 0.6, 1);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.content {
+  @apply relative flex flex-col items-start;
+
+  width: 75%;
+  gap: 16px;
+
+  :global(.mobile) & {
+    width: 90%;
+    gap: 12px;
+  }
+}
+
+.message {
+  @apply relative;
+
+  max-width: 100%;
+  padding: 24px;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
+  color: #454545;
+  border: 1px solid #d9d9d9;
+  border-radius: 16px;
+  box-shadow: 0px 2px 4px 0px rgba(255, 255, 255, 0.1) inset;
+
+  :global(.mobile) & {
+    // max-width: 90%;
+    padding: 8px 16px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .messageText {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+}
+
+.loadingIndicator {
+  @apply absolute;
+
+  bottom: calc(-36px + -16px);
+  left: 0;
+
+  .loadingIcon {
+    font-size: 36px;
+    color: #d9d9d9;
+
+    :global(.mobile) & {
+      font-size: 24px;
+    }
+  }
+
+  :global(.mobile) & {
+    bottom: calc(-24px + -12px);
+  }
+}
+
+.messageActions {
+  @apply flex items-start;
+
+  gap: 16px;
+
+  :global(.mobile) & {
+    gap: 12px;
+  }
+}
+
+.speakingIndicator {
+  @apply relative;
+
+  height: 48px;
+
+  :global(.mobile) & {
+    height: 32px;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  &:hover,
+  &:focus {
+    .skipButton {
+      @apply opacity-100;
+    }
+  }
+
+  .skipButtonWrapper {
+    @apply absolute top-0 left-0 w-full h-full;
+  }
+  .skipButton {
+    @apply w-full h-full rounded-full cursor-pointer opacity-0;
+
+    color: #000;
+    background-color: rgba(193, 222, 247, 0.75);
+    border: none;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+
+    transition: all 0.2s ease-in-out;
+
+    &:active {
+      background-color: rgb(153, 181, 209, 0.75);
+    }
+
+    :global(.mobile) & {
+      font-size: 14px;
+      line-height: 22px;
+    }
+  }
+}

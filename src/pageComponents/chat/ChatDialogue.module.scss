@@ -1,0 +1,72 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.chatDialogueContainer {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.chatDialogue {
+  // display: grid;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  // padding: 32px;
+  // gap: 24px;
+  overflow-y: auto;
+}
+
+.chatDialogueMain {
+  padding: 40px 32px 32px;
+
+  :global(.mobile) & {
+    padding: 20px 0 16px;
+  }
+}
+.chatBubblesContainer {
+  padding: 0 32px;
+  display: grid;
+  gap: 24px;
+  & > .leftBubble {
+    width: min(791px, 90%);
+    justify-self: start;
+  }
+  & > .rightBubble {
+    width: min(791px, 90%);
+    justify-self: end;
+  }
+
+  :global(.mobile) & {
+    padding: 0 16px;
+    gap: 12px;
+
+    // & > .leftBubble {
+    //   width: calc(100% - 12px);
+    // }
+    // & > .rightBubble {
+    //   width: calc(100% - 12px);
+    // }
+  }
+
+  :global(.tablet) & {
+    padding: 0;
+    gap: 20px;
+  }
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  background-color: #fff;
+  border: 1px solid #eaeaea;
+  border-radius: 9999px;
+  object-fit: cover;
+  overflow: hidden;
+
+  :global(.mobile) & {
+    width: 42px;
+    height: 42px;
+  }
+}

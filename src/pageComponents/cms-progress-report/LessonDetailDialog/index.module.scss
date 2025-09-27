@@ -1,0 +1,27 @@
+.table {
+  :global(.ant-table-wrapper .ant-table) {
+    color: #999;
+  }
+  :global(.ant-table-thead > tr > th) {
+    background-color: #d8efff;
+  }
+}
+
+.assessGray {
+  color: var(--word-gray-fgc);
+}
+.assessRed {
+  color: var(--word-red-fgc);
+}
+.assessOrange {
+  color: var(--word-orange-fgc);
+}
+.assessYellow {
+  color: var(--word-yellow-fgc);
+}
+.assessGreen {
+  color: var(--word-green-fgc);
+}
+.assessBlue {
+  color: var(--word-blue-fgc);
+}

@@ -1,0 +1,107 @@
+stages:
+  - build-app-image-check
+  - build-app-image-dev
+  - build-app-image-uat
+  - deploy-docker-compose-dev
+  - deploy-docker-compose-uat
+
+build-app-image-check:
+  stage: build-app-image-check
+  image: node:20-alpine
+  script:
+    - npx --yes yarn
+    - npx --yes tsc-files
+    - npx --yes next lint
+  tags:
+    - aai
+    - kubernetes
+
+build-app-image-dev:
+  stage: build-app-image-dev
+  image: docker:24.0.5
+  services:
+    - docker:24.0.5-dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ''
+  only:
+    - dev
+  before_script:
+    - until docker info; do sleep 1; done;
+    - docker login -u $DOCKER_REGISTRY_USERNAME -p $DOCKER_REGISTRY_PASSWORD source.chunwo.com:5050
+  script:
+    - docker info
+    - export BR=$(echo $CI_COMMIT_REF_NAME | tr / _ | tr '[:upper:]' '[:lower:]')
+    - docker build -f ./docker/development/Dockerfile -t source.chunwo.com:5050/aai/seechange-frontendcodebase:$BR .
+  after_script:
+    - export BR=$(echo $CI_COMMIT_REF_NAME | tr / _ | tr '[:upper:]' '[:lower:]')
+    - docker push source.chunwo.com:5050/aai/seechange-frontendcodebase:$BR
+  tags:
+    - aai
+    - kubernetes
+
+deploy-docker-compose-dev:
+  stage: deploy-docker-compose-dev
+  image: node:20-alpine
+  only:
+    - dev
+  before_script:
+    - docker login -u $DOCKER_REGISTRY_USERNAME -p $DOCKER_REGISTRY_PASSWORD $DOCKER_REGISTRY_URL
+    - sshpass -p $SSH_PRIVATE_KEY ssh -o "StrictHostKeyChecking=no" itdev@10.10.22.85 "mkdir -p /home/itdev/seechange-frontendcodebase"
+    - sshpass -p $SSH_PRIVATE_KEY scp -r /$CI_PROJECT_DIR/docker/development/docker-compose.yml itdev@10.10.22.85:/home/itdev/seechange-frontendcodebase/docker-compose.yml
+  script:
+    - echo branch_name=$CI_COMMIT_REF_NAME
+    - echo project_dir=$CI_PROJECT_DIR
+    - sshpass -p $SSH_PRIVATE_KEY ssh -o "StrictHostKeyChecking=no" itdev@10.10.22.85 "docker login -u $DOCKER_REGISTRY_USERNAME -p $DOCKER_REGISTRY_PASSWORD $DOCKER_REGISTRY_URL"
+    - sshpass -p $SSH_PRIVATE_KEY ssh -o "StrictHostKeyChecking=no" itdev@10.10.22.85 "docker pull $DOCKER_REGISTRY_URL/aai/seechange-frontendcodebase:dev"
+    - sshpass -p $SSH_PRIVATE_KEY ssh -o "StrictHostKeyChecking=no" itdev@10.10.22.85 "cd /home/itdev/seechange-frontendcodebase/ && docker-compose down"
+    - sshpass -p $SSH_PRIVATE_KEY ssh -o "StrictHostKeyChecking=no" itdev@10.10.22.85 "cd /home/itdev/seechange-frontendcodebase/ && docker-compose -f docker-compose.yml up -d"
+  tags:
+   - deployment
+
+build-app-image-uat:
+  stage: build-app-image-uat
+  image: docker:24.0.5
+  services:
+    - docker:24.0.5-dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ''
+  only:
+    - uat
+    - uat-phase2
+  before_script:
+    - until docker info; do sleep 1; done;
+    - docker login -u $DOCKER_REGISTRY_USERNAME -p $DOCKER_REGISTRY_PASSWORD source.chunwo.com:5050
+  script:
+    - docker info
+    - export BR=$(echo $CI_COMMIT_REF_NAME | tr / _ | tr '[:upper:]' '[:lower:]')
+    - docker build -f ./docker/$BR/Dockerfile -t source.chunwo.com:5050/aai/seechange-frontendcodebase:$BR .
+  after_script:
+    - export BR=$(echo $CI_COMMIT_REF_NAME | tr / _ | tr '[:upper:]' '[:lower:]')
+    - docker push source.chunwo.com:5050/aai/seechange-frontendcodebase:$BR
+  tags:
+    - aai
+    - kubernetes
+
+deploy-docker-compose-uat:
+  stage: deploy-docker-compose-uat
+  image: node:20-alpine
+  only:
+    - uat
+    - uat-phase2
+  before_script:
+    - export BR=$(echo $CI_COMMIT_REF_NAME | tr / _ | tr '[:upper:]' '[:lower:]')
+    - docker login -u $DOCKER_REGISTRY_USERNAME -p $DOCKER_REGISTRY_PASSWORD $DOCKER_REGISTRY_URL
+    - sshpass -p $UAT_SSH_PRIVATE_KEY ssh -o "StrictHostKeyChecking=no" itdev@10.10.22.85 "mkdir -p /home/itdev/seechange-frontendcodebase"
+    - sshpass -p $UAT_SSH_PRIVATE_KEY scp -r /$CI_PROJECT_DIR/docker/$BR/docker-compose.yml itdev@10.10.22.85:/home/itdev/seechange-frontendcodebase/docker-compose.yml
+  script:
+    - export BR=$(echo $CI_COMMIT_REF_NAME | tr / _ | tr '[:upper:]' '[:lower:]')
+    - echo branch_name=$CI_COMMIT_REF_NAME
+    - echo project_dir=$CI_PROJECT_DIR
+    - sshpass -p $UAT_SSH_PRIVATE_KEY ssh -o "StrictHostKeyChecking=no" itdev@10.10.22.85 "docker login -u $DOCKER_REGISTRY_USERNAME -p $DOCKER_REGISTRY_PASSWORD $DOCKER_REGISTRY_URL"
+    - sshpass -p $UAT_SSH_PRIVATE_KEY ssh -o "StrictHostKeyChecking=no" itdev@10.10.22.85 "docker pull $DOCKER_REGISTRY_URL/aai/seechange-frontendcodebase:uat"
+    - sshpass -p $UAT_SSH_PRIVATE_KEY ssh -o "StrictHostKeyChecking=no" itdev@10.10.22.85 "cd /home/itdev/seechange-frontendcodebase/ && docker-compose down"
+    - sshpass -p $UAT_SSH_PRIVATE_KEY ssh -o "StrictHostKeyChecking=no" itdev@10.10.22.85 "cd /home/itdev/seechange-frontendcodebase/ && docker-compose -f docker-compose.yml up -d"
+  tags:
+   - deployment

@@ -1,0 +1,15 @@
+{
+  "table": {
+    "keywordPlaceholder": "Search",
+    "createCourse": "Create Course",
+    "name": "Name",
+    "description": "Description",
+    "uploadTemplate": "Upload Question Template"
+  },
+  "subtitle": "Content",
+  "code": "Code",
+  "name": "Name",
+  "sum": "Sum",
+  "course": "Course",
+  "chapter": "Chapter"
+}

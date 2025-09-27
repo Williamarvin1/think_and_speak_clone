@@ -1,0 +1,109 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.chatBubble {
+  --header-h: 64px;
+  --footer-h: 106px;
+  // display: grid;
+  // grid-template-rows: var(--header-h) auto var(--footer-h);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  padding: 24px;
+  border: 1px solid var(--chat-box-bubble-bc);
+  border-radius: 16px;
+  box-shadow: 0px 2px 4px 0px var(--chat-box-bubble-bgc) inset;
+
+  & > header {
+    // display: grid;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--chat-box-bubble-header-c1);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 36px;
+    gap: 16px;
+    // grid-template-columns: auto 1fr;
+  }
+  & > header[data-user='user'] {
+    color: var(--chat-box-bubble-header-c2);
+  }
+
+  & > footer {
+    // padding: 18px 32px;
+  }
+
+  :global(.mobile) & {
+    padding: 12px;
+    gap: 10px;
+
+    & > header {
+      font-size: 20px;
+      line-height: 28px;
+    }
+  }
+}
+
+.chatBubbleHeader {
+}
+
+.chatBubbleFooter {
+}
+
+.audioPlayerWrapper {
+}
+.audioPlayer {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 18px 32px;
+
+  :global(.mobile) & {
+    gap: 8px;
+    padding: 0 4px;
+  }
+}
+
+.audioPlayButton {
+  font-size: 40px;
+  cursor: pointer;
+
+  :global(.mobile) & {
+    font-size: 36px;
+  }
+}
+.audioPauseButton {
+  font-size: 40px;
+  cursor: pointer;
+
+  :global(.mobile) & {
+    font-size: 36px;
+  }
+}
+
+.audioPlayedDuration {
+  color: #595959;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 26px;
+
+  :global(.mobile) & {
+    font-size: 14px;
+    line-height: 22px;
+  }
+}
+
+.userRecordingLoader {
+  padding: 18px 32px;
+  color: #595959;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
+
+  :global(.mobile) & {
+    padding: 8px 12px;
+    font-size: 18px;
+    line-height: 26px;
+  }
+}

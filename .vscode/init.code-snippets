@@ -1,0 +1,18 @@
+{
+  "Create Page Component": {
+    "scope": "typescript,typescriptreact",
+    "prefix": "tsx",
+    "body": [
+      "import React from 'react';\nimport I18nConfig from '~/../next-i18next.config'\nimport { useTranslation } from 'next-i18next';\nimport { NextPageWithLayout } from '~/pages/_app';\nimport { serverSideTranslations } from 'next-i18next/serverSideTranslations';\nimport {\n  GetStaticPaths,\n  GetStaticPathsContext,\n  GetStaticProps,\n  GetStaticPropsContext\n} from 'next';\n\ninterface $1Props {\n  // props to pass to page\n}\n\nconst $1: NextPageWithLayout<$1Props> = props => {\n  const { t } = useTranslation();\n  return <></>;\n};\n\n// export async function getServerSideProps(context) {\n//   return {\n//     props: {}, // will be passed to the page component as props\n//   }\n// }\n\n//export const getStaticPaths: GetStaticPaths = async (\n//  context: GetStaticPathsContext\n//) => {\n//  return {\n//    paths: [\n//      { params: {} } // pass to getStaticProps\n//    ],\n//    fallback: false // false to not get more, true to generate more after build\n//  };\n//};\n\nexport const getStaticProps: GetStaticProps<$1Props> = async (\n  context: GetStaticPropsContext\n) => {\n  // data fetching\n  return {\n    // will be passed to the page component as props\n    props: {...(await serverSideTranslations(context.locale ?? I18nConfig.i18n.defaultLocale, ['common'])),}\n  };\n};\n\n//$1.getLayout = page => {\n//  return <>{page}</>;\n//};\nexport default $1;\n"
+    ],
+    "description": "Create Page Component"
+  },
+  "Create Component": {
+    "scope": "typescript,typescriptreact",
+    "prefix": "tsx",
+    "body": [
+      "import React from 'react';\nimport { useTranslation } from 'next-i18next';\nimport { FC } from 'react';\nimport styles from './$1.module.scss';\n\ninterface $1Props {}\n\nconst $1: FC<$1Props> = () => {\n  const { t } = useTranslation();\n  return <></>;\n};\n\nexport default $1;\n"
+    ],
+    "description": "Create Component"
+  }
+}

@@ -1,0 +1,125 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.pageContainer {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.bgLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.pageLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+.page {
+  // height: 100%;
+  padding: 40px;
+  // overflow: auto;
+
+  :global(.mobile) & {
+    padding: 24px 16px 36px;
+  }
+}
+
+.pageHeaderLayout {
+  @apply flex flex-col gap-8;
+
+  :global(.mobile) & {
+    @apply gap-5;
+  }
+}
+
+.tour {
+  :global(.mobile) &:global(.ant-tour) {
+    width: 360px;
+  }
+
+  :global(.ant-tour-arrow) {
+    // width: 48px;
+    // height: 48px;
+  }
+  :global(.ant-tour-inner) {
+    background: linear-gradient(318deg, #d0f3ff 34.43%, #fffee5 74.65%);
+    border-radius: 32px;
+  }
+  :global(.ant-tour-inner .ant-tour-header) {
+    @apply w-full;
+
+    padding: 24px 32px 8px;
+    border-radius: 32px;
+  }
+  :global(.ant-tour-inner .ant-tour-footer) {
+    // @apply hidden;
+
+    @apply justify-center;
+  }
+  // :global(.ant-tour-inner .ant-tour-footer .ant-tour-indicators) {
+  //   @apply hidden;
+  // }
+  :global(.ant-tour-inner .ant-tour-footer .ant-tour-buttons) {
+    margin-inline-start: 0;
+  }
+  :global(
+      .ant-tour-inner .ant-tour-footer .ant-tour-buttons .ant-btn:last-child
+    ) {
+    margin-inline-start: 0;
+  }
+
+  :global(.ant-tour-prev-btn) {
+    @apply hidden;
+  }
+}
+
+.tourStepContainer {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: $color-neutral-800;
+
+  .layout {
+    @apply flex flex-col gap-4;
+  }
+
+  .titleWrapper {
+  }
+  .title {
+    font-size: 32px;
+    line-height: 1;
+    font-weight: 700;
+    color: $color-neutral-900;
+  }
+
+  .content {
+    @apply flex flex-col gap-2;
+  }
+
+  .highlight {
+    // font-size: 24px;
+    font-weight: 600;
+    color: #1296db;
+  }
+  .highlight-lg {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1296db;
+  }
+}

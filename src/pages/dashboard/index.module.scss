@@ -1,0 +1,52 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.page {
+  @apply h-full overflow-hidden;
+}
+
+.pageTitle {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  color: $color-neutral-900;
+
+  :global(.mobile) & {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+
+.page {
+  @apply relative w-full h-full overflow-hidden;
+}
+
+.bgLayer {
+  @apply absolute top-0 left-0 w-full h-full;
+  background: linear-gradient(
+    344.66deg,
+    #e8f7ff 12.69%,
+    #bdedff 38.82%,
+    #fffee5 81.94%
+  );
+}
+
+.contentLayer {
+  @apply absolute top-0 left-0 w-full h-full;
+}
+
+.pageContainer {
+  @apply h-full overflow-auto;
+
+  > .layout {
+    @apply flex flex-col gap-8 p-10;
+
+    :global(.mobile) & {
+      @apply gap-4 py-5 px-4;
+    }
+
+    > .heading {
+    }
+    > .main {
+    }
+  }
+}

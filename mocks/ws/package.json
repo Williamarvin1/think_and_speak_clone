@@ -1,0 +1,29 @@
+{
+  "name": "live-translation-mocks",
+  "version": "1.0.0",
+  "description": "Mock WebSocket server for live translation development and testing",
+  "main": "live-translation-server.js",
+  "scripts": {
+    "start": "node live-translation-server.js",
+    "dev": "nodemon live-translation-server.js",
+    "test": "node test-server.js"
+  },
+  "keywords": [
+    "websocket",
+    "live-translation",
+    "mock",
+    "testing",
+    "development"
+  ],
+  "author": "Development Team",
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.14.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

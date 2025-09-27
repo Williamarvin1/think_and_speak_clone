@@ -1,0 +1,264 @@
+.container {
+  @apply p-6
+        text-[16px] font-normal leading-[24px] 
+      text-[#262626] bg-[#FFFFFF] rounded-[40px];
+  box-shadow:
+    4px 6px 0px 0px #9dd3cfb2,
+    0px -4px 0px 0px #0000000d inset;
+
+  :global(.mobile) & {
+    @apply p-4 rounded-3xl text-[14px] leading-[22px];
+  }
+
+  > .layout {
+    @apply flex flex-col gap-4;
+
+    :global(.mobile) & {
+      @apply gap-3;
+    }
+
+    :global(.ant-divider) {
+      @apply hidden;
+
+      :global(.mobile) & {
+        @apply block;
+      }
+    }
+
+    > .heading {
+      @apply flex justify-center relative h-[32px];
+
+      :global(.mobile) & {
+        @apply h-[28px];
+      }
+
+      .title {
+        @apply absolute top-0 left-1/2 z-10
+              font-semibold text-[24px] leading-[32px] text-[#222222] text-center whitespace-nowrap;
+        transform: translateX(-50%);
+
+        :global(.mobile) & {
+          @apply text-[16px] leading-[28px];
+        }
+
+        &::after {
+          @apply absolute bottom-[2px] left-0 right-0 h-[8px] -z-10
+            bg-[#D8EFFF] rounded-lg;
+          content: '';
+
+          :global(.mobile) & {
+            @apply h-[6px];
+          }
+        }
+      }
+    }
+    > .main {
+    }
+  }
+}
+
+.analysisList {
+  @apply m-0 pl-4;
+
+  li::marker {
+    @apply text-[#444];
+  }
+
+  > .item {
+    @apply font-medium text-[18px] leading-[22px] text-[#444];
+
+    &:not(:last-child) {
+      @apply mb-4;
+
+      :global(.mobile) & {
+        @apply mb-1;
+      }
+    }
+
+    :global(.mobile) & {
+      @apply text-[14px];
+    }
+
+    > .layout {
+      @apply flex flex-col gap-3;
+
+      :global(.mobile) & {
+        @apply gap-2;
+      }
+    }
+  }
+}
+
+.assessList {
+  @apply flex flex-wrap mr-[-12px] mx-[-28px];
+
+  :global(.mobile) & {
+    // @apply;
+  }
+
+  > .itemWrapper {
+    @apply px-1 mb-2;
+    flex: 0 1 50%;
+
+    > .item {
+      @apply px-3 py-2 flex justify-center items-center gap-1
+              font-medium text-[18px] leading-[26px]
+            text-[#666] rounded-2xl border-[1px] border-solid border-[#eaeaea];
+
+      :global(.mobile) & {
+        @apply text-[14px] leading-[22px] rounded-lg;
+      }
+    }
+  }
+}
+
+.taskTable {
+  @apply py-6 px-3 ml-[-16px]
+        text-[#262626] bg-[#FFEDD8] rounded-[30px];
+
+  :global(.mobile) & {
+    @apply pt-3 px-1 pb-2 rounded-lg;
+  }
+
+  > .layout {
+    @apply flex flex-col gap-4;
+
+    :global(.mobile) & {
+      @apply gap-3;
+    }
+  }
+
+  .title {
+    @apply font-semibold text-[20px] leading-[28px] text-center
+          text-[#262626];
+
+    :global(.mobile) & {
+      @apply text-[14px] leading-[22px];
+    }
+  }
+
+  :global(.ant-table-wrapper .ant-table-thead > tr:first-child > th),
+  :global(.ant-table-container table > tbody > tr > td:first-child) {
+    @apply text-[#666];
+  }
+  :global(.ant-table-wrapper .ant-table-thead > tr > th) {
+    @apply py-2 px-3
+          text-[18px] leading-[26px] bg-white border-none;
+    :global(.mobile) & {
+      @apply py-1 text-[14px] leading-[22px];
+    }
+
+    &::before {
+      @apply hidden;
+    }
+    &:not(:first-child) {
+      border-left: 1px solid #0000001a;
+    }
+  }
+  :global(.ant-table-wrapper .ant-table-tbody > tr:nth-child(odd) > td) {
+    @apply bg-[#F9F9F9];
+  }
+  :global(.ant-table-wrapper .ant-table-tbody > tr > td) {
+    @apply py-2 px-3
+          text-[18px] leading-[26px] border-none;
+
+    :global(.mobile) & {
+      @apply py-1 text-[14px] leading-[22px];
+    }
+
+    &:not(:first-child) {
+      border-left: 1px solid #0000001a;
+    }
+  }
+  :global(
+      .ant-table-wrapper
+        .ant-table-container
+        table
+        > thead
+        > tr:first-child
+        > *:first-child
+    ) {
+    @apply rounded-tl-3xl;
+
+    :global(.mobile) & {
+      @apply rounded-tl-lg;
+    }
+  }
+  :global(
+      .ant-table-wrapper
+        .ant-table-container
+        table
+        > thead
+        > tr:first-child
+        > *:last-child
+    ) {
+    @apply rounded-tr-3xl;
+
+    :global(.mobile) & {
+      @apply rounded-tr-lg;
+    }
+  }
+  :global(.ant-table-container table > tbody > tr:last-child > td:first-child) {
+    @apply rounded-bl-3xl;
+
+    :global(.mobile) & {
+      @apply rounded-bl-lg;
+    }
+  }
+  :global(.ant-table-container table > tbody > tr:last-child > td:last-child) {
+    @apply rounded-br-3xl;
+
+    :global(.mobile) & {
+      @apply rounded-br-lg;
+    }
+  }
+  :global(.ant-table-wrapper .ant-table) {
+    @apply rounded-3xl;
+
+    :global(.mobile) & {
+      @apply rounded-lg;
+    }
+  }
+}
+
+.progress {
+  > .layout {
+    @apply flex items-center gap-4;
+
+    :global(.mobile) & {
+      @apply gap-3;
+    }
+
+    > .main {
+      @apply flex-auto;
+    }
+    > .extra {
+    }
+  }
+
+  :global(.ant-progress) {
+    @apply block;
+  }
+  :global(.ant-progress, .ant-progress-outer) {
+    :global(.mobile) & {
+      @apply flex;
+    }
+  }
+  :global(.ant-progress),
+  :global(.ant-progress .ant-progress-inner),
+  :global(.ant-progress .ant-progress-bg) {
+    height: 16px !important;
+
+    :global(.mobile) & {
+      height: 10px !important;
+    }
+  }
+}
+
+.scoreValue {
+  @apply font-bold text-[24px] leading-[32px];
+
+  :global(.mobile) & {
+    @apply text-[18px] leading-[26px];
+  }
+}

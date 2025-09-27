@@ -1,0 +1,189 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.container {
+  @apply h-full overflow-hidden;
+
+  background: linear-gradient(
+    345deg,
+    #e8f7ff 12.69%,
+    #bdedff 38.82%,
+    #fffee5 81.94%
+  );
+}
+
+.welcome {
+  @apply relative;
+
+  margin: 0 auto;
+  padding: 48px 0;
+  max-width: min(90%, 1280px);
+
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 400;
+  color: $color-neutral-700;
+
+  :global(.mobile) & {
+    font-size: 18px;
+    line-height: 24px;
+  }
+}
+
+.title {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  color: $color-neutral-900;
+
+  :global(.mobile) & {
+    font-size: 28px;
+    line-height: 36px;
+  }
+}
+.title-h2 {
+  font-weight: 600;
+  color: $color-neutral-900;
+}
+
+.ending {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
+  color: $color-neutral-900;
+}
+.highlight {
+  color: #3695e5;
+  font-weight: 900;
+}
+
+.panel {
+  @apply relative;
+
+  background-color: #fff;
+  border-radius: 32px;
+
+  :global(.mobile) & {
+    border-radius: 16px;
+  }
+}
+
+.feature {
+  @apply flex;
+
+  :global(.mobile) & {
+    @apply flex-col items-center;
+  }
+
+  .image {
+    width: 238px;
+    min-height: 196px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      object-fit: contain;
+      overflow: hidden;
+    }
+  }
+  .content {
+    @apply flex-1 flex flex-col gap-3;
+
+    padding: 24px 20px;
+
+    :global(.mobile) & {
+      @apply items-center;
+    }
+  }
+  .title {
+    @apply relative;
+
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+    color: $color-neutral-900;
+
+    .decorator {
+      @apply absolute;
+
+      top: -4px;
+      left: -20px;
+
+      width: 178px;
+      height: 42px;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+    }
+  }
+  .description {
+    @apply flex-1;
+  }
+  .link {
+  }
+}
+
+.decorator-children {
+  @apply absolute;
+
+  top: -66px;
+  right: 0;
+
+  img {
+    width: 270px;
+    height: 73px;
+    object-fit: contain;
+  }
+}
+.decorator-parting-face {
+  @apply absolute;
+
+  top: -30px;
+  right: -30px;
+  transform: rotateZ(-11deg);
+
+  &::after {
+    content: '🥳';
+    font-size: 48px;
+    line-height: 48px;
+  }
+
+  :global(.mobile) & {
+    right: -10px;
+  }
+}
+.decorator-party-popper {
+  @apply absolute;
+
+  top: -30px;
+  left: -30px;
+  transform: rotateZ(-80deg);
+
+  &::after {
+    content: '🎉';
+    font-size: 48px;
+    line-height: 48px;
+  }
+}
+.decorator-confetti-ball {
+  @apply absolute;
+
+  bottom: -15px;
+  right: -30px;
+  transform: rotateZ(23deg);
+
+  &::after {
+    content: '🎊';
+    font-size: 48px;
+    line-height: 48px;
+  }
+
+  :global(.mobile) & {
+    right: -5px;
+  }
+}

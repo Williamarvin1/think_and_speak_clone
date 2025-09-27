@@ -1,0 +1,54 @@
+@use '/src/styles/theme/color.module' as *;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  margin-top: 40px;
+  text-align: center;
+}
+
+.title {
+  margin-bottom: 32px;
+  font-size: 24px;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.averageScoreContainer {
+  display: flex;
+}
+
+.averageScore {
+  width: 30%;
+  align-items: end;
+  font-weight: 500;
+  .score {
+    color: $overall-display-score;
+    font-size: 80px;
+  }
+  .description {
+    color: $overall-display-score-description;
+    font-size: 32px;
+  }
+}
+
+.categoryScoreContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  color: $overall-display-category-score;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.categoryScore {
+  width: 120px;
+  margin-right: 12px;
+  .score {
+    font-size: 60px;
+  }
+  .description {
+    color: $overall-display-score-description;
+    font-size: 32px;
+  }
+}

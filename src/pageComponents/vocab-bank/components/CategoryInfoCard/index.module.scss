@@ -1,0 +1,83 @@
+.card {
+  @apply px-6 py-8 overflow-hidden
+        font-medium text-[16px] leading-[24px] 
+        text-[#666] bg-[#fff] rounded-2xl;
+
+  :global(.mobile) & {
+    @apply px-4 py-5
+          text-[14px] leading-[18px];
+  }
+
+  > .layout {
+    @apply flex flex-col gap-6;
+
+    :global(.mobile) & {
+      @apply gap-4;
+    }
+  }
+}
+
+.info {
+  @apply relative whitespace-normal pr-[60px];
+  word-break: break-word;
+
+  .text-primary {
+    @apply pr-4 font-semibold text-[24px] leading-[32px] text-[#444];
+
+    :global(.mobile) & {
+      @apply text-[16px] leading-[24px];
+    }
+  }
+  .text-secondary {
+    @apply text-[14px] leading-[18px];
+  }
+  .text-highlight {
+    @apply font-bold text-[#fd7a24];
+  }
+
+  .introduction {
+    // @apply pr-[60px];
+  }
+}
+
+.desc {
+  @apply px-3 py-4 flex flex-col gap-2
+        bg-[#f8f8f8] rounded-lg;
+
+  > .item {
+    @apply font-medium text-[16px] leading-[24px] text-[#444];
+
+    > .layout {
+      @apply flex items-center gap-2;
+
+      > .icon {
+        @apply text-[#26A347];
+      }
+      > .label {
+        @apply text-[#666];
+      }
+    }
+  }
+}
+
+.progress {
+  @apply absolute top-1/2 right-[-48px] w-[100px] h-[100px]
+        bg-[#E3FFEA] rounded-full;
+
+  transform: translateY(-50%);
+
+  :global(.ant-progress.ant-progress-circle .ant-progress-text) {
+    @apply left-[-5px] font-semibold text-[20px] leading-[32px] text-[#38D561];
+  }
+}
+
+.points {
+  @apply absolute top-0 right-0;
+
+  :global(.tablet) & {
+    // @apply ;
+  }
+  :global(.mobile) & {
+    // @apply top-5 right-4;
+  }
+}

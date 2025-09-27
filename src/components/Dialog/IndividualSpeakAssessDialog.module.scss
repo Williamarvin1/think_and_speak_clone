@@ -1,0 +1,407 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.individualSpeakAssessDialog {
+  width: 791px !important;
+
+  & :global(.ant-modal-content) {
+    padding: 80px;
+    border-radius: 16px;
+  }
+
+  &:global(.mobile) {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 100%;
+    margin: 0 !important;
+    position: absolute;
+    top: auto !important;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow-y: auto;
+
+    & :global(.ant-modal-content) {
+      padding: 40px 20px;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+  }
+
+  &:global(.tablet) {
+    width: 720px !important;
+
+    & :global(.ant-modal-content) {
+      padding: 40px;
+    }
+  }
+}
+
+.individualSpeakAssessDialogBody {
+  :global(.mobile) & {
+  }
+}
+
+.progressWrapper {
+  position: relative;
+  width: 248;
+  height: 248;
+
+  :global(.mobile) & {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+.overallScoreWrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.overallScoreValue {
+  // color: #31d05b;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 56px;
+
+  :global(.mobile) & {
+    font-size: 44px;
+    line-height: 48px;
+  }
+}
+.overallScoreText {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+
+  :global(.mobile) & {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+.mascotImageWrapper {
+  width: 320px;
+  height: 268px;
+
+  img {
+    @apply w-full h-full object-contain;
+  }
+
+  :global(.mobile) & {
+    width: 200px;
+    height: 150px;
+  }
+}
+
+.assessmentHolder {
+  // padding: 32px;
+  border-radius: 16px;
+  background-color: var(--white);
+  color: #454545;
+  font-size: 24px;
+  line-height: 32px;
+  & > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    // display: grid;
+    // grid-template-columns: 1fr 1fr 1fr 1fr;
+    align-items: center;
+    gap: 12px;
+
+    & > div[data-score] {
+      display: flex;
+      // width: max-content;
+      // width: 200px;
+      flex-direction: column;
+      // margin-right: 12px;
+      -webkit-border-radius: 16px;
+      -moz-border-radius: 16px;
+      -ms-border-radius: 16px;
+      -o-border-radius: 16px;
+      border-radius: 16px;
+      padding: 12px 24px;
+      text-align: center;
+      min-width: 140px;
+
+      :global(.mobile) & {
+        padding: 6px 12px;
+      }
+
+      // Use CSS variables to get property values and style them
+      // color: var(--outstanding-word-c);
+
+      // Calculate and set the color
+      // @for $i from 0 through 100 {
+      //   &[data-score='#{$i}'] {
+      //     @if $i <= 50 {
+      //       background-color: var(--word-red-bgc);
+      //       & > span:first-child {
+      //         color: var(--word-red-fgc);
+      //       }
+      //     } @else if $i <= 60 {
+      //       background-color: var(--word-orange-bgc);
+      //       & > span:first-child {
+      //         color: var(--word-orange-fgc);
+      //       }
+      //     } @else if $i <= 70 {
+      //       background-color: var(--word-yellow-bgc);
+      //       & > span:first-child {
+      //         color: var(--word-yellow-fgc);
+      //       }
+      //     } @else if $i <= 90 {
+      //       background-color: var(--word-green-bgc);
+      //       & > span:first-child {
+      //         color: var(--word-green-fgc);
+      //       }
+      //     } @else {
+      //       background-color: var(--word-blue-bgc);
+      //       & > span:first-child {
+      //         color: var(--word-blue-fgc);
+      //       }
+      //     }
+      //   }
+      // }
+
+      & > span {
+        // display: flex;
+        // justify-content: center;
+        // padding: 4px 16px;
+      }
+      & > span:last-child {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 24px;
+
+        :global(.mobile) & {
+          font-size: 13px;
+          line-height: 18px;
+        }
+      }
+      & > span:first-child {
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 40px;
+
+        :global(.mobile) & {
+          font-size: 24px;
+          line-height: 32px;
+        }
+      }
+    }
+  }
+}
+
+.assessRed {
+  background-color: var(--word-red-bgc);
+  & > span:first-child {
+    color: var(--word-red-fgc);
+  }
+}
+.assessOrange {
+  background-color: var(--word-orange-bgc);
+  & > span:first-child {
+    color: var(--word-orange-fgc);
+  }
+}
+.assessYellow {
+  background-color: var(--word-yellow-bgc);
+  & > span:first-child {
+    color: var(--word-yellow-fgc);
+  }
+}
+.assessGreen {
+  background-color: var(--word-green-bgc);
+  & > span:first-child {
+    color: var(--word-green-fgc);
+  }
+}
+.assessBlue {
+  background-color: var(--word-blue-bgc);
+  & > span:first-child {
+    color: var(--word-blue-fgc);
+  }
+}
+
+.paragraphHolder {
+  // padding: 32px;
+  border-radius: 16px;
+  background-color: var(--white);
+  color: #454545;
+  font-size: 24px;
+  line-height: 32px;
+  & > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+
+    :global(.mobile) & {
+      gap: 6px;
+    }
+
+    & > div[data-score] {
+      display: flex;
+      width: max-content;
+      flex-direction: column;
+      // margin-right: 12px;
+
+      // Use CSS variables to get property values and style them
+      // color: var(--outstanding-word-c);
+
+      // Calculate and set the color
+      // @for $i from 0 through 100 {
+      //   &[data-score='#{$i}'] {
+      //     @if $i == 0 {
+      //       color: var(--word-gray-fgc);
+      //       & > span:last-child {
+      //         background-color: var(--word-gray-bgc);
+      //       }
+      //     } @else if $i <= 50 {
+      //       color: var(--word-red-fgc);
+      //       & > span:last-child {
+      //         background-color: var(--word-red-bgc);
+      //       }
+      //     } @else if $i <= 60 {
+      //       color: var(--word-orange-fgc);
+      //       & > span:last-child {
+      //         background-color: var(--word-orange-bgc);
+      //       }
+      //     } @else if $i <= 70 {
+      //       color: var(--word-yellow-fgc);
+      //       & > span:last-child {
+      //         background-color: var(--word-yellow-bgc);
+      //       }
+      //     } @else if $i <= 90 {
+      //       color: var(--word-green-fgc);
+      //       & > span:last-child {
+      //         background-color: var(--word-green-bgc);
+      //       }
+      //     } @else {
+      //       color: var(--word-blue-fgc);
+      //       & > span:last-child {
+      //         background-color: var(--word-blue-bgc);
+      //       }
+      //     }
+      //   }
+      // }
+
+      & > span {
+        display: flex;
+        justify-content: center;
+      }
+      & > span:last-child {
+        padding: 4px 16px;
+        -webkit-border-radius: 4px;
+        -moz-border-radius: 4px;
+        -ms-border-radius: 4px;
+        -o-border-radius: 4px;
+        border-radius: 4px;
+        font-weight: 600;
+
+        :global(.mobile) & {
+          padding: 4px 8px;
+        }
+      }
+      & > span:first-child {
+        font-size: 16px;
+      }
+
+      :global(.mobile) & {
+        font-size: 13px;
+        line-height: 18px;
+      }
+    }
+  }
+}
+
+.wordAssess {
+  .tag {
+    .layout {
+      @apply flex items-center;
+
+      gap: 8px;
+
+      :global(.mobile) & {
+        gap: 2px;
+      }
+    }
+  }
+
+  .playButton {
+    @apply flex items-center;
+
+    cursor: pointer;
+  }
+  .icon {
+    width: 24px;
+    height: 24px;
+
+    :global(.mobile) & {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+.wordGray {
+  color: var(--word-gray-fgc);
+
+  .tag {
+    background-color: var(--word-gray-bgc);
+  }
+  .icon * {
+    fill: var(--word-gray-fgc);
+  }
+}
+.wordRed {
+  color: var(--word-red-fgc);
+
+  .tag {
+    background-color: var(--word-red-bgc);
+  }
+  .icon * {
+    fill: var(--word-red-fgc);
+  }
+}
+.wordOrange {
+  color: var(--word-orange-fgc);
+
+  .tag {
+    background-color: var(--word-orange-bgc);
+  }
+  .icon * {
+    fill: var(--word-orange-fgc);
+  }
+}
+.wordYellow {
+  color: var(--word-yellow-fgc);
+
+  .tag {
+    background-color: var(--word-yellow-bgc);
+  }
+  .icon * {
+    fill: var(--word-yellow-fgc);
+  }
+}
+.wordGreen {
+  color: var(--word-green-fgc);
+
+  .tag {
+    background-color: var(--word-green-bgc);
+  }
+  .icon * {
+    fill: var(--word-green-fgc);
+  }
+}
+.wordBlue {
+  color: var(--word-blue-fgc);
+
+  .tag {
+    background-color: var(--word-blue-bgc);
+  }
+  .icon * {
+    fill: var(--word-blue-fgc);
+  }
+}

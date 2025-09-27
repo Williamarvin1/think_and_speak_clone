@@ -1,0 +1,143 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.page {
+  @apply p-10 flex flex-col gap-6;
+
+  :global(.mobile) & {
+    @apply px-4 py-6 gap-3;
+  }
+}
+
+.pageTitle {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  color: $color-neutral-900;
+
+  :global(.mobile) & {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+
+.pageMainLayout {
+  @apply flex flex-col gap-4;
+
+  :global(.mobile) & {
+    @apply gap-2;
+  }
+}
+
+.panel {
+  padding: 24px;
+  background-color: #ffffff;
+  border-radius: 4px;
+}
+
+.userProfile {
+  padding: 16px;
+  width: 260px;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: #444444;
+  background: linear-gradient(
+    163.06deg,
+    rgba(210, 250, 255, 0.68) 5.41%,
+    #dcefff 63.25%,
+    rgba(255, 255, 255, 0.7) 98.91%
+  );
+  border-radius: 4px;
+
+  .layout {
+    @apply h-full flex flex-col justify-center items-center gap-8;
+  }
+}
+.userAvatar {
+  @apply flex justify-center items-center rounded-full;
+
+  width: 84px;
+  height: 84px;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1;
+  color: #ffffff;
+  background: linear-gradient(170.63deg, #81d9ff 7.08%, #0a83fc 69.97%);
+}
+.userInfoLayout {
+  @apply flex flex-col items-center gap-4;
+}
+.userName {
+  color: #262626;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+}
+.userEmail {
+}
+
+.desc {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #444444;
+
+  .primary {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 40px;
+    color: #262626;
+  }
+  .secondary {
+    color: #666666;
+  }
+  .bold {
+    color: #262626;
+  }
+}
+.descTitle {
+  color: #999999;
+}
+.descTitleSecondary {
+  font-weight: 700;
+  color: #262626;
+}
+
+.listLayout {
+}
+.listTitle {
+  padding: 8px 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #262626;
+}
+.list {
+  :global(.ant-table-wrapper .ant-table) {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    color: #444444;
+  }
+
+  :global(.ant-table-wrapper .ant-table-thead > tr > th) {
+    @apply px-0 py-2;
+
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    color: #999999;
+    background: unset;
+    border-bottom: unset;
+
+    &::before {
+      @apply hidden;
+    }
+  }
+
+  :global(.ant-table-wrapper .ant-table-tbody > tr > td) {
+    @apply px-0 py-2;
+
+    border-bottom: unset;
+  }
+}

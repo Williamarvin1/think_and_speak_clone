@@ -1,0 +1,105 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.page {
+  @apply h-full w-full relative;
+}
+
+.pageBg {
+  @apply absolute top-0 left-0 w-full h-full overflow-hidden;
+
+  img {
+    @apply w-full h-full object-cover;
+  }
+}
+
+.pageContainer {
+  @apply absolute top-0 left-0 h-full w-full overflow-hidden;
+
+  :global(.mobile) & {
+  }
+
+  > .layout {
+    @apply flex flex-col h-full overflow-hidden;
+
+    :global(.mobile) & {
+    }
+  }
+}
+
+.pageHeader {
+  @apply p-6;
+
+  border-bottom: 1px solid #d9d9d9;
+
+  :global(.mobile) & {
+    @apply px-4;
+  }
+}
+
+.pageMain {
+  @apply flex-auto overflow-auto;
+
+  :global(.mobile) & {
+  }
+
+  > .layout {
+    @apply flex flex-col h-full overflow-hidden;
+
+    // :global(.mobile) & {
+    //   @apply h-auto overflow-auto;
+    // }
+  }
+}
+
+.pageContentHeader {
+  @apply px-6 pt-6 pb-6;
+
+  :global(.mobile) & {
+    @apply p-4;
+  }
+}
+
+.pageContentMain {
+  @apply flex-auto overflow-hidden;
+
+  :global(.mobile) & {
+    // @apply flex-none overflow-auto;
+  }
+
+  > .layout {
+    @apply h-full flex flex-col px-6 pb-4 gap-4;
+
+    :global(.mobile) & {
+      @apply px-4 gap-6;
+    }
+
+    > .heading {
+      @apply flex-none;
+      // @apply h-full w-[440px] flex-none overflow-auto px-5 py-6;
+
+      // :global(.mobile) & {
+      //   @apply h-auto w-full p-0;
+      // }
+    }
+    > .main {
+      @apply flex-auto overflow-hidden;
+      // @apply flex-auto h-full overflow-auto px-5 py-6;
+
+      // :global(.mobile) & {
+      //   @apply flex-none h-auto p-0;
+      // }
+    }
+  }
+}
+
+.pageTitle {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  color: $color-neutral-900;
+
+  :global(.mobile) & {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}

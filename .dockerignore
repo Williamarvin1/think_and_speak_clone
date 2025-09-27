@@ -1,0 +1,9 @@
+.gitignore
+.dockerignore
+.gitlab
+.husky
+.vscode
+nodeul_modules
+Dockerfile
+docker
+.git

@@ -1,0 +1,59 @@
+.page {
+  @apply relative w-full h-full overflow-hidden;
+}
+
+.pageContainer {
+  @apply absolute top-0 left-0 w-full h-full overflow-hidden
+        font-medium text-[20px] leading-[28px] text-[#666];
+
+  > .layout {
+    @apply flex flex-col;
+
+    > .header {
+      @apply flex-none p-6
+            border-0 border-b-[1px] border-solid border-[#d9d9d9];
+    }
+    > .main {
+      @apply flex-auto overflow-hidden;
+    }
+  }
+}
+
+.pageMain {
+  @apply h-full overflow-auto;
+
+  > .layout {
+    @apply p-10 flex flex-col gap-10;
+
+    > .header {
+    }
+    > .main {
+    }
+  }
+}
+
+.pageTitle {
+  @apply font-bold text-[40px] leading-[48px] text-[#222];
+}
+
+.panel {
+  @apply bg-white rounded-2xl;
+
+  :global(.ant-list-split .ant-list-item) {
+    @apply py-5 px-6;
+  }
+  :global(.ant-list-split .ant-list-item):first-child {
+    @apply rounded-t-2xl;
+  }
+  :global(.ant-list-split .ant-list-item):last-child {
+    @apply rounded-b-2xl;
+  }
+  :global(.ant-list-split .ant-list-item):not(:last-child) {
+    border-bottom: 1px solid #0000000d;
+  }
+  :global(
+      .ant-list .ant-list-item .ant-list-item-meta .ant-list-item-meta-title
+    ) {
+    @apply m-0;
+  }
+}

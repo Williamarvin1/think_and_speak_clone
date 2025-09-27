@@ -1,0 +1,496 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.AppContainer {
+  position: relative;
+  height: 100%;
+  color: $color-neutral-700;
+  background-color: $color-primary-50;
+  overflow: hidden;
+}
+
+.AppLayout {
+  @apply h-full relative flex flex-col;
+}
+
+.AppMain {
+  @apply relative;
+
+  width: 100%;
+  height: 100%;
+  // padding-left: 64px;
+  overflow: hidden;
+}
+
+.AppSider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  // width: 64px;
+  height: 100%;
+  background-color: #ffffff;
+
+  width: 208px;
+  transition: width 0.3s;
+
+  .SiderCollapsed & {
+    width: 64px;
+  }
+
+  :global(.mobile) & {
+    display: none;
+  }
+}
+
+.AppHeader {
+  height: 57px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #f0f0f0;
+}
+.AppHeaderLayout {
+  @apply flex;
+}
+.AppHeaderLeft {
+  height: 100%;
+}
+.AppHeaderMain {
+  @apply flex-1 flex items-center;
+  height: 100%;
+  padding: 0 40px;
+
+  :global(.mobile) & {
+    padding: 0 8px;
+  }
+}
+.AppHeaderRight {
+  @apply flex items-center gap-3 mr-10;
+  height: 100%;
+
+  :global(.mobile) & {
+    @apply hidden;
+  }
+}
+
+.AppContent {
+  flex: 1;
+  height: 0;
+  overflow: auto;
+
+  padding-left: 208px;
+  transition: padding-left 0.3s;
+
+  .SiderCollapsed & {
+    padding-left: 64px;
+
+    :global(.mobile) & {
+      padding-left: 0;
+    }
+  }
+
+  :global(.mobile) & {
+    padding-left: 0;
+  }
+}
+
+.AppTitle {
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1;
+  color: $color-primary-500;
+
+  :global(.mobile) & {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+.MenuAction {
+  @apply flex justify-center items-center;
+  width: 64px;
+  height: 100%;
+  // border-bottom: 1px solid #f0f0f0;
+  box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+
+  &:hover {
+    .MenuIcon > svg > path,
+    .MenuIcon > svg > g > path {
+      fill: $color-primary-500;
+    }
+  }
+
+  .MenuIcon {
+    // width: 36px;
+    // height: 36px;
+
+    width: 32px;
+    height: 32px;
+
+    > svg {
+      width: 100%;
+      height: 100%;
+
+      > path,
+      > g > path {
+        transition: all 0.2s ease-in-out;
+      }
+    }
+  }
+
+  &:global(.active) {
+    .MenuIcon > svg > path,
+    .MenuIcon > svg > g > path {
+      fill: $color-primary-500;
+    }
+  }
+
+  :global(.mobile) & {
+    box-shadow: none;
+  }
+}
+
+.UserInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 16px;
+  background-color: $color-primary-50;
+  border-radius: 90px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    background-color: $color-primary-100;
+  }
+
+  :global(.mobile) & {
+    display: none;
+  }
+}
+.UserAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  overflow: hidden;
+  object-fit: cover;
+  background-color: transparent;
+}
+.UserName {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 26px;
+  color: $color-primary-600;
+}
+
+.Menu {
+  display: flex;
+  flex-direction: column;
+}
+.MenuItemWrapper {
+  position: relative;
+  text-decoration: none;
+
+  // .SiderCollapsed &:first-child {
+  //   .MenuItem {
+  //     width: 64px;
+  //     height: 56px;
+  //     padding: 10px 14px;
+
+  //     .MenuIcon {
+  //       width: 32px;
+  //       height: 32px;
+  //     }
+  //   }
+  // }
+  .SiderCollapsed &:hover .MenuItemFloating {
+    display: flex;
+  }
+}
+.MenuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  // width: 64px;
+  height: 64px;
+  padding: 14px;
+  cursor: pointer;
+
+  // height: 56px;
+
+  .MenuIcon > svg > path,
+  .MenuIcon > svg > g > path {
+    fill: #bfbfbf;
+  }
+
+  &:hover {
+    .MenuIcon > svg > path,
+    .MenuIcon > svg > g > path {
+      fill: $color-primary-500;
+    }
+    .MenuItemTitle {
+      color: $color-primary-500;
+    }
+  }
+  &:global(.active) {
+    .MenuIcon > svg > path,
+    .MenuIcon > svg > g > path {
+      fill: $color-primary-500;
+    }
+    .MenuItemTitle {
+      color: $color-primary-500;
+    }
+  }
+
+  .SiderCollapsed & {
+    justify-content: center;
+    align-items: center;
+    width: 64px;
+    height: 64px;
+  }
+
+  .MenuIcon {
+    // width: 36px;
+    // height: 36px;
+
+    width: 32px;
+    height: 32px;
+
+    > svg {
+      width: 100%;
+      height: 100%;
+
+      > path,
+      > g > path {
+        transition: all 0.2s ease-in-out;
+      }
+    }
+  }
+}
+.MenuItemTitle {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 29px;
+  // color: $color-primary-500;
+  white-space: normal;
+
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #bfbfbf;
+  transition: all 0.2s ease-in-out;
+
+  .SiderCollapsed & {
+    display: none;
+  }
+
+  .MenuItem.sm & {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+.MenuItemFloating {
+  position: absolute;
+  display: none;
+  // display: flex;
+  align-items: center;
+  gap: 10px;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  padding: 14px;
+  height: 64px;
+  background-color: #ffffff;
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+
+  .MenuIcon > svg > path,
+  .MenuIcon > svg > g > path {
+    fill: $color-primary-500;
+  }
+  .MenuItemTitle {
+    display: flex;
+    color: $color-primary-500;
+  }
+}
+
+.SiderCollapseButton {
+  position: absolute;
+  // inset-block-start: 18px;
+  // z-index: 101;
+  width: 24px;
+  height: 24px;
+  text-align: center;
+  border-radius: 40px;
+  inset-inline-end: -13px;
+  transition: transform 0.3s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  color: rgba(0, 0, 0, 0.25);
+  background-color: #ffffff;
+  box-shadow:
+    0 2px 8px -2px rgba(0, 0, 0, 0.05),
+    0 1px 4px -1px rgba(25, 15, 15, 0.07),
+    0 0 1px 0 rgba(0, 0, 0, 0.08);
+
+  inset-block-start: 44px;
+  z-index: 51;
+
+  &:hover {
+    color: rgba(0, 0, 0, 0.65);
+    box-shadow:
+      0 4px 16px -4px rgba(0, 0, 0, 0.05),
+      0 2px 8px -2px rgba(25, 15, 15, 0.07),
+      0 1px 2px 0 rgba(0, 0, 0, 0.08);
+  }
+
+  & svg {
+    transition: transform 0.3s;
+    transform: rotate(90deg);
+
+    .SiderCollapsed & {
+      transform: rotate(-90deg);
+    }
+  }
+}
+
+.DrawerMenu {
+  :global(.ant-drawer-header) {
+    display: none;
+  }
+  :global(.ant-drawer-body) {
+    padding: 0;
+  }
+}
+
+.tour {
+  :global(.mobile) &:global(.ant-tour) {
+    width: 360px;
+  }
+
+  :global(.ant-tour-arrow) {
+    // width: 48px;
+    // height: 48px;
+  }
+  :global(.ant-tour-inner) {
+    background: linear-gradient(318deg, #d0f3ff 34.43%, #fffee5 74.65%);
+    border-radius: 32px;
+  }
+  :global(.ant-tour-inner .ant-tour-header) {
+    @apply w-full;
+
+    padding: 32px 42px 8px;
+    border-radius: 32px;
+  }
+  :global(.ant-tour-inner .ant-tour-footer) {
+    // @apply hidden;
+
+    @apply justify-center;
+
+    padding-bottom: 24px;
+  }
+  // :global(.ant-tour-inner .ant-tour-footer .ant-tour-indicators) {
+  //   @apply hidden;
+  // }
+  :global(.ant-tour-inner .ant-tour-footer .ant-tour-buttons) {
+    margin-inline-start: 0;
+  }
+  :global(
+      .ant-tour-inner .ant-tour-footer .ant-tour-buttons .ant-btn:last-child
+    ) {
+    margin-inline-start: 0;
+  }
+
+  :global(.ant-tour-prev-btn) {
+    @apply hidden;
+  }
+}
+
+.tourStepContainer {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: $color-neutral-800;
+
+  .layout {
+    @apply flex flex-col gap-4;
+  }
+
+  .titleWrapper {
+  }
+  .title {
+    @apply relative;
+
+    font-size: 32px;
+    line-height: 1;
+    font-weight: 700;
+    color: $color-neutral-900;
+
+    .decorator {
+      @apply absolute;
+
+      top: -4px;
+      left: -20px;
+
+      width: 178px;
+      height: 42px;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+    }
+  }
+
+  .content {
+    @apply flex flex-col gap-2;
+  }
+
+  .highlight {
+    // font-size: 24px;
+    font-weight: 600;
+    color: #1296db;
+  }
+  .highlight-lg {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1296db;
+  }
+}
+
+.layoutCourse {
+  @apply relative;
+
+  padding-right: 96px;
+  // padding-bottom: 24px;
+}
+
+.layoutWord {
+  @apply relative;
+
+  padding-right: 96px;
+}
+
+.layoutScript {
+  @apply relative;
+
+  padding-right: 32px;
+}
+
+.layoutAI {
+  @apply relative;
+
+  padding-right: 32px;
+}
+
+.layoutInfo {
+  @apply relative;
+}

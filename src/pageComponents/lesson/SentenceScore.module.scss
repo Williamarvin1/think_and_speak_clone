@@ -1,0 +1,39 @@
+@use '/src/styles/theme/color.module' as *;
+
+.container {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  padding: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.description {
+  color: $sentence-score-description;
+}
+
+.wordContainer {
+  display: flex;
+  flex-direction: row;
+}
+
+.score {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: solid 2px $sentence-score-border;
+  border-radius: 50%;
+  color: $sentence-score;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.resultJson {
+  overflow: scroll;
+  width: 100%;
+  height: 320px;
+  padding: 8px;
+}

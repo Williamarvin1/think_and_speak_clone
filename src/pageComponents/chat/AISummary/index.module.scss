@@ -1,0 +1,138 @@
+.summarySection {
+  @apply rounded-[16px] px-4 pt-4 pb-8 text-[16px] font-normal leading-[24px] text-[#262626] bg-[#FFF9ED];
+
+  :global(.mobile) & {
+    @apply px-3 pt-3 pb-5 rounded-[12px] text-[14px] leading-[22px];
+  }
+
+  > .layout {
+    @apply flex flex-col gap-4;
+
+    :global(.mobile) & {
+      @apply gap-3;
+    }
+  }
+
+  .title {
+    @apply font-semibold text-[24px] leading-[32px] text-[#222222] text-center;
+
+    :global(.mobile) & {
+      @apply text-[16px] leading-[28px];
+    }
+  }
+}
+
+.summaryCard {
+  @apply p-4 rounded-[16px] bg-[#FFF1DA];
+
+  :global(.mobile) & {
+    @apply p-2 rounded-[8px];
+  }
+
+  > .layout {
+    @apply flex flex-col gap-3;
+
+    :global(.mobile) & {
+      @apply gap-2;
+    }
+  }
+  .header {
+    @apply cursor-pointer rounded-[6px] py-1 px-2 mx-[-8px];
+
+    transition: all 0.2s ease-out;
+
+    &:hover {
+      @apply bg-[#ffcf9e];
+    }
+
+    :global(.mobile) & {
+      @apply px-1 mx-[-4px];
+    }
+  }
+  .title {
+    @apply text-left font-semibold text-[18px] leading-none text-[#FD7A24D9];
+
+    :global(.mobile) & {
+      @apply text-[14px] leading-[22px];
+    }
+  }
+  .collapseIcon {
+    @apply text-[18px] text-[#FD7A24D9];
+
+    transition: all 0.2s;
+  }
+  .content {
+    @apply pb-2;
+
+    :global(.mobile) & {
+      @apply pb-1;
+    }
+  }
+
+  &.collapsed {
+    .collapseIcon {
+      transform: rotateX(180deg) !important;
+    }
+
+    .content {
+      @apply hidden;
+    }
+  }
+}
+
+.suggestionCard {
+  @apply p-4 rounded-[16px] bg-[#E8F3E8];
+
+  :global(.mobile) & {
+    @apply p-2 rounded-[8px];
+  }
+
+  > .layout {
+    @apply flex flex-col gap-3;
+
+    :global(.mobile) & {
+      @apply gap-2;
+    }
+  }
+
+  .header {
+    @apply cursor-pointer rounded-[6px] py-1 px-2 mx-[-8px];
+
+    transition: all 0.2s ease-out;
+
+    &:hover {
+      @apply bg-[#8fc999];
+    }
+
+    :global(.mobile) & {
+      @apply px-1 mx-[-4px];
+    }
+  }
+  .title {
+    @apply text-left font-semibold text-[18px] leading-none text-[#26A347D9];
+
+    :global(.mobile) & {
+      @apply text-[14px] leading-[22px];
+    }
+  }
+  .collapseIcon {
+    @apply text-[18px] text-[#26A347D9];
+  }
+  .content {
+    @apply pb-2;
+
+    :global(.mobile) & {
+      @apply pb-1;
+    }
+  }
+
+  &.collapsed {
+    .collapseIcon {
+      transform: rotateX(180deg) !important;
+    }
+
+    .content {
+      @apply hidden;
+    }
+  }
+}

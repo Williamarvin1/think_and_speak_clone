@@ -1,0 +1,99 @@
+.welcomeTrailing {
+  @apply flex justify-center items-center px-10 pb-[52px];
+
+  button {
+    @apply min-w-[218px];
+  }
+
+  :global(.mobile) & {
+    @apply pb-6;
+  }
+}
+
+.root {
+  @apply flex flex-col items-center gap-10 pt-20 relative;
+  height: calc(100% + 102px);
+  min-height: 828px;
+  margin-bottom: -102px;
+  overflow: auto;
+
+  :global(.mobile) & {
+    @apply pt-10 gap-6;
+    margin-bottom: -94px;
+    height: calc(100% + 94px);
+    min-height: 680px;
+  }
+}
+
+.title {
+  @apply absolute top-[80px]
+        text-center italic font-bold text-[32px] leading-[40px] text-[#3695E5];
+
+  :global(.mobile) & {
+    @apply text-[24px] leading-[32px] top-[40px];
+  }
+}
+
+.mascot {
+  @apply flex-auto pt-[120px] w-full;
+
+  :global(.mobile) & {
+    @apply pt-[84px];
+  }
+}
+
+.mascotContainer {
+  @apply absolute bottom-[50px] left-1/2 flex flex-col max-w-[700px] w-full;
+  transform: translateX(-50%);
+
+  :global(.mobile) & {
+    @apply bottom-[80px];
+  }
+}
+
+.mascotBubble {
+  @apply relative w-full;
+}
+.mascotBubbleBg {
+  @apply w-full h-[220px];
+
+  img {
+    @apply w-full h-full object-contain;
+  }
+}
+.mascotBubbleText {
+  @apply absolute top-0 left-0 w-full h-full flex flex-col px-10 pt-10 pb-10 gap-4
+        font-semibold text-[20px] leading-[28px] text-[#444];
+
+  .highlight {
+    @apply text-[#3695E5];
+  }
+
+  :global(.mobile) & {
+    @apply text-[16px] leading-[24px] px-4 pt-6 pb-12 gap-3 justify-center;
+  }
+}
+
+.mascotImage {
+  @apply w-[200px] h-[400px];
+
+  :global(.mobile) & {
+    @apply w-[140px] h-[260px] relative left-12;
+  }
+
+  img {
+    @apply w-full h-full object-contain;
+  }
+}
+
+.mascotBottom {
+  @apply absolute bottom-0 left-0 w-full h-[250px];
+
+  :global(.mobile) & {
+    @apply h-[240px];
+  }
+
+  img {
+    @apply w-full h-full object-fill;
+  }
+}

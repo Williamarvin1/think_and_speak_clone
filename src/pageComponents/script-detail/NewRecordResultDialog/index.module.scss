@@ -1,0 +1,336 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.dialog {
+  width: 1248px !important;
+  // height: 728px;
+  height: 100%;
+  max-height: 95%;
+
+  & > div,
+  :global(.ant-modal-content),
+  :global(.ant-modal-body),
+  .dialogBody {
+    height: 100%;
+  }
+
+  :global(.ant-modal-content) {
+    padding: 80px;
+    border-radius: 16px;
+  }
+
+  :global(.mobile) & {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    position: absolute !important;
+    top: auto !important;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 100%;
+    max-height: 95%;
+
+    & :global(.ant-modal-content) {
+      // padding: 40px 20px;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+
+      padding: 20px;
+    }
+  }
+
+  :global(.tablet) & {
+    // width: 720px !important;
+    width: 100% !important;
+    // height: 628px;
+    // height: auto;
+
+    & :global(.ant-modal-content) {
+      padding: 40px;
+    }
+  }
+}
+
+.dialogBody {
+  padding: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 26px;
+  color: $color-neutral-800;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  color: $color-neutral-900;
+  text-align: center;
+
+  :global(.mobile) & {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+
+.progressWrapper {
+  position: relative;
+  width: 248px;
+  height: 248px;
+
+  :global(.mobile) & {
+    width: 150px;
+    height: 150px;
+  }
+  :global(.tablet) & {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+.overallScoreWrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.overallScoreValue {
+  // color: #31d05b;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 56px;
+
+  :global(.mobile) & {
+    font-size: 44px;
+    line-height: 48px;
+  }
+}
+.overallScoreText {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+
+  :global(.mobile) & {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+.paragraphHolder {
+  border-radius: 16px;
+  background-color: var(--white);
+  color: #454545;
+  font-size: 24px;
+  line-height: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+
+  :global(.mobile) & {
+  }
+
+  & > div[data-score] {
+    display: flex;
+    width: max-content;
+    flex-direction: column;
+
+    & > span {
+      display: flex;
+      justify-content: center;
+    }
+    & > span:last-child {
+      padding: 4px 16px;
+      -webkit-border-radius: 4px;
+      -moz-border-radius: 4px;
+      -ms-border-radius: 4px;
+      -o-border-radius: 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    & > span:first-child {
+      font-size: 16px;
+    }
+
+    :global(.mobile) & {
+    }
+  }
+}
+
+.wordGray {
+  color: var(--word-gray-fgc);
+  & > span:last-child {
+    background-color: var(--word-gray-bgc);
+  }
+}
+.wordRed {
+  color: var(--word-red-fgc);
+  & > span:last-child {
+    background-color: var(--word-red-bgc);
+  }
+}
+.wordOrange {
+  color: var(--word-orange-fgc);
+  & > span:last-child {
+    background-color: var(--word-orange-bgc);
+  }
+}
+.wordYellow {
+  color: var(--word-yellow-fgc);
+  & > span:last-child {
+    background-color: var(--word-yellow-bgc);
+  }
+}
+.wordGreen {
+  color: var(--word-green-fgc);
+  & > span:last-child {
+    background-color: var(--word-green-bgc);
+  }
+}
+.wordBlue {
+  color: var(--word-blue-fgc);
+  & > span:last-child {
+    background-color: var(--word-blue-bgc);
+  }
+}
+
+.mainLayout {
+  @apply flex-1 h-0 flex items-start gap-6;
+
+  :global(.mobile) & {
+    @apply flex-col items-stretch gap-4;
+  }
+}
+
+.mainLayoutSeparator {
+  @apply m-0 h-full;
+
+  :global(.mobile) & {
+    @apply h-auto;
+  }
+}
+
+.scoreContainer {
+  @apply flex-1 h-full;
+
+  :global(.mobile) & {
+    @apply flex-none h-auto;
+  }
+}
+
+.paragraphContainer {
+  @apply flex-1 h-full overflow-hidden relative;
+
+  :global(.mobile) & {
+    // height: 160px;
+
+    @apply flex-auto;
+  }
+}
+
+.paragraphHolder {
+  .tag {
+    .layout {
+      @apply flex items-center;
+
+      gap: 8px;
+
+      :global(.mobile) & {
+        gap: 2px;
+      }
+    }
+  }
+
+  .playButton {
+    @apply flex items-center;
+
+    cursor: pointer;
+  }
+  .icon {
+    width: 24px;
+    height: 24px;
+
+    :global(.mobile) & {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+.wordGray {
+  color: var(--word-gray-fgc);
+
+  .tag {
+    background-color: var(--word-gray-bgc);
+  }
+  .icon * {
+    fill: var(--word-gray-fgc);
+  }
+}
+.wordRed {
+  color: var(--word-red-fgc);
+
+  .tag {
+    background-color: var(--word-red-bgc);
+  }
+  .icon * {
+    fill: var(--word-red-fgc);
+  }
+}
+.wordOrange {
+  color: var(--word-orange-fgc);
+
+  .tag {
+    background-color: var(--word-orange-bgc);
+  }
+  .icon * {
+    fill: var(--word-orange-fgc);
+  }
+}
+.wordYellow {
+  color: var(--word-yellow-fgc);
+
+  .tag {
+    background-color: var(--word-yellow-bgc);
+  }
+  .icon * {
+    fill: var(--word-yellow-fgc);
+  }
+}
+.wordGreen {
+  color: var(--word-green-fgc);
+
+  .tag {
+    background-color: var(--word-green-bgc);
+  }
+  .icon * {
+    fill: var(--word-green-fgc);
+  }
+}
+.wordBlue {
+  color: var(--word-blue-fgc);
+
+  .tag {
+    background-color: var(--word-blue-bgc);
+  }
+  .icon * {
+    fill: var(--word-blue-fgc);
+  }
+}
+
+.mascotImageWrapper {
+  width: 320px;
+  height: 268px;
+
+  img {
+    @apply w-full h-full object-contain;
+  }
+
+  :global(.mobile) & {
+    width: 180px;
+    height: 120px;
+  }
+  :global(.tablet) & {
+    width: 200px;
+    height: 150px;
+  }
+}

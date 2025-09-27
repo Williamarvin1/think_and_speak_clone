@@ -1,0 +1,26 @@
+.page {
+  @apply w-full h-full relative;
+}
+
+.pageBg {
+}
+
+.pageContainer {
+  @apply w-full h-full overflow-auto;
+
+  > .layout {
+    @apply h-full flex flex-col;
+
+    > * {
+      @apply flex-none;
+    }
+
+    > .heading {
+      @apply mt-10;
+    }
+
+    > .main {
+      @apply flex-auto overflow-hidden;
+    }
+  }
+}

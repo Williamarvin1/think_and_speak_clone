@@ -1,0 +1,57 @@
+.tag {
+  @apply inline-flex items-center px-1
+        text-[#C07E05] bg-[#FFFAE5CC] rounded-3xl
+        font-bold text-[16px] leading-[24px];
+
+  :global(.mobile) & {
+    // @apply ;
+  }
+  :global(.tablet) & {
+    // @apply ;
+  }
+
+  > *:nth-child(2) {
+    @apply pl-0;
+  }
+
+  &.lg {
+    :global(.mobile) & {
+      // @apply ;
+    }
+    :global(.tablet) & {
+      // @apply ;
+    }
+  }
+  &.sm {
+    @apply text-[12px] leading-[18px];
+
+    :global(.mobile) & {
+      @apply text-[12px] leading-[18px];
+    }
+    :global(.tablet) & {
+      // @apply ;
+    }
+  }
+}
+
+.icon {
+  // @apply ;
+
+  :global(.mobile) & {
+    // @apply ;
+  }
+  :global(.tablet) & {
+    // @apply ;
+  }
+}
+
+.content {
+  @apply px-1;
+
+  :global(.mobile) & {
+    // @apply ;
+  }
+  :global(.tablet) & {
+    // @apply ;
+  }
+}

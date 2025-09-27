@@ -1,0 +1,8 @@
+version: '3'
+
+services:
+  seechange-frontendcodebase-docker:
+    platform: linux/amd64
+    image: source.chunwo.com:5050/aai/seechange-frontendcodebase:sprint1
+    ports:
+      - '2998:3000'

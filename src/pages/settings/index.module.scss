@@ -1,0 +1,196 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.page {
+  @apply relative w-full h-full overflow-hidden;
+}
+
+.pageContent {
+  @apply h-full overflow-hidden flex flex-col;
+
+  :global(.mobile) & {
+    // @apply ;
+  }
+}
+
+.pageTitle {
+  @apply px-10 pt-10;
+
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  color: $color-neutral-900;
+
+  :global(.mobile) & {
+    @apply px-4 pt-6;
+
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+
+.pageMain {
+  @apply flex-auto h-0 overflow-hidden;
+}
+
+.pageMainLayout {
+  @apply h-full overflow-auto px-10 pt-5 pb-10 flex flex-col gap-6;
+
+  :global(.mobile) & {
+    @apply px-4 pt-4 pb-6 gap-4;
+  }
+}
+
+.section {
+  > .title {
+    @apply mb-2 ml-[10px]
+          font-medium text-[16px] leading-[24px] text-[#666];
+
+    :global(.mobile) & {
+      @apply ml-1 mb-1
+            text-[14px] leading-[22px];
+    }
+  }
+}
+
+.panel {
+  @apply bg-white rounded-2xl;
+
+  :global(.mobile) & {
+    @apply rounded-xl;
+  }
+
+  :global(.ant-list-item) {
+    @apply py-5 px-6;
+
+    :global(.mobile) & {
+      @apply px-4 py-3;
+    }
+  }
+  :global(
+      .ant-list .ant-list-item .ant-list-item-meta .ant-list-item-meta-title
+    ) {
+    @apply m-0;
+  }
+  :global(.ant-list-split .ant-list-item):first-child {
+    @apply rounded-t-2xl;
+
+    :global(.mobile) & {
+      @apply rounded-t-xl;
+    }
+  }
+  :global(.ant-list-split .ant-list-item):last-child {
+    @apply rounded-b-2xl;
+
+    :global(.mobile) & {
+      @apply rounded-b-xl;
+    }
+  }
+  :global(.ant-list-split .ant-list-item):not(:last-child) {
+    border-bottom: 1px solid #0000000d;
+  }
+}
+.panelLayout {
+  // @apply px-10 py-4;
+
+  :global(.mobile) & {
+    // @apply px-4;
+  }
+}
+
+.formButtons {
+  margin-top: 24px;
+
+  button {
+    min-height: 64px;
+    min-width: 160px;
+  }
+
+  :global(.mobile) & {
+    @apply flex flex-col items-stretch;
+
+    button {
+      @apply w-full;
+    }
+  }
+}
+
+.form {
+  :global(.ant-form-item-label) {
+    label {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 24px;
+      color: #262626;
+    }
+  }
+
+  :global(.ant-list .ant-list-item) {
+    :global(.mobile) & {
+      @apply flex-col items-start;
+    }
+  }
+  :global(
+      .ant-list .ant-list-item .ant-list-item-meta .ant-list-item-meta-title
+    ) {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    color: #262626;
+  }
+  :global(
+      .ant-list .ant-list-item .ant-list-item-meta .ant-list-item-meta-content
+    ) {
+    :global(.mobile) & {
+      @apply w-full;
+    }
+  }
+  :global(.ant-list .ant-list-item .ant-list-item-action) {
+    :global(.mobile) & {
+      @apply self-end;
+    }
+  }
+
+  .field-sm {
+    width: 216px;
+  }
+  .field-md {
+    width: 328px;
+  }
+}
+
+.listItemClickable {
+  @apply cursor-pointer;
+
+  transition: all 0.2s ease;
+
+  &:global(.ant-list-item) {
+    // padding: 0;
+
+    :global(.ant-list-item-meta .ant-list-item-meta-title) {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 24px;
+      color: #262626;
+    }
+  }
+
+  &:active {
+    background-color: #f5f5f5;
+  }
+}
+.listItemTrailing {
+  @apply flex items-center gap-5
+        font-medium text-[16px] leading-[24px] text-[#999];
+
+  .label {
+    :global(.mobile) & {
+      @apply hidden;
+    }
+  }
+}
+.listArrow {
+  :global(.anticon) {
+    font-size: 20px;
+    color: #a3cef3;
+  }
+}

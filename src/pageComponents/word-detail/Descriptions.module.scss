@@ -1,0 +1,39 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.infoCard {
+  padding: 12px 24px;
+  background-color: #ffffff;
+  border: 2px solid $color-neutral-400;
+  border-radius: 16px;
+  box-shadow:
+    0px 12px 24px 0px rgba(46, 42, 91, 0.1),
+    0px -2px 4px 0px rgba(38, 106, 163, 0.2) inset,
+    2px 4px 4px 0px rgba(255, 255, 255, 0.25) inset;
+}
+.infoItem {
+  padding: 20px 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 26px;
+  color: $color-neutral-800;
+
+  &:not(:last-child) {
+    border-bottom: 1px solid $color-neutral-300;
+  }
+
+  :global(.mobile) & {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+.infoItemIconWrapper {
+  width: 20px;
+  height: 20px;
+}
+
+.infoItemLessonTag {
+  :global(.mobile) & {
+    font-size: 13px;
+    line-height: 18px;
+  }
+}

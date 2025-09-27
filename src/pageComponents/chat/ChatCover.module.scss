@@ -1,0 +1,15 @@
+.chatCover {
+  text-align: center;
+
+  & > img {
+    height: 232px;
+    object-fit: contain;
+  }
+
+  :global(.mobile) & {
+    & > img {
+      width: 100%;
+      height: auto;
+    }
+  }
+}

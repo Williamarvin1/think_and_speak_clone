@@ -1,0 +1,100 @@
+name: UAT
+
+on:
+  workflow_dispatch: 
+  push:
+    branches: [ "uat" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: run tag parse
+        uses: Seechange-edu/Parse-Action-Tag@main
+        with:
+          githubToken: ${{ secrets.ACTION_TOKEN }}
+          repository: ${{ secrets.REPOSITORY }}
+          type: stringify
+#env:
+#  NAME: speaking-exercise-web-uat
+#  ACTIVE: uat
+#  IMAGE: registry.digitalocean.com/seechange/speaking-exercise-web:uat
+#  PORT: 3000
+#  OUT_PORT: 3000
+#
+#jobs:
+#  build:
+#    runs-on: ubuntu-latest
+#
+#    permissions:
+#      contents: read
+#      packages: write
+#      attestations: write
+#      id-token: write
+#
+#    steps:
+#    - name: Checkout code
+#      uses: actions/checkout@v4
+#
+#    - name: Set up Node.js
+#      uses: actions/setup-node@v4
+#      with:
+#        node-version: '20'
+#        cache: yarn
+#
+#    - name: Build Yarn
+#      run: |
+#            yarn --frozen-lockfile
+#            cp ./env/${{ env.ACTIVE }}.env .env.production
+#            yarn build
+#
+#    - name: Build and push Docker image
+#      run: |
+#            echo ${{ secrets.TOKEN }} | docker login registry.digitalocean.com -u hilton.lam@asiaalliedgroup.com --password-stdin
+#            docker build --tag ${{ env.IMAGE }} --file Dockerfile-Self .
+#            docker push ${{ env.IMAGE }}
+#
+#    - name: SSH and Run Docker image
+#      uses: appleboy/ssh-action@v1.2.0
+#      with:
+#        host: ${{ vars.REMOTE_HOST }}
+#        username: ${{ vars.REMOTE_USER }}
+#        key: ${{ secrets.REMOTE_SSH_KEY }}
+#        script: |
+#            docker pull ${{ env.IMAGE }}
+#            if [ "$(docker ps -a --format '{{.Names}}' | grep -c ${{ env.NAME }})" -gt 0 ]; then
+#              docker rm -f ${{ env.NAME }}
+#            fi
+#            docker run --name ${{ env.NAME }} -d -p ${{ env.OUT_PORT }}:${{ env.PORT }} --restart unless-stopped ${{ env.IMAGE }}
+#            docker image prune --force
+#            docker container prune --force
+#
+#  notify-teams:
+#    if: always()
+#    needs: [ build ]
+#    runs-on: ubuntu-latest
+#    steps:
+#      - name: Send Teams Notification
+#        env:
+#          WEBHOOK: ${{ vars.TEAMS_WEBHOOK_URL }}
+#          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+#        run: |
+#          curl -X POST -H "Content-Type: application/json" \
+#          -d '{
+#            "@type": "MessageCard",
+#            "@context": "http://schema.org/extensions",
+#            "themeColor": "FF0000",
+#            "summary": "${{ needs.build.result == 'success' && '🎉 Build succeeded!' || '❌ Build failed!' }}",
+#            "title": "${{ needs.build.result == 'success' && '🎉 Build succeeded!' || '❌ Build failed!' }}: ${{ github.workflow }}",
+#            "sections": [{
+#              "facts": [
+#                { "name": "Repository", "value": "${{ github.repository }}" },
+#                { "name": "Triggered by", "value": "${{ github.event_name }}" },
+#                { "name": "Commit Message", "value": "${{ github.event.head_commit.message }}" },
+#                { "name": "Author", "value": "@${{ github.actor }}" },
+#                { "name": "Result", "value": "${{ needs.build.result }}" }
+#              ],
+#              "text": "[View Workflow Run](${{ env.RUN_URL }})"
+#            }]
+#          }' \
+#          "$WEBHOOK"

@@ -1,0 +1,133 @@
+.messagesContainer {
+  @apply overflow-hidden;
+  @apply flex-1 flex flex-col;
+  @apply bg-gray-50;
+}
+
+.scrollingMessages {
+  @apply flex-1 overflow-y-auto p-4 space-y-3;
+
+  :global(.mobile) & {
+    @apply p-2;
+  }
+}
+
+.stickyTopContainer {
+  @apply p-4 pb-0;
+  @apply border-b border-gray-200;
+}
+
+.stickyBottomContainer {
+  @apply p-4 pt-0;
+  @apply border-t border-gray-200;
+}
+
+.message {
+  @apply bg-white p-4 rounded-lg;
+  @apply border-l-4 border-blue-400;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  :global(.mobile) & {
+    @apply p-2;
+  }
+}
+
+.messageHeader {
+  @apply flex items-center gap-2 mb-2;
+}
+
+.messageTime {
+  @apply text-xs text-gray-500;
+}
+
+.messageContent {
+  @apply space-y-2;
+
+  :global(.mobile) & {
+    @apply space-y-1;
+    @apply text-sm;
+  }
+}
+
+.originalText {
+  @apply text-gray-800;
+  @apply flex items-center gap-2;
+}
+
+.messageTag {
+  @apply text-xs;
+  @apply flex-shrink-0;
+  @apply rounded-full px-2 py-1;
+  @apply text-white;
+  @apply font-medium;
+
+  :global(.mobile) & {
+    @apply px-2 py-0;
+  }
+
+  // Override Ant Design Tag default styles
+  &.ant-tag {
+    @apply rounded-full px-2 py-1;
+    @apply text-white;
+    @apply font-medium;
+    @apply border-0;
+    @apply shadow-sm;
+  }
+}
+
+.translationText {
+  @apply text-sm text-gray-600;
+  @apply pl-4 border-l-2 border-gray-200;
+
+  :global(.mobile) & {
+    @apply text-xs;
+    @apply pl-2;
+  }
+}
+
+.stickyMessage {
+  @apply bg-blue-50 p-3 rounded-lg;
+  @apply border-l-4 border-blue-400;
+  @apply opacity-90;
+
+  :global(.mobile) & {
+    @apply p-2;
+  }
+
+  :not(:last-child) {
+    @apply mb-2;
+  }
+
+  .messageContent {
+    @apply text-blue-700;
+
+    :global(.mobile) & {
+      @apply text-sm;
+    }
+  }
+
+  .originalText {
+    @apply text-blue-800 font-medium;
+  }
+
+  .translationText {
+    @apply text-blue-600;
+  }
+}
+
+.waitingMessage {
+  @apply border-l-4 border-blue-400 bg-blue-50;
+  @apply opacity-75;
+
+  .messageContent {
+    @apply text-blue-700;
+  }
+
+  .originalText {
+    @apply text-blue-800 font-medium;
+  }
+
+  .translationText {
+    @apply text-blue-600;
+  }
+}

@@ -1,0 +1,241 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.page {
+  @apply w-full h-full relative;
+}
+
+.pageBg {
+  @apply absolute top-0 left-0 w-full h-full overflow-hidden;
+  background-color: $color-primary-600;
+
+  img {
+    @apply w-full h-full object-fill;
+  }
+}
+
+.pageContainer {
+  @apply absolute top-0 left-0 w-full h-full overflow-hidden;
+  // width: 100%;
+  // height: 100%;
+  // overflow: hidden;
+}
+
+.pageHeader {
+  @apply h-[56px];
+}
+
+.pageHeaderContainer {
+  @apply h-full justify-center;
+
+  // :global(.mobile) & {
+  // }
+}
+
+.pageHeaderTitle {
+  @apply text-[24px] font-bold leading-none;
+  color: $color-primary-500;
+
+  :global(.mobile) & {
+    @apply text-[20px];
+  }
+}
+
+.pageMain {
+  @apply flex-1 min-h-0 overflow-auto p-10;
+  // background-color: $color-primary-600;
+
+  :global(.tablet) & {
+    @apply p-6;
+  }
+  :global(.mobile) & {
+    @apply p-4;
+  }
+}
+.pageMainLayout {
+  @apply flex flex-col items-center h-full gap-10;
+
+  :global(.mobile) & {
+    @apply items-stretch gap-5;
+  }
+}
+
+.loginWrapper {
+  @apply w-[540px];
+
+  :global(.tablet) & {
+    @apply w-[420px];
+  }
+  :global(.mobile) & {
+    @apply w-full max-h-full;
+  }
+}
+
+.loginContainer {
+  @apply py-10 px-10 bg-white rounded-[16px];
+  border: 1px solid $color-neutral-400;
+
+  :global(.mobile) & {
+    @apply py-6 px-6 max-h-full overflow-auto;
+  }
+}
+
+.title {
+  @apply text-[40px] font-bold leading-[48px];
+  color: $color-neutral-900;
+
+  :global(.mobile) & {
+    @apply text-[24px] leading-[32px];
+  }
+}
+
+.loginForm {
+  label {
+    @apply text-[20px] font-semibold leading-[28px];
+    color: $color-neutral-900;
+  }
+  :global(.ant-form-item) {
+    @apply mb-5;
+
+    // &:last-child {
+    //   margin-bottom: 0;
+    // }
+  }
+  :global(.ant-input) {
+    @apply h-[64px];
+    border-width: 2px;
+
+    :global(.mobile) & {
+      @apply h-[48px];
+    }
+  }
+  :global(.ant-input-password) {
+    @apply h-[64px];
+    border-width: 2px;
+
+    & :global(.ant-input) {
+      @apply h-auto;
+      border: none;
+    }
+
+    :global(.mobile) & {
+      @apply h-[48px];
+    }
+  }
+  :global(.ant-select) {
+    @apply h-[64px];
+    border-width: 2px;
+
+    :global(.mobile) & {
+      @apply h-[48px];
+    }
+  }
+  :global(.ant-select .ant-select-selector) {
+    @apply h-[64px];
+    border-width: 2px;
+
+    :global(.mobile) & {
+      @apply h-[48px];
+    }
+  }
+}
+
+.registerForm {
+  label {
+    @apply text-[20px] font-semibold leading-[28px];
+    color: $color-neutral-900;
+  }
+  :global(.ant-form-item) {
+    @apply mb-5;
+
+    // &:last-child {
+    //   margin-bottom: 0;
+    // }
+  }
+  :global(.ant-input) {
+    @apply h-[48px];
+    border-width: 2px;
+
+    :global(.mobile) & {
+      @apply h-[48px];
+    }
+  }
+  :global(.ant-input-password) {
+    @apply h-[48px];
+    border-width: 2px;
+
+    & :global(.ant-input) {
+      @apply h-auto;
+      border: none;
+    }
+
+    :global(.mobile) & {
+      @apply h-[48px];
+    }
+  }
+  :global(.ant-select) {
+    @apply h-[48px];
+    border-width: 2px;
+
+    :global(.mobile) & {
+      @apply h-[48px];
+    }
+  }
+  :global(.ant-select .ant-select-selector) {
+    @apply h-[48px];
+    border-width: 2px;
+
+    :global(.mobile) & {
+      @apply h-[48px];
+    }
+  }
+}
+
+.mascotAndLogin {
+  @apply flex items-center gap-20 flex-auto mt-auto;
+
+  // :global(.tablet) &,
+  :global(.mobile) & {
+    @apply flex-col justify-center;
+  }
+
+  :global(.tablet) & {
+    @apply gap-6;
+  }
+  :global(.mobile) & {
+    @apply gap-3;
+  }
+}
+
+.mascotImage {
+  @apply w-[300px] h-[450px];
+
+  :global(.tablet) & {
+    @apply w-[200px] h-[300px];
+  }
+  :global(.mobile) & {
+    @apply w-[100px] h-[160px];
+  }
+
+  img {
+    @apply w-full h-full object-contain;
+  }
+}
+
+.mascot {
+  @apply flex justify-center items-center gap-10;
+
+  :global(.mobile) & {
+    @apply gap-5;
+  }
+}
+
+.brandTitle {
+  @apply text-[48px] font-bold leading-[85px] text-white text-center;
+
+  :global(.tablet) & {
+    @apply text-[42px] leading-[56px];
+  }
+  :global(.mobile) & {
+    @apply text-[21px] leading-[32px];
+  }
+}

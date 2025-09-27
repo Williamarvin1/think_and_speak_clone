@@ -1,0 +1,262 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.speakAssessContainer {
+  padding: 32px;
+  background-color: #ffffff;
+  border-radius: 16px;
+
+  :global(.mobile) & {
+    // padding: 24px 16px;
+    padding: 12px 8px;
+  }
+}
+
+.speakAssessHolder {
+  // padding: 32px;
+  // border-radius: 16px;
+  // background-color: var(--white);
+  color: #454545;
+  font-size: 24px;
+  line-height: 32px;
+
+  :global(.mobile) & {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  & > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    :global(.mobile) & {
+      gap: 6px;
+    }
+
+    & > div[data-score] {
+      display: flex;
+      width: max-content;
+      flex-direction: column;
+      // margin-right: 12px;
+
+      // Use CSS variables to get property values and style them
+      // color: var(--outstanding-word-c);
+
+      // Calculate and set the color
+      // @for $i from 0 through 100 {
+      //   &[data-score='#{$i}'] {
+      //     @if $i == 0 {
+      //       color: var(--word-gray-fgc);
+      //       & > span:last-child {
+      //         background-color: var(--word-gray-bgc);
+      //       }
+      //     } @else if $i <= 50 {
+      //       color: var(--word-red-fgc);
+      //       & > span:last-child {
+      //         background-color: var(--word-red-bgc);
+      //       }
+      //     } @else if $i <= 60 {
+      //       color: var(--word-orange-fgc);
+      //       & > span:last-child {
+      //         background-color: var(--word-orange-bgc);
+      //       }
+      //     } @else if $i <= 70 {
+      //       color: var(--word-yellow-fgc);
+      //       & > span:last-child {
+      //         background-color: var(--word-yellow-bgc);
+      //       }
+      //     } @else if $i <= 90 {
+      //       color: var(--word-green-fgc);
+      //       & > span:last-child {
+      //         background-color: var(--word-green-bgc);
+      //       }
+      //     } @else {
+      //       color: var(--word-blue-fgc);
+      //       & > span:last-child {
+      //         background-color: var(--word-blue-bgc);
+      //       }
+      //     }
+      //   }
+      // }
+
+      & > span {
+        display: flex;
+        justify-content: center;
+        padding: 4px 16px;
+
+        :global(.mobile) & {
+          padding: 4px 8px;
+        }
+      }
+      & > span:last-child {
+        -webkit-border-radius: 4px;
+        -moz-border-radius: 4px;
+        -ms-border-radius: 4px;
+        -o-border-radius: 4px;
+        border-radius: 4px;
+        font-weight: 600;
+      }
+      & > span:first-child {
+        font-size: 16px;
+        line-height: 24px;
+
+        :global(.mobile) & {
+          font-size: 13px;
+          line-height: 18px;
+        }
+      }
+    }
+  }
+}
+
+.scoreDetailButton {
+  padding: 12px 16px;
+}
+
+.scoreDetailButtonTitle {
+  color: #222222;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
+
+  :global(.mobile) & {
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+.scoreDetailButtonValue {
+  // color: #26a347;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+
+  :global(.mobile) & {
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+.scoreDetailButtonMax {
+  color: #454545;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 26px;
+
+  :global(.mobile) & {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+.scoreDetailButtonStaticText {
+  color: #3695e5;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+
+  :global(.mobile) & {
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+
+.wordAssess {
+  .tag {
+    .layout {
+      @apply flex items-center;
+
+      gap: 8px;
+
+      :global(.mobile) & {
+        gap: 2px;
+      }
+    }
+  }
+
+  .playButton {
+    @apply flex items-center;
+
+    cursor: pointer;
+  }
+  .icon {
+    width: 24px;
+    height: 24px;
+
+    :global(.mobile) & {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+.assessGray {
+  color: var(--word-gray-fgc);
+
+  .tag {
+    background-color: var(--word-gray-bgc);
+  }
+  .icon * {
+    fill: var(--word-gray-fgc);
+  }
+}
+.assessRed {
+  color: var(--word-red-fgc);
+
+  .tag {
+    background-color: var(--word-red-bgc);
+  }
+  .icon * {
+    fill: var(--word-red-fgc);
+  }
+}
+.assessOrange {
+  color: var(--word-orange-fgc);
+
+  .tag {
+    background-color: var(--word-orange-bgc);
+  }
+  .icon * {
+    fill: var(--word-orange-fgc);
+  }
+}
+.assessYellow {
+  color: var(--word-yellow-fgc);
+
+  .tag {
+    background-color: var(--word-yellow-bgc);
+  }
+  .icon * {
+    fill: var(--word-yellow-fgc);
+  }
+}
+.assessGreen {
+  color: var(--word-green-fgc);
+
+  .tag {
+    background-color: var(--word-green-bgc);
+  }
+  .icon * {
+    fill: var(--word-green-fgc);
+  }
+}
+.assessBlue {
+  color: var(--word-blue-fgc);
+
+  .tag {
+    background-color: var(--word-blue-bgc);
+  }
+  .icon * {
+    fill: var(--word-blue-fgc);
+  }
+}
+
+.wordPopover {
+  :global(.ant-popover-inner) {
+    padding: 0;
+  }
+  :global(.ant-popover-title) {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+}

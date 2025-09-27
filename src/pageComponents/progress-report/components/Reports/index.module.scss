@@ -1,0 +1,116 @@
+.tabs {
+  :global(.ant-tabs-top > .ant-tabs-nav::before) {
+    @apply hidden;
+  }
+  :global(.ant-tabs-top > .ant-tabs-nav .ant-tabs-ink-bar, ) {
+    @apply hidden;
+  }
+  :global(.ant-tabs .ant-tabs-tab) {
+    // @apply pt-6 px-9 pb-2
+    //       font-semibold text-[24px] leading-[48px]
+    //       bg-white rounded-t-[40px];
+    @apply p-0 flex-1 block;
+  }
+  :global(.ant-tabs .ant-tabs-tab + .ant-tabs-tab) {
+    @apply m-0;
+  }
+  :global(.ant-tabs-top > .ant-tabs-nav) {
+    @apply m-0;
+  }
+  :global(.ant-tabs > .ant-tabs-nav) {
+    @apply px-8;
+
+    :global(.mobile) & {
+      @apply px-8;
+    }
+  }
+  :global(.ant-tabs > .ant-tabs-nav .ant-tabs-nav-wrap) {
+    @apply block;
+  }
+}
+
+.tab {
+  @apply pt-3 px-6 pb-2 flex justify-center items-center gap-3
+      bg-white rounded-t-[32px];
+  transition: all 0.2s ease;
+
+  :global(.mobile) & {
+    @apply pt-2 px-4 pb-1 rounded-t-[16px];
+  }
+
+  .icon {
+    @apply relative w-[28px] h-[28px];
+
+    > svg {
+      @apply relative top-[2px] w-full h-full;
+
+      > path {
+        transition: all 0.2s ease-in-out;
+      }
+    }
+  }
+
+  .label {
+    // @apply pt-3 px-6 pb-2
+    //       rounded-full;
+    @apply font-semibold text-[24px] leading-[48px];
+    transition: all 0.2s ease;
+
+    :global(.mobile) & {
+      // @apply pt-1 px-2 pb-1
+      //       text-center rounded-xl;
+      @apply text-[16px] leading-[24px]
+            hidden;
+    }
+    :global(.tablet) & {
+      @apply hidden;
+    }
+    // :global(.ant-tabs .ant-tabs-tab.ant-tabs-tab-active) & {
+    //   :global(.tablet) & {
+    //     @apply block;
+    //   }
+    // }
+  }
+}
+.tabCourses {
+  @apply bg-[#EEFFF2];
+
+  .icon > svg > path {
+    fill: #26a347;
+  }
+  .label {
+    @apply text-[#26A347];
+  }
+
+  :global(.ant-tabs .ant-tabs-tab.ant-tabs-tab-active) & {
+    @apply bg-white;
+  }
+}
+.tabScripts {
+  @apply bg-[#EEF9FD];
+
+  .icon > svg > path {
+    fill: #3188d0;
+  }
+  .label {
+    @apply text-[#3188D0];
+  }
+
+  :global(.ant-tabs .ant-tabs-tab.ant-tabs-tab-active) & {
+    @apply bg-white;
+  }
+}
+.tabVocabBank {
+  @apply bg-[#FFF0CB];
+
+  .icon > svg > path {
+    fill: #ff8a00;
+  }
+  .label {
+    @apply text-[#FF8A00];
+  }
+
+  :global(.ant-tabs .ant-tabs-tab.ant-tabs-tab-active) & {
+    @apply bg-white;
+  }
+}

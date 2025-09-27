@@ -1,0 +1,159 @@
+.page {
+  @apply relative w-full h-full overflow-hidden;
+}
+
+.pageContainer {
+  @apply absolute top-0 left-0 w-full h-full overflow-hidden
+        font-medium text-[20px] leading-[28px] text-[#666];
+
+  :global(.mobile) & {
+    @apply text-[14px] leading-[22px];
+  }
+
+  > .layout {
+    @apply h-full overflow-hidden flex flex-col;
+
+    > .header {
+      @apply flex-none p-6
+            border-0 border-b-[1px] border-solid border-[#d9d9d9];
+
+      :global(.mobile) & {
+        @apply pt-6 pb-4 px-4;
+      }
+    }
+    > .main {
+      @apply flex-auto overflow-hidden;
+    }
+  }
+}
+
+.pageMain {
+  @apply h-full overflow-auto;
+
+  > .layout {
+    @apply p-10 flex flex-col gap-10;
+
+    :global(.mobile) & {
+      @apply pt-4 pb-6 px-4 gap-6;
+    }
+
+    > .header {
+    }
+    > .main {
+    }
+  }
+}
+
+.pageTitle {
+  @apply font-bold text-[40px] leading-[48px] text-[#222];
+
+  :global(.mobile) & {
+    @apply text-[24px] leading-[36px];
+  }
+}
+
+.panel {
+  @apply bg-white rounded-2xl;
+
+  :global(.mobile) & {
+    @apply rounded-xl;
+  }
+
+  :global(.ant-list-split .ant-list-item) {
+    @apply py-5 px-6;
+
+    :global(.mobile) & {
+      @apply px-3 py-4;
+    }
+  }
+  :global(.ant-list-split .ant-list-item):first-child {
+    @apply rounded-t-2xl;
+
+    :global(.mobile) & {
+      @apply rounded-t-xl;
+    }
+  }
+  :global(.ant-list-split .ant-list-item):last-child {
+    @apply rounded-b-2xl;
+
+    :global(.mobile) & {
+      @apply rounded-b-xl;
+    }
+  }
+  :global(.ant-list-split .ant-list-item):not(:last-child) {
+    border-bottom: 1px solid #0000000d;
+  }
+  :global(
+      .ant-list .ant-list-item .ant-list-item-meta .ant-list-item-meta-title
+    ) {
+    @apply m-0;
+  }
+}
+
+.form {
+  :global(
+      .ant-list .ant-list-item .ant-list-item-meta .ant-list-item-meta-title
+    ) {
+    @apply font-medium text-[20px] leading-[28px] text-[#262626];
+
+    :global(.mobile) & {
+      @apply text-[16px] leading-[24px];
+    }
+  }
+  :global(
+      .ant-list
+        .ant-list-item
+        .ant-list-item-meta
+        .ant-list-item-meta-description
+    ) {
+    @apply italic font-medium text-[16px] leading-[24px] text-[#666666];
+
+    :global(.mobile) & {
+      @apply text-[14px] leading-[22px];
+    }
+  }
+  :global(.ant-list .ant-list-item .ant-list-item-action) {
+    @apply ml-4;
+
+    :global(.mobile) & {
+      @apply ml-2;
+    }
+  }
+}
+
+.listItemClickable {
+  @apply cursor-pointer;
+
+  transition: all 0.2s ease;
+
+  &:global(.ant-list-item) {
+    // padding: 0;
+
+    :global(.ant-list-item-meta .ant-list-item-meta-title) {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 24px;
+      color: #262626;
+    }
+  }
+
+  &:active {
+    background-color: #f5f5f5;
+  }
+}
+
+.listItemDisabled {
+  @apply cursor-default !important;
+
+  &:global(.ant-list-item) {
+    background-color: #f5f5f5;
+
+    :global(.ant-list-item-meta .ant-list-item-meta-title) {
+      color: #262626;
+    }
+  }
+
+  &:active {
+    background-color: #f5f5f5;
+  }
+}

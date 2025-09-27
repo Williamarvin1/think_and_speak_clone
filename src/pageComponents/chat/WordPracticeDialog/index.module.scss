@@ -1,0 +1,197 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.dialog {
+  @apply max-h-[90%] flex-col overflow-hidden;
+
+  display: inline-flex !important;
+  width: 841px !important;
+
+  > div {
+    @apply flex-auto overflow-hidden flex flex-col;
+  }
+
+  :global(.ant-modal-content) {
+    @apply flex-auto overflow-hidden flex flex-col;
+
+    padding: 24px 84px 40px;
+    border-radius: 16px;
+  }
+  :global(.ant-modal-body) {
+    @apply flex-auto overflow-hidden flex flex-col;
+  }
+
+  &:global(.mobile) {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    position: absolute;
+    top: 0 !important;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    > div {
+      @apply h-full;
+    }
+
+    :global(.ant-modal-content) {
+      @apply h-full;
+
+      padding: 24px 20px 24px;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+    :global(.ant-modal-body) {
+      @apply h-full;
+    }
+  }
+
+  &:global(.tablet) {
+    width: 564px !important;
+
+    & :global(.ant-modal-content) {
+      padding: 40px;
+    }
+  }
+}
+
+.dialogBody {
+  @apply flex-auto overflow-hidden flex flex-col;
+
+  // font-size: 20px;
+  // font-weight: 400;
+  // line-height: 28px;
+
+  :global(.mobile) & {
+    @apply h-full;
+
+    // font-size: 16px;
+    // line-height: 24px;
+  }
+}
+
+.dialogTitle {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #666666;
+
+  :global(.mobile) & {
+  }
+}
+
+.header {
+  margin-top: 40px;
+
+  :global(.mobile) & {
+    margin-top: 20px;
+  }
+}
+.wordTitle {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 32px;
+  color: #444444;
+
+  :global(.mobile) & {
+    font-size: 22px;
+    line-height: 30px;
+  }
+}
+
+.wordPhoneme {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 32px;
+  color: #555555;
+
+  :global(.mobile) & {
+    font-size: 22px;
+    line-height: 30px;
+  }
+}
+
+.main {
+  @apply flex-auto overflow-hidden flex flex-col;
+
+  margin-top: 32px;
+
+  :global(.mobile) & {
+    @apply flex-auto min-h-0 overflow-hidden;
+
+    margin-top: 16px;
+  }
+}
+
+.footer {
+  margin-top: 64px;
+
+  :global(.mobile) & {
+    margin-top: 16px;
+  }
+}
+
+.listContainer {
+  @apply flex-auto overflow-hidden flex flex-col;
+
+  gap: 16px;
+
+  :global(.mobile) & {
+    @apply h-full;
+  }
+}
+
+.listHeader {
+}
+
+.listTitle {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+  color: #222222;
+
+  :global(.mobile) & {
+    font-size: 14px;
+    line-height: 22px;
+  }
+}
+
+.listMain {
+  @apply flex-auto overflow-auto;
+}
+
+.list {
+  @apply flex flex-col gap-5;
+
+  :global(.mobile) & {
+    @apply gap-2;
+  }
+}
+
+.playButton {
+  @apply flex items-center;
+
+  height: 32px;
+  line-height: 32px;
+  cursor: pointer;
+
+  :global(.mobile) & {
+    height: 30px;
+    line-height: 30px;
+  }
+}
+.icon {
+  width: 24px;
+  height: 24px;
+
+  * {
+    fill: #3695e5;
+  }
+
+  :global(.mobile) & {
+    width: 16px;
+    height: 16px;
+  }
+}

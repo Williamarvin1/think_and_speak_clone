@@ -1,0 +1,354 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.listContainer {
+  height: 100%;
+
+  :global(.ant-pagination-item) {
+    background-color: transparent;
+    border-radius: 9999px;
+  }
+  :global(.ant-pagination-item-active) {
+    background-color: $color-primary-500;
+
+    a,
+    &:hover a {
+      color: #fff;
+    }
+  }
+  :global(.ant-pagination-item):not(
+      :global(.ant-pagination-item-active)
+    ):hover {
+    background-color: #ffffff;
+  }
+  :global(.ant-pagination-prev),
+  :global(.ant-pagination-next) {
+    :global(.ant-pagination-item-link) {
+      background-color: #ffffff;
+      border-radius: 9999px;
+    }
+
+    &:hover :global(.ant-pagination-item-link),
+    &:global(.ant-pagination-disabled):hover
+      :global(.ant-pagination-item-link) {
+      background-color: #ffffff;
+    }
+  }
+}
+
+.emptyContainer {
+  height: 100%;
+}
+.emptyText {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 36px;
+  text-align: center;
+  color: $color-primary-900;
+}
+
+.listItem {
+  position: relative;
+  height: 100%;
+  background-color: #ffffff;
+  border-radius: 32px;
+  box-shadow:
+    0px 12px 24px 0px rgba(46, 42, 91, 0.1),
+    0px -2px 4px 0px rgba(38, 106, 163, 0.2) inset,
+    2px 4px 4px 0px rgba(255, 255, 255, 0.25) inset;
+  cursor: pointer;
+  transition: all 0.2s ease-out;
+
+  &:hover {
+    box-shadow:
+      0px 12px 24px 0px rgba(46, 42, 91, 0.1),
+      0px -2px 4px 0px rgba(38, 106, 163, 0.2) inset,
+      2px 4px 4px 0px rgba(255, 255, 255, 0.25) inset;
+    transform: scale(1.05);
+
+    &.listItemVerb {
+      .listItemMain {
+        background-color: $color-primary-50;
+
+        .listItemTitle {
+          color: $color-primary-800;
+        }
+      }
+    }
+    &.listItemNoun {
+      .listItemMain {
+        background-color: $color-success-50;
+
+        .listItemTitle {
+          color: $color-success-800;
+        }
+      }
+    }
+    &.listItemAdjective {
+      .listItemMain {
+        background-color: $color-secondary-50;
+
+        .listItemTitle {
+          color: $color-secondary-800;
+        }
+      }
+    }
+    &.listItemAdverb {
+      .listItemMain {
+        background-color: $color-error-50;
+
+        .listItemTitle {
+          color: $color-error-800;
+        }
+      }
+    }
+  }
+}
+.listItemBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  border-radius: 32px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+  }
+}
+.listItemContent {
+  position: relative;
+  height: 100%;
+  padding: 16px 16px 32px;
+  z-index: 20;
+}
+.listItemHeader {
+  padding: 2px 8px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  // color: #ffffff;
+  // border-top-left-radius: 16px;
+  // border-top-right-radius: 16px;
+  // text-align: center;
+}
+.listItemMain {
+  // padding: 16px 24px 32px;
+  // border: 2px solid $color-neutral-400;
+  // border-top: none;
+  // border-bottom-left-radius: 16px;
+  // border-bottom-right-radius: 16px;
+  position: relative;
+  height: 100%;
+  padding: 28px 20px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  transition: all 0.2s ease-in-out;
+}
+
+.listItemVerb {
+  background: linear-gradient(142deg, #c1def7 0%, #5eaaea 100%);
+
+  .listItemHeaderTag {
+    background-color: $color-primary-50;
+  }
+  .listItemHeaderTagIcon {
+    circle {
+      fill: $color-primary-600;
+    }
+  }
+
+  // .listItemMain:hover {
+  //   background-color: $color-primary-50;
+
+  //   .listItemTitle {
+  //     color: $color-primary-800;
+  //   }
+  // }
+
+  .practiceBtn {
+    background-color: $color-primary-100;
+
+    path {
+      fill: $color-primary-600;
+    }
+  }
+}
+.listItemNoun {
+  background: linear-gradient(142deg, #c1f7cf 0%, #31d05b 100%);
+
+  .listItemHeaderTag {
+    background-color: $color-success-50;
+  }
+  .listItemHeaderTagIcon {
+    circle {
+      fill: $color-success-700;
+    }
+  }
+
+  // .listItemMain:hover {
+  //   background-color: $color-success-50;
+
+  //   .listItemTitle {
+  //     color: $color-success-800;
+  //   }
+  // }
+
+  .practiceBtn {
+    background-color: $color-success-200;
+
+    path {
+      fill: $color-success-800;
+    }
+  }
+}
+.listItemAdjective {
+  background: linear-gradient(142deg, #fff587 0%, #f5bf6e 100%);
+
+  .listItemHeaderTag {
+    background-color: $color-secondary-50;
+  }
+  .listItemHeaderTagIcon {
+    circle {
+      fill: #e1b105;
+    }
+  }
+
+  // .listItemMain:hover {
+  //   background-color: $color-secondary-50;
+
+  //   .listItemTitle {
+  //     color: $color-secondary-800;
+  //   }
+  // }
+
+  .practiceBtn {
+    background-color: #f9ea63;
+
+    path {
+      fill: #c88500;
+    }
+  }
+}
+.listItemAdverb {
+  background: linear-gradient(142deg, #fff2e9 0%, #f26e6e 100%);
+
+  .listItemHeaderTag {
+    background-color: $color-error-50;
+  }
+  .listItemHeaderTagIcon {
+    circle {
+      fill: $color-error-500;
+    }
+  }
+
+  // .listItemMain:hover {
+  //   background-color: $color-error-50;
+
+  //   .listItemTitle {
+  //     color: $color-error-800;
+  //   }
+  // }
+
+  .practiceBtn {
+    background-color: $color-error-100;
+
+    path {
+      fill: $color-error-600;
+    }
+  }
+}
+
+.listItemHeaderTag {
+  padding: 4px 10px 4px 4px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: $color-neutral-900;
+  border-radius: 16px;
+
+  &.listItemHeaderTagPublic {
+    padding: 4px 10px;
+    color: #ff9617;
+    background-color: #fffae5;
+  }
+}
+.listItemHeaderTagIcon {
+  width: 24px;
+  height: 24px;
+}
+.listItemHeaderAction {
+  width: 32px;
+  height: 32px;
+  background-color: #ffffff;
+  border-radius: 9999px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.listItemTitle {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  color: $color-neutral-900;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all 0.2s ease-in-out;
+}
+
+.listItemArticle {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  max-height: calc(26px * 4);
+  padding: 0 !important;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 26px;
+  color: $color-neutral-900;
+  white-space: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.listItemDesc {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 26px;
+  color: $color-primary-900;
+}
+.listItemDescIconWrapper {
+  width: 20px;
+  height: 20px;
+
+  path {
+    fill: $color-primary-900;
+  }
+}
+
+.listItemBtnWrapper {
+  button {
+    min-height: 42px;
+    height: 42px;
+    padding: 0 32px;
+  }
+}
+
+.floatBtnContainer {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+}
+.scriptBtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  cursor: pointer;
+}

@@ -1,0 +1,11 @@
+version: '3'
+
+services:
+  subcontractor-web-development-docker:
+    platform: linux/amd64
+    build:
+      context: ../../
+      dockerfile: docker/development/Dockerfile
+    image: source.chunwo.com:5050/aai/seechange-frontendcodebase
+    ports:
+      - '2998:3000'

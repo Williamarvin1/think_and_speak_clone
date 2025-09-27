@@ -1,0 +1,333 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.root {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  // padding: 32px 80px;
+  padding: 0;
+  // background-color: #ffffff;
+  overflow-y: auto;
+
+  :global(.mobile) & {
+    // padding: 32px 20px;
+  }
+  :global(.tablet) & {
+    // padding: 32px 40px;
+  }
+}
+
+.container {
+  @apply w-full h-full overflow-hidden;
+
+  > .layout {
+    @apply h-full flex flex-col;
+
+    > .main {
+      @apply flex-auto overflow-auto;
+    }
+    > .footer {
+      @apply flex-none px-8 py-4 bg-white;
+
+      :global(.mobile) & {
+        @apply p-2;
+      }
+    }
+  }
+}
+
+.footerButtons {
+  @apply flex gap-2 flex-nowrap;
+
+  :global(.mobile) & {
+    @apply gap-1;
+  }
+}
+
+.mainLayout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  // width: min(791px, 70%);
+  // width: 791px;
+  padding: 64px 80px;
+  margin: 0 auto;
+  max-width: 1200px;
+
+  :global(.mobile) & {
+    width: 100%;
+    padding: 20px 10px;
+    max-width: auto;
+  }
+  :global(.tablet) & {
+    // width: 720px;
+    padding: 32px 40px;
+    max-width: auto;
+  }
+
+  :global(.mobile) & {
+    gap: 12px;
+  }
+  :global(.tablet) & {
+    gap: 16px;
+  }
+}
+
+.mainLayoutRow {
+  @apply flex gap-6 overflow-hidden;
+}
+
+.feedbackSection {
+  @apply flex-auto w-full min-w-[420px];
+  @apply p-6 bg-[#FFFFFF] rounded-[40px];
+  @apply font-bold text-[32px] leading-[40px] text-[#222];
+
+  // padding-top: 32px;
+
+  :global(.mobile) & {
+    @apply flex-none min-w-0;
+    @apply p-0 bg-transparent rounded-none;
+    @apply text-[20px] leading-[28px];
+
+    // padding-top: 16px;
+  }
+  :global(.tablet) & {
+    @apply flex-none min-w-0;
+    @apply p-0 bg-transparent rounded-none;
+    @apply text-[30px] leading-[38px];
+  }
+
+  > .layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+
+    :global(.mobile) & {
+      gap: 8px;
+      // padding-top: 16px;
+    }
+    :global(.tablet) & {
+      gap: 12px;
+    }
+  }
+
+  .tag {
+    @apply px-3
+          text-[#feb200] rounded-3xl
+          font-bold text-[40px] leading-[48px];
+
+    :global(.mobile) & {
+      @apply px-0 text-[20px] leading-[28px];
+    }
+  }
+}
+
+.improvementSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  :global(.mobile) & {
+    gap: 8px;
+  }
+
+  > .layout {
+  }
+}
+
+.analysisSection {
+  @apply flex-auto w-full;
+  @apply p-6
+      bg-[#FFFFFFF2] rounded-[40px]
+        font-semibold;
+  box-shadow:
+    4px 6px 0px 0px #9dd3cfb2,
+    0px -4px 0px 0px #0000000d inset;
+
+  :global(.mobile) & {
+    @apply flex-none;
+    @apply p-4 rounded-3xl;
+  }
+  :global(.tablet) & {
+    @apply flex-none;
+  }
+
+  > .layout {
+    @apply flex flex-col gap-3 h-full justify-center items-center;
+
+    :global(.mobile) & {
+      // @apply ;
+    }
+
+    :global(.ant-divider) {
+      @apply hidden;
+
+      :global(.mobile) & {
+        @apply block;
+      }
+    }
+
+    > .heading {
+      @apply flex justify-center relative h-[32px];
+
+      :global(.mobile) & {
+        @apply h-[28px];
+      }
+
+      .title {
+        @apply absolute top-0 left-1/2 z-10
+              font-semibold text-[24px] leading-[32px] text-[#222222] text-center whitespace-nowrap;
+        transform: translateX(-50%);
+
+        :global(.mobile) & {
+          @apply text-[16px] leading-[28px];
+        }
+
+        &::after {
+          @apply absolute bottom-[2px] left-0 right-0 h-[8px] -z-10
+            bg-[#D8EFFF] rounded-lg;
+          content: '';
+
+          :global(.mobile) & {
+            @apply h-[6px];
+          }
+        }
+      }
+    }
+    > .main {
+      @apply flex items-center pt-2 gap-6;
+
+      :global(.mobile) & {
+        @apply w-full pt-1 gap-2;
+      }
+
+      .item {
+        @apply flex-1 flex flex-col items-center justify-center p-4 min-w-[160px]
+              bg-[#EEF9FD] rounded-[30px];
+        box-shadow: 2px 2px 4px 0px #f0f0f0;
+
+        :global(.mobile) & {
+          @apply p-3 rounded-xl min-w-0;
+        }
+
+        .icon {
+          @apply text-[32px] text-[#444];
+
+          :global(.mobile) & {
+            @apply text-[20px];
+          }
+        }
+        .label {
+          @apply mt-1 text-[18px] leading-[26px] text-[#666];
+          :global(.mobile) & {
+            @apply mt-0 text-[14px] leading-[22px];
+          }
+        }
+        .value {
+          @apply mt-2 text-[36px] leading-[44px] text-[#222];
+          :global(.mobile) & {
+            @apply mt-1 text-[20px] leading-[28px];
+          }
+        }
+      }
+      .item:not(:last-child) {
+        // @apply border-0 border-r-[1px] border-solid border-[#D9D9D9];
+      }
+    }
+  }
+}
+
+.suggestionSection {
+  @apply flex-auto w-full;
+
+  :global(.tablet) &,
+  :global(.mobile) & {
+    @apply flex-none;
+  }
+}
+
+.performanceSection {
+  @apply flex-auto w-[600px];
+
+  :global(.tablet) &,
+  :global(.mobile) & {
+    @apply flex-none w-full;
+  }
+}
+
+.mascotImageWrapper {
+  width: 180px;
+  height: 180px;
+  // transform: translateX(-20px);
+
+  img {
+    @apply w-full h-full object-contain;
+  }
+
+  :global(.mobile) & {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+.feedbackText {
+  @apply text-center;
+
+  min-width: 428px;
+  padding: 12px 24px;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 32px;
+  color: $color-neutral-900;
+  background-color: #e9f7ff;
+  border-radius: 12px;
+
+  :global(.mobile) & {
+    min-width: 100%;
+    padding: 8px 16px;
+    font-size: 15px;
+    line-height: 24px;
+  }
+}
+
+.primaryTag {
+  @apply w-full flex justify-center items-center gap-2;
+
+  :global(.mobile) & {
+    @apply px-3 py-2 rounded-full;
+    background: linear-gradient(
+      91.07deg,
+      #ddffe6 24.32%,
+      #caf8ff 67.83%,
+      #78d7ff 97.32%
+    );
+    box-shadow: 2px 4px 0px 0px #9dd3cfb2;
+  }
+}
+
+.goBack {
+  @apply absolute top-6 left-6 cursor-pointer p-2 rounded-xl;
+
+  transition: all 0.2s ease;
+
+  &:hover {
+    @apply bg-gray-100;
+  }
+
+  :global(.mobile) & {
+    @apply top-4 left-4;
+  }
+}
+.goBackIcon {
+  font-size: 32px;
+  color: #222222;
+
+  :global(.mobile) & {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,38 @@
+.root {
+  :global(.ant-segmented) {
+    @apply bg-[#FBFBFB] p-2 rounded-full;
+  }
+  :global(.ant-segmented .ant-segmented-group) {
+    @apply gap-1;
+  }
+  :global(.ant-segmented .ant-segmented-item) {
+    @apply min-w-[292px] py-1
+          rounded-full bg-transparent text-[#666];
+
+    &:hover:not(:global(.ant-segmented-item-selected)):not(
+        :global(.ant-segmented-item-disabled)
+      ) {
+      @apply bg-[#EBF4FC] text-[#666];
+    }
+  }
+  :global(.ant-segmented .ant-segmented-item-selected) {
+    @apply bg-[#3695E5] text-white text-[26px];
+
+    &:hover:not(:global(.ant-segmented-item-disabled)) {
+      @apply bg-[#3695E5] text-white;
+    }
+  }
+  :global(.ant-segmented .ant-segmented-item-label) {
+    @apply font-bold text-[24px] leading-[48px];
+  }
+  :global(.ant-segmented-thumb) {
+    @apply bg-[#3695E5] rounded-full;
+  }
+
+  :global(.ant-segmented .ant-segmented-group:has(.ant-segmented-thumb))
+    :global(.ant-segmented-item) {
+    &:hover {
+      @apply bg-transparent text-white;
+    }
+  }
+}

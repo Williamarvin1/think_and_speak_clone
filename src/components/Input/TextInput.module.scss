@@ -1,0 +1,24 @@
+@use './Input.module' as *;
+
+.textInput {
+  padding: 10px;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  margin: 0;
+  background: $input-background;
+  color: $input-color;
+  resize: vertical;
+  transition: 0.3s all;
+}
+
+.readOnly {
+  padding: 10px;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  margin: 0;
+  background-color: var(--grey4);
+  color: $input-color;
+  cursor: not-allowed;
+  resize: vertical;
+  transition: 0.3s all;
+}

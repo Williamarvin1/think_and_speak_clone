@@ -1,0 +1,90 @@
+:root {
+  --background-dark-primary10: #41466a;
+  --background-dark-primary2: #1f233a;
+  --background-dark-primary5: #2e3554;
+  --background-dark-primary3: #222846;
+  --background-dark-primary1: #1d2134;
+  --grey1: #f7f7f7;
+  --grey10: #808080;
+  --grey2: #f2f2f2;
+  --grey3: #eeeeee;
+  --grey4: #e0e0e0;
+  --grey5: #d3d3d3;
+  --grey7: #bdbdbd;
+  --grey8: #a8a8a8;
+  --grey9: #999;
+  --primary: #26335c;
+  --primary2: #4d5f97;
+  --primary-3: #222846;
+  --primary-4: #9da7c3;
+  --primary-5: #c2c9da;
+  --primary-6: #31385a;
+  --primary-7: #383e60;
+  --primary-8: #3f4467;
+  --primary-9: #404569;
+  --primary-10: #41466a;
+  --white: #ffffff;
+
+  --secondary: #f3a71e;
+  --status-error: #f5631b;
+  --status-success: #46a295;
+  --status-warning: #e28932;
+  /** custom **/
+  --btn-disabled-text: #2e3238;
+  --btn-disabled-bg: #6e7073;
+
+  --input-border: rgba(65, 70, 106, 0.6);
+  --input-background: #fff;
+  --modal-bg: #fcfcfc;
+  --modal-close-btn: #26335c;
+  --modal-header-text: #1d2134;
+  --modal-section-separator: #dcdcdc;
+  --modal-bottom-bg: #ffffff;
+  --modal-header-bg: #ffffff;
+  --modal-transparent-background: linear-gradient(
+    180deg,
+    rgba(44, 57, 98, 0.93) 0%,
+    rgba(27, 32, 56, 0.93) 100%
+  );
+  --input-section-separator: #383838;
+  --input-asterisk: #ff1200;
+  --input-description: #999999;
+  --error-text: #ff0000;
+  --error-background: #ff0000;
+
+  /* Speak Exercise */
+  --chat-box-bgc: #ebf4fc;
+  --chat-box--shadow: 0px 4px 40px 0px #266aa333;
+  --chat-box-header-bgc: #3695e5;
+  --chat-box-white-bgc: #fff;
+  --chat-box-white-c: #f0f0f0;
+  --chat-box-bubble-bc: #d9d9d9;
+  --chat-box-bubble-bgc: #ffffff1a;
+  --chat-box-bubble-header-c1: #e66f21;
+  --chat-box-bubble-header-c2: #3188d0;
+
+  --modal-control-button-c: #fd7a24;
+  --record-button-bgc: #3695e5;
+
+  --outstanding-word-c: #26a347;
+  --outstanding-word-bgc: #e7f8e7;
+  --good-word-c: #3188d0;
+  --good-word-bgc: #ebf4fc;
+  --week-word-c: #e66f21;
+  --week-word-bgc: #fff2e9;
+  --terrible-word-c: #d72323;
+  --terrible-word-bgc: #fde9e9;
+
+  --word-blue-fgc: #00c4a4;
+  --word-blue-bgc: #a2eee5;
+  --word-green-fgc: #8eb42e;
+  --word-green-bgc: #dde8c6;
+  --word-yellow-fgc: #e6c000;
+  --word-yellow-bgc: #fcecaa;
+  --word-orange-fgc: #ff8200;
+  --word-orange-bgc: #ffdaad;
+  --word-red-fgc: #ff0000;
+  --word-red-bgc: #ffadb6;
+  --word-gray-fgc: #b6c7cd;
+  --word-gray-bgc: #d9d9d9;
+}

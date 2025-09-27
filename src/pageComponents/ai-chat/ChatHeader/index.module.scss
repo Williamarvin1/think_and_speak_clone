@@ -1,0 +1,56 @@
+.chatHeader {
+  @apply flex items-center;
+
+  gap: 16px;
+  padding: 12px 32px;
+  background-color: #3695e5;
+
+  :global(.mobile) & {
+    @apply flex-col items-end;
+
+    padding: 12px 16px;
+  }
+
+  .title {
+    @apply whitespace-nowrap overflow-hidden text-ellipsis;
+
+    padding-left: 150px;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 40px;
+    color: #fff;
+
+    :global(.tablet) & {
+      padding-left: 0;
+    }
+
+    :global(.mobile) & {
+      @apply p-0;
+
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+}
+
+.titleWrapper {
+  @apply flex-auto text-center;
+
+  :global(.mobile) & {
+    @apply w-full;
+  }
+}
+
+.switchWrapper {
+  :global(.ant-switch.ant-switch-checked),
+  :global(.ant-switch.ant-switch-checked):hover:not(
+      :global(.ant-switch-disabled)
+    ) {
+    background: linear-gradient(
+      97deg,
+      #3bffd1 -2.64%,
+      #51e9f9 24%,
+      #4acfff 68.08%
+    );
+  }
+}

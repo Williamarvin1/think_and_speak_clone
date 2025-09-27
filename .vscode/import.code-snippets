@@ -1,0 +1,22 @@
+{
+  "Import colors from stylesheet to typescript": {
+    "scope": "typescript,typescriptreact",
+    "prefix": "crs",
+    "body": ["import colors from \"~/styles/theme/color.module.scss\";"],
+    "description": "Import colors from stylesheet to typescript"
+  },
+  "Import colors from stylesheet to stylesheet": {
+    "scope": "scss",
+    "prefix": "crs",
+    "body": ["@import '/src/styles/theme/color.module';"],
+    "description": "Import colors from stylesheet to stylesheet"
+  },
+  "Import tableStyle to typescript": {
+    "scope": "typescript,typescriptreact",
+    "prefix": "table",
+    "body": [
+      "import tableStyle from \"~/components/Table/AppTable.module.scss\";"
+    ],
+    "description": "Import tableStyle to typescript"
+  }
+}

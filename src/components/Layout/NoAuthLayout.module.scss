@@ -1,0 +1,25 @@
+.root {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  flex-direction: column;
+}
+
+.navbar {
+  position: relative;
+  display: grid;
+  padding: 10px;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+  grid-template-columns: auto 72.5px auto;
+
+  .navbarRight {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+}
+
+.content {
+  overflow: auto;
+  flex: 1;
+}

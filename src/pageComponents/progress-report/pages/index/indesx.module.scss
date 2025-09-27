@@ -1,0 +1,49 @@
+.page {
+  > .layout {
+    @apply flex justify-center gap-10;
+
+    :global(.tablet) & {
+      @apply flex-col;
+    }
+    :global(.mobile) & {
+      @apply flex-col justify-start gap-5;
+    }
+
+    > .heading {
+    }
+    > .main {
+      @apply flex-auto overflow-hidden;
+    }
+  }
+}
+
+.sidebar {
+  @apply w-[350px];
+
+  :global(.tablet) &,
+  :global(.mobile) & {
+    @apply w-full;
+  }
+
+  > .layout {
+    @apply flex flex-col gap-6;
+
+    :global(.tablet) & {
+      @apply flex-row;
+    }
+    :global(.mobile) & {
+      @apply gap-4;
+    }
+
+    > .main {
+      :global(.tablet) & {
+        @apply flex w-[350px];
+      }
+    }
+    > .extra {
+      :global(.tablet) & {
+        @apply flex-auto flex;
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+.courseOverview {
+  @apply flex flex-col overflow-hidden;
+
+  > * {
+    @apply flex-none;
+  }
+
+  > .courseOverviewHeading {
+    @apply pt-6 px-3 pb-4;
+  }
+  > .courseOverviewMain {
+    @apply flex-auto px-3 overflow-auto;
+  }
+}
+.courseInfo {
+  @apply flex flex-col gap-2 p-4;
+}
+.courseInfoTitle {
+  @apply font-bold text-[20px] leading-[28px] text-[#444];
+}
+.courseInfoProgress {
+  @apply flex items-center gap-4;
+
+  > * {
+    @apply flex-none;
+  }
+  > .courseInfoProgressBar {
+    @apply flex-auto;
+  }
+}
+.courseInfoProgressBar {
+  :global(.ant-progress),
+  :global(.ant-progress .ant-progress-inner),
+  :global(.ant-progress .ant-progress-bg) {
+    height: 8px !important;
+
+    // :global(.mobile) & {
+    //   height: 8px !important;
+    // }
+  }
+  :global(.ant-progress .ant-progress-outer) {
+    @apply flex;
+  }
+  :global(.ant-progress .ant-progress-inner) {
+    background: #d9d9d9;
+  }
+  :global(.ant-progress .ant-progress-bg) {
+    background: linear-gradient(90deg, #39b9ff 52.08%, #31d05b 100%);
+  }
+}
+.courseInfoProgressText {
+  @apply font-semibold text-[14px] leading-[22px] text-[#666];
+}
+
+.lessonSearchForm {
+  :global(.ant-select) {
+    @apply w-full h-[44px];
+  }
+  :global(.ant-select .ant-select-selector) {
+    @apply px-4 bg-[#F7F7F7] rounded-full;
+    border: 2px solid #e5e5e5;
+  }
+  :global(.ant-select .ant-select-arrow) {
+    inset-inline-end: 16px;
+  }
+}
+
+.lessonProgressMenu {
+  // @apply pb-4;
+}
+.lessonProgressMenuItem {
+  @apply mb-4 p-3 flex flex-col gap-2
+      bg-[#F7F7F7] rounded-[24px];
+}
+.lessonProgressMenuItemInfo {
+  > .layout {
+    @apply flex gap-2;
+
+    > * {
+      @apply flex-none;
+    }
+
+    > .heading {
+      > .icon {
+        @apply relative top-[4px] w-[16px] h-[16px] text-[16px] text-[#D9D9D9];
+
+        &.active {
+          @apply text-[#3695E5];
+        }
+      }
+    }
+    > .main {
+      @apply flex-auto;
+    }
+    > .trailing {
+    }
+  }
+}
+.lessonProgressMenuItemInfoTitle {
+  @apply font-semibold text-[16px] leading-[24px] whitespace-normal break-words
+        text-[#444];
+}
+.lessonProgressMenuItemInfoAction {
+  @apply flex items-center gap-1 pr-2 pl-3 cursor-pointer
+        font-normal text-[14px] leading-[22px]
+        text-[#444] bg-[#f0f0f0] rounded-[24px];
+  box-shadow: 0px 2px 0px 0px #0000000d;
+  transition: all 0.2s ease-out;
+
+  &:hover {
+    @apply bg-[#d9d9d9];
+  }
+}
+.lessonProgressMenuItemInfoActionIcon {
+  @apply text-[20px] text-[#78B8EE];
+  transition: transform 0.2s linear;
+}
+
+.lessonProgressMenuItemTaskList {
+  @apply flex flex-col gap-3;
+}
+.lessonProgressMenuItemTaskItem {
+  @apply py-2 px-3 flex flex-col gap-2
+      bg-[#f0f0f0] rounded-[16px];
+  box-shadow: 0px 2px 0px 0px #0000000d;
+  transition: all 0.2s ease-out;
+
+  &.disabled {
+    @apply cursor-default bg-gray-200 opacity-60;
+    box-shadow: none;
+    // pointer-events: none;
+  }
+  &:not(.disabled) {
+    @apply cursor-pointer;
+  }
+  &:not(.disabled):not(.active):hover {
+    @apply bg-[#d9d9d9];
+  }
+  &.active {
+    background: linear-gradient(87.79deg, #3695e5 24.21%, #28b3ff 99.1%);
+
+    .lessonProgressMenuItemTaskItemTitle > * {
+      @apply text-[#fff];
+    }
+    .lessonProgressMenuItemTaskItemType > * {
+      @apply text-[#fff];
+    }
+    .lessonProgressMenuItemTaskItemType path {
+      @apply fill-[#fff];
+    }
+  }
+}
+.lessonProgressMenuItemTaskItemTitle {
+  @apply flex gap-2;
+
+  > .text {
+    @apply flex-auto
+          font-medium text-[16px] leading-[24px] whitespace-normal break-words
+          text-[#444];
+  }
+  > .icon {
+    @apply flex-none relative top-[5px]
+          text-[12px] text-[#3695E5];
+  }
+}
+.lessonProgressMenuItemTaskItemType {
+  @apply flex items-center gap-1;
+
+  > .icon {
+    @apply w-[16px] h-[16px] relative -top-[1px];
+
+    svg {
+      @apply w-full h-full;
+    }
+    path {
+      @apply fill-[#444];
+      transition: all 0.2s ease-out;
+    }
+  }
+  > .text {
+    @apply font-normal text-[14px] leading-[22px]
+        text-[#666];
+  }
+}

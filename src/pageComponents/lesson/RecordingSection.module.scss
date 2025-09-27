@@ -1,0 +1,21 @@
+@use '/src/styles/theme/color.module' as *;
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  padding: 24px;
+  border: solid 2px $recording-border;
+  border-radius: 16px;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.description {
+  color: $recording-description;
+}
+
+.recordingButton {
+  border-radius: 50%;
+  background-color: $recording-button;
+}

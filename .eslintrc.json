@@ -1,0 +1,7 @@
+{
+  "extends": ["next/core-web-vitals"],
+  "rules": {
+    "react/display-name": 0,
+    "@next/next/no-title-in-document-head": 0
+  }
+}

@@ -1,0 +1,228 @@
+.container {
+  @apply px-10 h-full flex flex-col overflow-hidden;
+
+  :global(.mobile) & {
+    @apply px-4;
+  }
+
+  > .layout {
+    @apply flex-auto flex flex-col gap-4 overflow-hidden;
+
+    :global(.mobile) & {
+      @apply pb-4;
+    }
+
+    > .main {
+      @apply flex-auto flex items-center overflow-hidden;
+    }
+  }
+}
+
+.mainLayout {
+  @apply max-h-full w-[1148px] my-0 mx-auto py-2 pr-1
+        flex gap-1 overflow-hidden;
+
+  :global(.tablet) & {
+    @apply w-full;
+  }
+  :global(.mobile) & {
+    @apply w-full flex-col p-0 gap-0
+          bg-white rounded-2xl;
+    box-shadow:
+      4px 6px 0px 0px #9dd3cfb2,
+      0px -12px 0px 0px #0000000d inset;
+  }
+
+  .panel {
+    @apply pt-6 pb-7 px-6
+    bg-white rounded-2xl;
+    box-shadow:
+      4px 6px 0px 0px #9dd3cfb2,
+      0px -12px 0px 0px #0000000d inset;
+
+    :global(.mobile) & {
+      @apply p-0 bg-transparent rounded-none shadow-none;
+    }
+  }
+
+  > .starting {
+    @apply flex-none w-[398px] flex;
+
+    :global(.tablet) & {
+      @apply w-[248px];
+    }
+    :global(.mobile) & {
+      @apply w-full;
+    }
+
+    > .panel {
+      @apply flex-auto flex flex-col gap-5 rounded-l-[40px];
+
+      :global(.mobile) & {
+        @apply rounded-none px-4 pt-4 pb-4;
+      }
+
+      > .main {
+        @apply flex-auto flex;
+      }
+    }
+  }
+  > .trailing {
+    @apply flex-auto flex;
+
+    :global(.mobile) & {
+      @apply overflow-hidden px-4 pt-4 pb-5;
+    }
+
+    > .panel {
+      @apply flex-auto flex flex-col gap-4 rounded-r-[40px];
+
+      :global(.mobile) & {
+        @apply rounded-none gap-2;
+      }
+
+      > .main {
+        @apply flex-auto overflow-hidden;
+
+        // :global(.mobile) & {
+        //   @apply overflow-auto;
+        // }
+
+        .descriptionCard {
+          @apply max-h-full overflow-y-auto overflow-x-hidden;
+        }
+      }
+    }
+  }
+}
+
+.alert {
+  @apply max-w-full p-4 flex items-center overflow-auto
+        text-center font-semibold text-[20px] leading-[32px]
+        text-[#444] bg-[#fafafa] border-0 rounded-3xl;
+  box-shadow: 4px 6px 12px 0px #f0f0f0;
+
+  :global(.mobile) & {
+    @apply p-0 text-left text-[14px] leading-[22px] bg-transparent rounded-none shadow-none;
+  }
+
+  .layout {
+    @apply flex flex-col items-center gap-4;
+
+    :global(.mobile) & {
+      @apply flex-row gap-2;
+    }
+
+    .img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+
+      :global(.mobile) & {
+        width: 40px;
+        height: 40px;
+      }
+    }
+  }
+}
+
+.sentenceOptions {
+  @apply flex flex-col gap-4 px-2 max-h-full overflow-auto;
+
+  :global(.tablet) & {
+    @apply gap-2 p-0;
+  }
+  :global(.mobile) & {
+    @apply gap-2 p-0;
+  }
+}
+
+.sentenceOption {
+  @apply px-6 py-4
+        text-center font-medium text-[20px] leading-[28px]
+        text-[#262626] bg-[#F7F7F7] rounded-[40px];
+  white-space: normal;
+  word-break: break-word;
+  transition: all 0.2s ease-in;
+
+  &.correct {
+    // @apply text-white bg-[#10c340];
+    background: linear-gradient(89.13deg, #78ee97 10.14%, #a3f3ef 99.67%);
+
+    .textHighlight {
+      @apply px-2 bg-white rounded-full;
+    }
+  }
+  &.incorrect {
+    @apply bg-[#e4e4e4];
+
+    // .textHighlight {
+    //   @apply px-2 bg-white rounded-full text-[#f26e6e];
+    // }
+  }
+
+  :global(.tablet) & {
+    @apply px-6 py-3 text-[18px] leading-[26px];
+  }
+  :global(.mobile) & {
+    @apply px-6 py-3 text-[14px] leading-[22px];
+  }
+}
+
+.textHighlight {
+  @apply text-[#26A347];
+
+  transition: all 0.2s ease;
+}
+
+.sidePanelWrapper {
+  @apply flex-none pb-6 pt-4;
+
+  :global(.mobile) & {
+    @apply mx-[-16px] p-0;
+  }
+}
+
+.guidingArea {
+  @apply flex-none min-h-[64px] flex flex-col items-center gap-3;
+
+  :global(.mobile) & {
+    // @apply gap-2;
+  }
+}
+
+.operationGuiding {
+  @apply px-4 py-2 min-w-[88px]
+        text-center font-normal text-[14px] leading-[22px]
+        text-[#444] rounded-3xl;
+
+  background: linear-gradient(90deg, #dbffe5 0%, #ebf4fc 100%);
+
+  :global(.mobile) & {
+    @apply px-2 py-0;
+  }
+}
+
+.actionButton {
+  @apply py-[6px] px-[14px]
+        font-medium text-[16px] leading-[24px] text-center
+        text-[#666] bg-transparent rounded-3xl;
+  border: 2px solid #f4f4f4;
+  transition: all 0.2s ease-in-out;
+
+  &:not(:disabled) {
+    @apply cursor-pointer;
+  }
+  &:focus,
+  &:hover {
+    @apply bg-[#f4f4f4];
+  }
+  &:active {
+    @apply bg-[#f4f4f4];
+  }
+
+  :global(.mobile) & {
+    @apply py-[3px]
+          text-[14px] leading-[22px];
+  }
+}

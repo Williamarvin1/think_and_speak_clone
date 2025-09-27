@@ -1,0 +1,25 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.pageAction {
+  @apply flex items-center gap-5;
+
+  :global(.mobile) & {
+    > * {
+      width: auto !important;
+
+      @apply flex-1;
+    }
+  }
+  :global(.tablet) & {
+    @apply justify-end;
+  }
+}
+
+.btnDictionary {
+  path {
+    transition: all 0.2s ease-in-out;
+  }
+  &:hover path {
+    fill: #ffffff;
+  }
+}

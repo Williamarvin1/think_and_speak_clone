@@ -1,0 +1,52 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.dialog {
+  @apply inline-flex flex-col overflow-hidden !important;
+  width: 791px !important;
+
+  & :global(.ant-modal-content) {
+    padding: 80px;
+    border-radius: 16px;
+  }
+
+  :global(.mobile) & {
+    @apply flex flex-col overflow-hidden;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 95%;
+    margin: 0 !important;
+    position: absolute;
+    top: auto !important;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    > * {
+      @apply flex-auto flex flex-col overflow-hidden;
+    }
+
+    & :global(.ant-modal-content) {
+      @apply flex-auto flex flex-col overflow-hidden rounded-[32px];
+      padding: 0;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    & :global(.ant-modal-body) {
+      @apply flex-auto flex flex-col overflow-auto;
+      padding: 12px 4px;
+
+      > * {
+        @apply flex-auto;
+      }
+    }
+  }
+
+  :global(.tablet) & {
+    width: 720px !important;
+
+    & :global(.ant-modal-content) {
+      padding: 40px;
+    }
+  }
+}

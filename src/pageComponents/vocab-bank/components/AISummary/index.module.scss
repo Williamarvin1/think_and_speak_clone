@@ -1,0 +1,199 @@
+.summarySection {
+  @apply p-6 h-full
+        text-[16px] font-normal leading-[24px] 
+      text-[#262626] bg-[#FFFFFF] rounded-[40px];
+  box-shadow:
+    4px 6px 0px 0px #9dd3cfb2,
+    0px -4px 0px 0px #0000000d inset;
+
+  :global(.mobile) & {
+    @apply p-4 h-auto rounded-3xl text-[14px] leading-[22px];
+  }
+
+  > .layout {
+    @apply h-full flex flex-col gap-6;
+
+    :global(.mobile) & {
+      @apply h-auto gap-3;
+    }
+
+    > .heading {
+      @apply flex-none flex justify-center relative h-[32px];
+
+      :global(.mobile) & {
+        @apply h-[28px];
+      }
+
+      .title {
+        @apply absolute top-0 left-1/2 z-10
+              font-semibold text-[24px] leading-[32px] text-[#222222] text-center whitespace-nowrap;
+        transform: translateX(-50%);
+
+        :global(.mobile) & {
+          @apply text-[16px] leading-[28px];
+        }
+
+        &::after {
+          @apply absolute bottom-[2px] left-0 right-0 h-[8px] -z-10
+            bg-[#D8EFFF] rounded-lg;
+          content: '';
+
+          :global(.mobile) & {
+            @apply h-[6px];
+          }
+        }
+      }
+    }
+    > .main {
+      @apply flex-auto;
+
+      :global(.mobile) & {
+        @apply flex-none;
+      }
+    }
+  }
+}
+
+.mainLayout {
+  @apply h-full flex gap-4;
+
+  :global(.mobile) & {
+    @apply h-auto gap-3;
+  }
+
+  > .main {
+    @apply flex-auto flex flex-col gap-3 h-full overflow-auto;
+
+    :global(.mobile) & {
+      @apply gap-2 h-auto;
+    }
+  }
+}
+
+.avatar {
+  @apply p-2 flex justify-center items-center overflow-hidden
+        bg-[#EEF9FD] rounded-full;
+
+  :global(.mobile) & {
+    // @apply ;
+  }
+
+  img {
+    @apply w-[32px] h-[32px] relative top-[-2px];
+  }
+}
+
+.summaryCard {
+  @apply p-6 rounded-[30px] bg-[#EEF9FD];
+
+  :global(.mobile) & {
+    @apply p-2 rounded-[8px];
+  }
+
+  > .layout {
+    @apply flex flex-col gap-3;
+
+    :global(.mobile) & {
+      @apply gap-2;
+    }
+  }
+  .header {
+    @apply cursor-pointer rounded-full py-1 px-2 mx-[-8px];
+
+    transition: all 0.2s ease-out;
+
+    &:hover {
+      @apply bg-[#bfcfd6];
+    }
+
+    :global(.mobile) & {
+      @apply px-1 mx-[-4px] rounded-lg;
+    }
+  }
+  .title {
+    @apply text-left font-semibold text-[18px] leading-none text-[#3695E5];
+
+    :global(.mobile) & {
+      @apply text-[14px] leading-[22px];
+    }
+  }
+  .collapseIcon {
+    @apply text-[18px] text-[#3695E5];
+
+    transition: all 0.2s;
+  }
+  .content {
+    // @apply pb-2;
+
+    :global(.mobile) & {
+      // @apply pb-1;
+    }
+  }
+
+  &.collapsed {
+    .collapseIcon {
+      transform: rotateX(180deg) !important;
+    }
+
+    .content {
+      @apply hidden;
+    }
+  }
+}
+
+.suggestionCard {
+  @apply p-6 rounded-[30px] bg-[#E8F3E8];
+
+  :global(.mobile) & {
+    @apply p-2 rounded-[8px];
+  }
+
+  > .layout {
+    @apply flex flex-col gap-3;
+
+    :global(.mobile) & {
+      @apply gap-2;
+    }
+  }
+
+  .header {
+    @apply cursor-pointer rounded-full py-1 px-2 mx-[-8px];
+
+    transition: all 0.2s ease-out;
+
+    &:hover {
+      @apply bg-[#8fc999];
+    }
+
+    :global(.mobile) & {
+      @apply px-1 mx-[-4px] rounded-lg;
+    }
+  }
+  .title {
+    @apply text-left font-semibold text-[18px] leading-none text-[#26A347D9];
+
+    :global(.mobile) & {
+      @apply text-[14px] leading-[22px];
+    }
+  }
+  .collapseIcon {
+    @apply text-[18px] text-[#26A347D9];
+  }
+  .content {
+    // @apply pb-2;
+
+    :global(.mobile) & {
+      // @apply pb-1;
+    }
+  }
+
+  &.collapsed {
+    .collapseIcon {
+      transform: rotateX(180deg) !important;
+    }
+
+    .content {
+      @apply hidden;
+    }
+  }
+}

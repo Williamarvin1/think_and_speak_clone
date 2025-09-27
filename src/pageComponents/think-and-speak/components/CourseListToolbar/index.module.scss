@@ -1,0 +1,10 @@
+.listControl {
+  @apply flex flex-col gap-4;
+}
+
+.listFilterTagsAndSort {
+  :global(.mobile) &,
+  :global(.tablet) & {
+    @apply flex-col;
+  }
+}

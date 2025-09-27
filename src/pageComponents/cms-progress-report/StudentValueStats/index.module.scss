@@ -1,0 +1,19 @@
+.statCard {
+  box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.1);
+
+  h1 {
+    margin: 0;
+  }
+
+  .iconWrapper {
+    @apply rounded-full flex justify-center items-center;
+
+    padding: 16px;
+    background-color: #d1ecff;
+
+    :global(.anticon) {
+      font-size: 20px;
+      color: rgba(31, 161, 254, 0.85);
+    }
+  }
+}

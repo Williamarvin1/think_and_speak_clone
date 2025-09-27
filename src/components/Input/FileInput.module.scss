@@ -1,0 +1,12 @@
+.fileInput {
+  display: none;
+}
+
+.control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  button {
+    margin-right: 8px;
+  }
+}

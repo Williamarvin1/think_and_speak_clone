@@ -1,0 +1,52 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.pageLayout {
+  @apply h-full overflow-hidden flex flex-col bg-[#3695e5];
+}
+
+.header {
+  @apply flex-none px-4 py-3 flex gap-2
+        text-[#fff];
+  // color: $color-primary-500;
+  // border-bottom: 1px solid #f0f0f0;
+  background: linear-gradient(89.94deg, #3695e5 22.73%, #39b9ff 99.97%);
+}
+
+.headerHeading {
+  @apply flex-none;
+}
+.headerMain {
+  @apply flex-auto flex items-center overflow-hidden;
+
+  .headerMainContent {
+    @apply flex-auto font-bold text-[16px] leading-[24px] text-center overflow-hidden text-ellipsis whitespace-nowrap;
+  }
+}
+.headerTrailing {
+  @apply flex-none;
+}
+
+.main {
+  @apply flex-auto h-0 overflow-auto rounded-tl-[40px] bg-[#e7f0f7];
+}
+
+.menuAction {
+  @apply flex justify-center items-center cursor-pointer;
+
+  .menuIcon {
+    // @apply w-[36px] h-[36px];
+    @apply w-[32px] h-[32px];
+    transition: all 0.2s ease-out;
+
+    > svg {
+      @apply w-full h-full;
+      transition: all 0.2s ease-out;
+
+      > path,
+      > g > path {
+        fill: #fff;
+        transition: all 0.2s ease-out;
+      }
+    }
+  }
+}

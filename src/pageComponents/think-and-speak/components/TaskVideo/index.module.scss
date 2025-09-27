@@ -1,0 +1,71 @@
+.root {
+  @apply relative w-full h-full overflow-hidden;
+}
+
+.headerWrapper {
+  @apply absolute top-0 left-0 right-[16px] pl-5 pt-5;
+  -webkit-backdrop-filter: blur(3px) saturate(150%);
+  backdrop-filter: blur(3px) saturate(150%);
+  background: rgba(255, 255, 255, 0.2);
+
+  :global(.mobile) & {
+    @apply right-2 pl-3 pt-3;
+  }
+}
+.header {
+  @apply font-semibold text-[24px] leading-none overflow-hidden whitespace-nowrap text-ellipsis
+        text-[#3695E5];
+
+  :global(.mobile) & {
+    @apply text-[18px] leading-[24px];
+  }
+}
+
+.main {
+  @apply w-full h-full overflow-auto pt-[64px];
+
+  :global(.mobile) & {
+    @apply pt-[48px];
+  }
+
+  .showingFooter & {
+    @apply pb-[90px];
+
+    :global(.mobile) & {
+      @apply pb-[82px];
+    }
+  }
+}
+
+.footer {
+  @apply absolute bottom-5 left-0 right-0 h-0;
+}
+
+.markButtonGroup {
+  @apply absolute bottom-0 left-0 right-0
+        flex justify-center items-center gap-2;
+
+  button {
+    @apply min-w-[216px];
+  }
+
+  :global(.mobile) & {
+    @apply flex-col left-6 right-6;
+
+    button {
+      @apply min-w-0 w-full;
+    }
+  }
+}
+
+.videoWrapper {
+  @apply w-full h-full overflow-hidden relative
+        bg-black;
+
+  > * {
+    @apply w-full h-full;
+  }
+  video {
+    @apply w-full h-full object-contain;
+  }
+}

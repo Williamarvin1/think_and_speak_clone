@@ -1,0 +1,837 @@
+@use '../theme/theme.module.scss' as *;
+
+.btn-primary {
+  padding: 12px 32px;
+  height: auto;
+  min-height: 64px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  white-space: nowrap;
+  color: #ffffff;
+  background-color: $color-primary-500;
+  border: 2px solid $color-primary-500;
+  -webkit-border-radius: 32px;
+  -moz-border-radius: 32px;
+  -ms-border-radius: 32px;
+  -o-border-radius: 32px;
+  border-radius: 32px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  svg {
+    width: 32px;
+    height: 32px;
+
+    :global(.mobile) & {
+      width: 24px;
+      height: 24px;
+    }
+
+    path {
+      fill: #fff;
+    }
+  }
+
+  &:not(:disabled):hover,
+  &:not(:disabled):focus {
+    background-color: $color-primary-600;
+    border-color: $color-primary-600;
+  }
+  &:not(:disabled):active {
+    background-color: $color-primary-700;
+    border-color: $color-primary-700;
+  }
+
+  &:disabled {
+    background-color: $disabled-color;
+    border-color: $disabled-color;
+    cursor: default;
+  }
+
+  :global(.mobile) & {
+    min-height: 48px;
+    padding: 6px 12px;
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+
+.btn-secondary {
+  padding: 12px 32px;
+  height: auto;
+  min-height: 64px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  white-space: nowrap;
+  color: $color-secondary-500;
+  background-color: #ffffff;
+  border: 2px solid $color-secondary-500;
+  -webkit-border-radius: 32px;
+  -moz-border-radius: 32px;
+  -ms-border-radius: 32px;
+  -o-border-radius: 32px;
+  border-radius: 32px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  svg {
+    width: 32px;
+    height: 32px;
+
+    path {
+      fill: $color-secondary-500;
+      transition: all 0.2s ease-in-out;
+    }
+  }
+
+  &:not(:disabled):hover,
+  &:not(:disabled):focus {
+    color: #fff;
+    background-color: $color-secondary-600;
+    border-color: $color-secondary-600;
+
+    svg path {
+      fill: #fff;
+    }
+  }
+  &:not(:disabled):active {
+    color: #fff;
+    background-color: $color-secondary-700;
+    border-color: $color-secondary-700;
+
+    svg path {
+      fill: #fff;
+    }
+  }
+
+  &:disabled {
+    color: #fff;
+    background-color: $disabled-color;
+    border-color: $disabled-color;
+    cursor: default;
+
+    svg path {
+      fill: #fff;
+    }
+  }
+
+  :global(.mobile) & {
+    min-height: 48px;
+    padding: 6px 12px;
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+
+.btn-success {
+  padding: 12px 32px;
+  height: auto;
+  min-height: 64px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  white-space: nowrap;
+  color: #ffffff;
+  background-color: $color-success-500;
+  border: 2px solid $color-success-500;
+  -webkit-border-radius: 32px;
+  -moz-border-radius: 32px;
+  -ms-border-radius: 32px;
+  -o-border-radius: 32px;
+  border-radius: 32px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  &:not(:disabled):hover,
+  &:not(:disabled):focus {
+    background-color: $color-success-600;
+    border-color: $color-success-600;
+  }
+  &:not(:disabled):active {
+    background-color: $color-success-700;
+    border-color: $color-success-700;
+  }
+
+  &:disabled {
+    background-color: $disabled-color;
+    border-color: $disabled-color;
+    cursor: default;
+  }
+
+  :global(.mobile) & {
+    min-height: 48px;
+    padding: 6px 12px;
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+
+.btn-detail {
+  padding: 12px 16px;
+  height: auto;
+  min-height: 56px;
+  background-color: #ffffff;
+  border: 1px solid #eaeaea;
+  -webkit-border-radius: 90px;
+  -moz-border-radius: 90px;
+  -ms-border-radius: 90px;
+  -o-border-radius: 90px;
+  border-radius: 90px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  :global(.mobile) & {
+    padding: 6px 12px;
+    min-height: 36px;
+  }
+}
+
+.btn-outlined {
+  padding: 12px 24px;
+  height: auto;
+  min-height: 56px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  color: #454545;
+  background-color: #ffffff;
+  border: 1px solid #bfbfbf;
+  -webkit-border-radius: 90px;
+  -moz-border-radius: 90px;
+  -ms-border-radius: 90px;
+  -o-border-radius: 90px;
+  border-radius: 90px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  :global(.mobile) & {
+    padding: 8px 16px;
+    min-height: 40px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  > .layout {
+    @apply flex items-center gap-3;
+
+    :global(.mobile) & {
+      @apply gap-2;
+    }
+  }
+
+  .icon {
+    font-size: 32px;
+
+    :global(.mobile) & {
+      font-size: 16px;
+    }
+  }
+}
+
+.btn-link {
+  padding: 0 16px;
+  height: auto;
+  min-height: 32px;
+  font-size: 18px;
+  line-height: 26px;
+  color: $color-primary-500;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+
+  &:not(:disabled):hover,
+  &:not(:disabled):focus {
+    color: $color-primary-600;
+  }
+  &:not(:disabled):active {
+    color: $color-primary-700;
+  }
+
+  &:disabled {
+    color: $disabled-color;
+    cursor: default;
+  }
+}
+
+.btn-link-success {
+  padding: 0 16px;
+  height: auto;
+  min-height: 32px;
+  font-size: 18px;
+  line-height: 26px;
+  text-decoration: underline;
+  color: #26a347;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+
+  &:not(:disabled):hover,
+  &:not(:disabled):focus {
+    color: #45b05e;
+  }
+  &:not(:disabled):active {
+    color: #167d35;
+  }
+
+  &:disabled {
+    color: $disabled-color;
+    cursor: default;
+  }
+}
+
+.btn-link-discourage {
+  padding: 0 16px;
+  height: auto;
+  min-height: 32px;
+  font-size: 18px;
+  line-height: 26px;
+  text-decoration: underline;
+  color: #999999;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+
+  &:not(:disabled):hover,
+  &:not(:disabled):focus {
+    color: $color-primary-600;
+  }
+  &:not(:disabled):active {
+    color: $color-primary-700;
+  }
+
+  &:disabled {
+    color: $disabled-color;
+    cursor: default;
+  }
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-ai-chat-primary {
+  @apply rounded-full;
+
+  padding-block: 0;
+  padding-inline: 0;
+  padding: 10px 24px;
+  min-height: 48px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #3188d0;
+  background-color: #d5ecff;
+  border: 2px solid #d5ecff;
+  cursor: pointer;
+  transition: all 0.2s ease-out;
+
+  &:not(:disabled):hover {
+    background-color: #f0f9ff;
+    border-color: #f0f9ff;
+  }
+  &:not(:disabled):active {
+    background-color: #abc3d9;
+    border-color: #abc3d9;
+  }
+  &:disabled {
+    color: #fff;
+    background-color: $disabled-color;
+    border-color: $disabled-color;
+    cursor: default;
+  }
+
+  :global(.mobile) & {
+    min-height: 32px;
+    padding: 4px 16px;
+    font-size: 14px;
+    line-height: 22px;
+    border-width: 1px;
+  }
+}
+
+.btn-ai-chat-primary-ghost {
+  @apply rounded-full;
+
+  padding-block: 0;
+  padding-inline: 0;
+  padding: 10px 24px;
+  min-height: 48px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #1296db;
+  background-color: #fff;
+  border: 2px solid #1296db;
+  cursor: pointer;
+  transition: all 0.2s ease-out;
+
+  &:not(:disabled):hover {
+    color: #38b0e8;
+    border-color: #38b0e8;
+  }
+  &:not(:disabled):active {
+    color: #0572b5;
+    border-color: #0572b5;
+  }
+  &:disabled {
+    color: $disabled-color;
+    border-color: $disabled-color;
+    cursor: default;
+  }
+
+  :global(.mobile) & {
+    min-height: 32px;
+    padding: 4px 16px;
+    font-size: 14px;
+    line-height: 22px;
+    border-width: 1px;
+  }
+}
+
+.btn-primary-light {
+  padding: 12px 16px;
+  height: auto;
+  min-height: 60px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  white-space: nowrap;
+  color: #3695e5;
+  background-color: #ddefff;
+  border: 2px solid #ddefff;
+  -webkit-border-radius: 32px;
+  -moz-border-radius: 32px;
+  -ms-border-radius: 32px;
+  -o-border-radius: 32px;
+  border-radius: 32px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  svg {
+    width: 32px;
+    height: 32px;
+
+    :global(.mobile) & {
+      width: 18px;
+      height: 18px;
+    }
+
+    path {
+      fill: #3695e5;
+    }
+  }
+
+  &:not(:disabled):hover,
+  &:not(:disabled):focus {
+    background-color: #ddefff;
+    border-color: #ddefff;
+  }
+  &:not(:disabled):active {
+    background-color: #ddefff;
+    border-color: #ddefff;
+  }
+
+  &:disabled {
+    background-color: $disabled-color;
+    border-color: $disabled-color;
+    cursor: default;
+  }
+
+  :global(.mobile) & {
+    min-height: 48px;
+    padding: 6px 12px;
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+
+.btn-primary-gradient {
+  padding: 17px 16px;
+  height: auto;
+  min-height: 64px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  white-space: nowrap;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(
+    99.32deg,
+    #20d6ff 5.4%,
+    #0777f7 44.4%,
+    #266cf9 76.19%
+  );
+  border: unset;
+  -webkit-border-radius: 32px;
+  -moz-border-radius: 32px;
+  -ms-border-radius: 32px;
+  -o-border-radius: 32px;
+  border-radius: 32px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  &:not(:disabled):hover,
+  &:not(:disabled):focus {
+    // background-color: ;
+    // border-color: ;
+  }
+  &:not(:disabled):active {
+    // background-color: ;
+    // border-color: ;
+  }
+
+  &:disabled {
+    background-color: $disabled-color;
+    border-color: $disabled-color;
+    cursor: default;
+  }
+
+  :global(.mobile) & {
+  }
+}
+
+.btn-plain {
+  padding: 12px 16px;
+  height: auto;
+  min-height: 64px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  white-space: nowrap;
+  text-align: center;
+  color: #444444;
+  background-color: #f9f9f9;
+  border: 2px solid #f9f9f9;
+  -webkit-border-radius: 32px;
+  -moz-border-radius: 32px;
+  -ms-border-radius: 32px;
+  -o-border-radius: 32px;
+  border-radius: 32px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  &:not(:disabled):hover,
+  &:not(:disabled):focus {
+    // background-color: ;
+    // border-color: ;
+  }
+  &:not(:disabled):active {
+    // background-color: ;
+    // border-color: ;
+  }
+
+  &:disabled {
+    background-color: $disabled-color;
+    border-color: $disabled-color;
+    cursor: default;
+  }
+
+  :global(.mobile) & {
+    font-size: 14px;
+    line-height: 22px;
+    min-height: 50px;
+  }
+}
+
+.btn-primary-outlined {
+  padding: 8px 16px;
+  height: auto;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  white-space: nowrap;
+  text-align: center;
+  color: #3695e5;
+  background-color: transparent;
+  border: 2px solid #3695e5;
+  -webkit-border-radius: 32px;
+  -moz-border-radius: 32px;
+  -ms-border-radius: 32px;
+  -o-border-radius: 32px;
+  border-radius: 32px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  &:not(:disabled):hover,
+  &:not(:disabled):focus {
+    // background-color: ;
+    // border-color: ;
+  }
+  &:not(:disabled):active {
+    // background-color: ;
+    // border-color: ;
+  }
+
+  &:disabled {
+    color: #acacac;
+    background-color: #efefef;
+    border-color: #efefef;
+    cursor: default;
+  }
+
+  :global(.mobile) & {
+  }
+}
+
+.btn-discourage {
+  padding: 8px 16px;
+  height: auto;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  white-space: nowrap;
+  text-align: center;
+  color: #999999;
+  background-color: transparent;
+  border: 2px solid #eaeaea;
+  -webkit-border-radius: 32px;
+  -moz-border-radius: 32px;
+  -ms-border-radius: 32px;
+  -o-border-radius: 32px;
+  border-radius: 32px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  &:not(:disabled):hover,
+  &:not(:disabled):focus {
+    // background-color: ;
+    // border-color: ;
+  }
+  &:not(:disabled):active {
+    // background-color: ;
+    // border-color: ;
+  }
+
+  &:disabled {
+    color: #acacac;
+    background-color: #efefef;
+    border-color: #efefef;
+    cursor: default;
+  }
+
+  :global(.mobile) & {
+  }
+}
+
+.btn-fake-disable {
+  padding: 8px 24px;
+  height: auto;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  white-space: nowrap;
+  text-align: center;
+  color: #acacac;
+  background-color: #efefef;
+  border: 2px solid #efefef;
+  -webkit-border-radius: 32px;
+  -moz-border-radius: 32px;
+  -ms-border-radius: 32px;
+  -o-border-radius: 32px;
+  border-radius: 32px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  svg {
+    width: 32px;
+    height: 32px;
+
+    :global(.mobile) & {
+      width: 18px;
+      height: 18px;
+    }
+
+    path {
+      // fill: #3695e5;
+    }
+  }
+
+  &:not(:disabled):hover,
+  &:not(:disabled):focus {
+    // background-color: #ddefff;
+    // border-color: #ddefff;
+  }
+  &:not(:disabled):active {
+    // background-color: #ddefff;
+    // border-color: #ddefff;
+  }
+
+  &:disabled {
+    background-color: $disabled-color;
+    border-color: $disabled-color;
+    cursor: default;
+  }
+
+  :global(.mobile) & {
+    min-height: 48px;
+    padding: 6px 12px;
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+
+.btn-upgrade {
+  padding: 6px 12px;
+  height: auto;
+  min-height: 48px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+  white-space: nowrap;
+  color: #fff9e9;
+  background: linear-gradient(339.75deg, #fd9f24 37.77%, #ffca19 88.89%);
+
+  border: unset;
+  border-radius: 32px;
+  box-shadow: 0px 3px 2px 0px #fd9824a1 inset;
+  box-shadow: 0px -2px 0px 0px #ffdc3f inset;
+  box-shadow: 0px 2px 4px 0px #ffffff26;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  svg {
+    width: 32px;
+    height: 32px;
+
+    :global(.mobile) & {
+      width: 18px;
+      height: 18px;
+    }
+
+    path {
+      fill: #3695e5;
+    }
+  }
+
+  &:not(:disabled):hover,
+  &:not(:disabled):focus {
+    background-color: #ddefff;
+    // border-color: #ddefff;
+  }
+  &:not(:disabled):active {
+    background-color: #ddefff;
+    // border-color: #ddefff;
+  }
+
+  &:disabled {
+    background-color: $disabled-color;
+    // border-color: $disabled-color;
+    cursor: default;
+  }
+
+  :global(.mobile) & {
+    min-height: 48px;
+    padding: 6px 12px;
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+
+.btn-success-outline {
+  padding: 12px 32px;
+  height: auto;
+  min-height: 64px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  white-space: nowrap;
+  color: #26a347;
+  background-color: transparent;
+  border: 2px solid #26a347;
+  -webkit-border-radius: 32px;
+  -moz-border-radius: 32px;
+  -ms-border-radius: 32px;
+  -o-border-radius: 32px;
+  border-radius: 32px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  svg {
+    width: 32px;
+    height: 32px;
+
+    :global(.mobile) & {
+      width: 24px;
+      height: 24px;
+    }
+
+    path {
+      fill: #fff;
+    }
+  }
+
+  &:not(:disabled):hover,
+  &:not(:disabled):focus {
+    color: #fff;
+    background-color: #26a347;
+    border-color: #26a347;
+  }
+  &:not(:disabled):active {
+    color: #fff;
+    background-color: #26a347;
+    border-color: #26a347;
+  }
+
+  &:disabled {
+    color: $disabled-color;
+    background-color: $disabled-color;
+    border-color: $disabled-color;
+    cursor: default;
+  }
+
+  :global(.mobile) & {
+    min-height: 48px;
+    padding: 6px 12px;
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+
+.btn-menu-header {
+  padding: 12px 24px;
+  height: auto;
+  min-height: 56px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  color: #3695e5;
+  // background-color: #bfbfbf;
+  // border: 1px solid #bfbfbf;
+  background-color: #fff;
+  border: 1px solid #fff;
+  -webkit-border-radius: 90px;
+  -moz-border-radius: 90px;
+  -ms-border-radius: 90px;
+  -o-border-radius: 90px;
+  border-radius: 90px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  :global(.mobile) & {
+    padding: 8px 16px;
+    min-height: 40px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  > .layout {
+    @apply flex items-center gap-3;
+
+    :global(.mobile) & {
+      @apply gap-2;
+    }
+  }
+
+  .icon {
+    font-size: 32px;
+
+    :global(.mobile) & {
+      font-size: 16px;
+    }
+  }
+}

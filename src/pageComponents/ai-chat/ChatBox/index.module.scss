@@ -1,0 +1,10 @@
+.chatBox {
+  @apply h-full overflow-hidden;
+
+  background-color: #fff;
+  border-radius: 36px;
+}
+
+.chatBoxLayout {
+  @apply h-full flex flex-col overflow-hidden;
+}

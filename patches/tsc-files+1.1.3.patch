@@ -1,0 +1,19 @@
+diff --git a/node_modules/tsc-files/lib/index.js b/node_modules/tsc-files/lib/index.js
+index f606859..a5b3d8d 100644
+--- a/node_modules/tsc-files/lib/index.js
++++ b/node_modules/tsc-files/lib/index.js
+@@ -53,4 +53,14 @@ const { status } = spawnSync(
+ // Delete temp config file
+ fs.unlinkSync(tmpTsconfigPath)
+
++// Delete temp tsbuildinfo file if it exists
++const JSON_EXT = 'json';
++const TS_BUILD_INFO_EXT = 'tsbuildinfo';
++
++const tmpTsBuildInfoPath = tmpTsconfigPath.replace(JSON_EXT, TS_BUILD_INFO_EXT);
++
++if (fs.existsSync(tmpTsBuildInfoPath)) {
++  fs.unlinkSync(tmpTsBuildInfoPath)
++}
++
+ process.exit(status)

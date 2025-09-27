@@ -1,0 +1,46 @@
+@use '/src/styles/theme/color.module' as *;
+
+.tableContainer {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  flex-direction: column;
+  border-radius: 12px;
+  background: $table-bg;
+  box-shadow: 0 2px 5px 0 $shadow-card;
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    justify-content: space-between;
+    padding: 20px;
+    gap: 5px;
+
+    .toolbarLeft {
+      min-width: 0;
+      flex: 1;
+    }
+    .toolbarRight {
+      display: flex;
+      gap: 5px;
+    }
+  }
+}
+
+.innerTableWrapper {
+  flex: 1;
+  overflow-x: auto;
+  p {
+    margin: 0;
+  }
+  :global(.MuiButtonBase-root) {
+    padding: 12px;
+  }
+  :global(.MuiTableCell-head .MuiButtonBase-root.MuiTableSortLabel-root) {
+    padding: 12px 12px 12px 0;
+  }
+  // hide labelDisplayedRows in between paging controls
+  :global(.MuiTypography-root.MuiTypography-caption) {
+    display: none;
+  }
+}

@@ -1,0 +1,195 @@
+.root {
+  @apply flex flex-col gap-8 p-10;
+
+  :global(.mobile) & {
+    @apply px-6 py-5 gap-6;
+  }
+  :global(.tablet) & {
+    @apply px-4 py-10;
+  }
+}
+
+.questioningHeading {
+  @apply flex items-center gap-6 px-16 pt-5;
+
+  :global(.mobile) & {
+    @apply gap-3 px-6;
+  }
+
+  > .heading {
+    @apply flex-none;
+  }
+  > .main {
+    @apply flex-auto;
+  }
+  > .trailing {
+    @apply font-normal text-[20px] leading-[28px] text-[#595959];
+
+    :global(.mobile) & {
+      @apply text-[14px] leading-[22px];
+    }
+  }
+}
+
+.questioningTrailing {
+  @apply flex justify-center p-10 pt-0;
+
+  button {
+    @apply min-w-[218px];
+  }
+}
+
+.headingAction {
+  @apply flex justify-center items-center p-1 text-[24px] cursor-pointer;
+
+  :global(.mobile) & {
+    @apply p-1 text-[16px];
+  }
+
+  .icon {
+    @apply text-[#707070];
+  }
+}
+
+.progress {
+  :global(.ant-progress) {
+    @apply inline-block;
+  }
+  :global(.ant-progress),
+  :global(.ant-progress .ant-progress-inner),
+  :global(.ant-progress .ant-progress-bg) {
+    height: 12px !important;
+
+    :global(.mobile) & {
+      height: 12px !important;
+    }
+  }
+  :global(.ant-progress .ant-progress-bg) {
+    background: linear-gradient(
+      90deg,
+      #1296db 1.31%,
+      #81e8ff 442.89%,
+      #58d2ad 711.9%
+    );
+  }
+}
+
+.question {
+  @apply flex justify-center items-center;
+}
+.questionMascot {
+  @apply w-[170px] h-[220px];
+
+  :global(.mobile) & {
+    @apply w-[100px] h-[120px];
+  }
+
+  img {
+    @apply w-full h-full object-contain;
+  }
+}
+.questionBubble {
+  @apply w-[280px] h-[140px] relative;
+
+  :global(.mobile) & {
+    @apply w-[200px] h-[108px];
+  }
+}
+.questionBubbleBg {
+  @apply absolute top-0 left-0 w-full h-full;
+
+  img {
+    @apply w-full h-full object-contain;
+  }
+}
+.questionBubbleText {
+  @apply absolute top-0 left-0 w-full h-full flex justify-center items-center pl-12 py-2 pr-6
+        font-semibold text-[20px] leading-[28px] text-[#262626];
+
+  :global(.mobile) & {
+    @apply text-[16px] leading-[24px] pl-8 pr-4 py-3;
+  }
+}
+
+.options {
+  @apply flex flex-wrap justify-center -mx-[9px];
+
+  :global(.mobile) & {
+    @apply -mx-[5px];
+  }
+  :global(.tablet) & {
+    @apply -mx-[5px];
+  }
+}
+.option {
+  @apply mb-[10px] px-[9px] flex flex-col w-[208px] relative;
+
+  :global(.mobile) & {
+    @apply w-1/2 px-[5px];
+  }
+  :global(.tablet) & {
+    @apply px-[5px] w-[188px];
+  }
+}
+.optionContainer {
+  @apply flex-auto flex flex-col gap-1 items-center relative
+        rounded-[12px] px-5 py-4 bg-white;
+  border: 2px solid transparent;
+  box-shadow: 0px 2px 0px 0px #0000000d;
+  transition: all 0.2s ease-out;
+
+  :global(.mobile) & {
+    @apply gap-1 px-2 py-3;
+  }
+
+  &:not(.selected) {
+    @apply cursor-pointer;
+
+    &:hover {
+      box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.15);
+      transform: translateY(-2px);
+    }
+  }
+
+  .selected & {
+    // box-shadow: 0px 4px 16px 0px rgba(18, 150, 219, 0.25);
+    // border-color: rgba(18, 150, 219, 0.5);
+    // transform: translateY(-1px);
+  }
+}
+.optionImage {
+  @apply w-full flex-auto;
+
+  :global(.mobile) & {
+    @apply w-full h-auto px-5;
+  }
+
+  img {
+    @apply w-full h-full object-contain;
+  }
+}
+.optionTitle {
+  @apply text-center font-semibold text-[16px] leading-[22px] text-[#262626] mt-auto flex-none;
+
+  :global(.mobile) & {
+    @apply text-[14px] leading-[22px];
+  }
+}
+.optionDesc {
+  @apply text-center font-medium text-[15px] leading-[18px] text-[#444] italic;
+
+  :global(.mobile) & {
+    @apply text-[13px] leading-[16px];
+  }
+}
+
+.optionCheckedIcon {
+  @apply absolute -top-[6px] -right-[6px] w-[32px] h-[32px]
+        flex justify-center items-center
+        rounded-[8px] bg-[#3695E5] text-white text-[16px] select-none;
+  box-shadow: 0px 0px 2.53px 0px #00000026;
+
+  :global(.mobile) & {
+    @apply w-[24px] h-[24px] text-[14px];
+  }
+}

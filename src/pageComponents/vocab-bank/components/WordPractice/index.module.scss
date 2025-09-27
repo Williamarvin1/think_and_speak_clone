@@ -1,0 +1,362 @@
+.container {
+  @apply px-10 h-full flex flex-col overflow-hidden;
+
+  :global(.mobile) & {
+    @apply px-4;
+  }
+
+  > .layout {
+    @apply flex-auto flex flex-col gap-4 overflow-hidden;
+
+    :global(.mobile) & {
+      @apply pb-4;
+    }
+
+    > .main {
+      @apply flex-auto flex items-center overflow-hidden;
+    }
+  }
+}
+
+.mainLayout {
+  @apply max-h-full w-[1148px] my-0 mx-auto py-2 pr-1
+        flex gap-1 overflow-hidden;
+
+  :global(.tablet) & {
+    @apply w-full;
+  }
+  :global(.mobile) & {
+    @apply w-full flex-col p-0 gap-0
+          bg-white rounded-2xl;
+    box-shadow:
+      4px 6px 0px 0px #9dd3cfb2,
+      0px -12px 0px 0px #0000000d inset;
+  }
+
+  .panel {
+    @apply pt-6 pb-7 px-6
+    bg-white rounded-2xl;
+    box-shadow:
+      4px 6px 0px 0px #9dd3cfb2,
+      0px -12px 0px 0px #0000000d inset;
+
+    :global(.mobile) & {
+      @apply p-0 bg-transparent rounded-none shadow-none;
+    }
+  }
+
+  > .starting {
+    @apply flex-none w-[478px] flex;
+
+    :global(.tablet) & {
+      @apply w-2/5;
+    }
+    :global(.mobile) & {
+      @apply w-full;
+    }
+
+    > .panel {
+      @apply flex-auto overflow-hidden flex rounded-l-[40px];
+
+      :global(.mobile) & {
+        @apply flex-col overflow-hidden rounded-none
+              px-4 pt-4 pb-3;
+      }
+    }
+  }
+  > .trailing {
+    @apply flex-auto overflow-hidden flex;
+
+    > .panel {
+      @apply flex-auto flex flex-col gap-4 rounded-r-[40px];
+
+      :global(.mobile) & {
+        @apply rounded-none
+              px-4 pt-4 pb-5 gap-2;
+      }
+
+      > .main {
+        @apply flex-auto overflow-hidden;
+
+        .descriptionCard {
+          @apply max-h-full overflow-y-auto overflow-x-hidden;
+        }
+      }
+    }
+  }
+}
+
+.alert {
+  @apply w-full px-5 py-8
+        text-center font-semibold text-[20px] leading-[32px]
+        text-[#444] bg-[#D0F9F7] border-[2px] border-[#FFFFFFA6] rounded-2xl;
+
+  // font-semibold text-[#444] bg-[#CDFFDF40] border-[#26A347A6] rounded-3xl
+
+  :global(.mobile) & {
+    @apply p-4 text-[14px] leading-[22px];
+  }
+}
+
+.infoCardLayout {
+  @apply flex-auto flex flex-col gap-2;
+
+  :global(.mobile) & {
+    @apply flex-row gap-4;
+  }
+
+  > .main {
+    @apply flex-auto flex overflow-hidden justify-center;
+
+    :global(.mobile) & {
+      @apply flex-none;
+    }
+  }
+}
+
+.titleLayout {
+  @apply flex-auto flex flex-col gap-2;
+
+  // :global(.mobile) & {
+  //   @apply: ;
+  // }
+}
+.titleMainLayout {
+  @apply flex-none flex flex-wrap items-center gap-4 mt-2
+        whitespace-normal;
+  word-break: break-word;
+
+  :global(.mobile) & {
+    @apply gap-1 m-0;
+  }
+
+  // & > *:first-child {
+  //   @apply ml-11;
+
+  //   :global(.mobile) & {
+  //     @apply ml-8;
+  //   }
+  // }
+}
+.titleExtraLayout {
+  @apply flex-none flex gap-2 items-center
+        font-medium text-[20px] leading-[28px]
+        whitespace-normal;
+  word-break: break-word;
+
+  :global(.mobile) & {
+    @apply text-[12px] leading-[20px];
+  }
+
+  > * {
+    @apply flex-none;
+  }
+}
+
+.title {
+  @apply font-bold text-[36px] leading-none text-[#222];
+
+  :global(.mobile) & {
+    @apply text-[20px] leading-[28px];
+  }
+}
+.title-2 {
+  @apply font-bold text-[28px] leading-none text-[#262626];
+
+  :global(.mobile) & {
+    @apply text-[16px] leading-[24px];
+  }
+}
+
+.extraInfo {
+  @apply flex-auto flex items-center gap-3 px-3 py-2 bg-[#F0F0F054] rounded-3xl;
+
+  :global(.mobile) & {
+    @apply gap-1 px-2 py-0;
+  }
+}
+
+.guessingPicture {
+  @apply flex-none h-full max-w-full;
+
+  :global(.mobile) & {
+    @apply flex-none w-[88px] h-[88px];
+  }
+
+  img {
+    @apply bg-[#fafafa] rounded-3xl object-cover;
+    @apply max-w-full w-auto h-full !important;
+    box-shadow: 4px 6px 12px 0px #d9d9d9;
+
+    :global(.mobile) & {
+      @apply rounded-lg;
+    }
+  }
+}
+.guessingPictureLoading {
+  @apply relative w-full bg-[#dfdfdf] rounded-3xl;
+
+  :global(.mobile) & {
+    @apply w-[88px] rounded-lg;
+  }
+}
+
+.text-highlight {
+  @apply text-[#26A347];
+}
+
+.playTrigger {
+  // @apply absolute top-1/2 left-full ml-2 w-[32px] h-[32px] cursor-pointer;
+  // transform: translateY(-50%);
+
+  @apply w-[32px] h-[32px];
+
+  :global(.mobile) & {
+    @apply w-[20px] h-[20px];
+  }
+
+  &:not(.disabled) {
+    @apply cursor-pointer;
+  }
+  &:not(.disabled):hover,
+  &.playing {
+    .icon {
+      @apply *:*:fill-[#26A347];
+    }
+  }
+
+  .icon {
+    @apply w-full h-full *:*:fill-[#c7c7cc];
+    transition: all 0.2s ease-in-out;
+  }
+}
+
+.descriptionCard {
+  @apply px-6 py-6 bg-[#fafafa] rounded-3xl;
+  box-shadow: 4px 6px 12px 0px #f0f0f0;
+
+  :global(.mobile) & {
+    @apply p-0 bg-transparent rounded-none shadow-none;
+  }
+}
+
+.descriptionDetail {
+  @apply m-0 pl-4 pr-2;
+
+  li::marker {
+    @apply text-[#666];
+  }
+
+  .item {
+    @apply font-normal text-[18px] leading-[22px] text-[#262626];
+    word-break: break-word;
+
+    &:not(:last-child) {
+      @apply mb-4;
+
+      :global(.mobile) & {
+        @apply mb-1;
+      }
+    }
+
+    :global(.mobile) & {
+      @apply text-[14px];
+    }
+
+    .content {
+      @apply flex flex-col gap-1;
+
+      &:not(:last-child) {
+        @apply mb-2;
+
+        :global(.mobile) & {
+          @apply mb-1;
+        }
+      }
+
+      > *:not(:last-child) {
+        @apply mb-1;
+
+        :global(.mobile) & {
+          @apply mb-0;
+        }
+      }
+    }
+    .label {
+      @apply mb-2 text-[16px] text-[#666];
+
+      transition: all 0.2s ease-in-out;
+
+      :global(.mobile) & {
+        @apply mb-1 text-[14px];
+      }
+    }
+    .value {
+      @apply flex items-center gap-1 rounded-xl font-medium;
+      transition: all 0.2s ease-in-out;
+
+      &:hover {
+        @apply px-2 py-1 mx-[-8px] bg-[#ddd];
+      }
+
+      .playTrigger {
+        @apply flex-none;
+        // @apply absolute top-1/2 left-full ml-2;
+        // transform: translateY(-50%);
+      }
+      &:not(:hover) .hoverToShow {
+        @apply hidden;
+      }
+    }
+    .info {
+      @apply text-[16px] text-[#666];
+
+      :global(.mobile) & {
+        @apply text-[14px];
+      }
+    }
+  }
+}
+
+.guidingArea {
+  @apply flex-none min-h-[64px] flex flex-col items-center gap-3;
+
+  :global(.mobile) & {
+    // @apply gap-2;
+  }
+}
+.operationGuiding {
+  @apply px-4 py-2 min-w-[88px]
+        text-center font-normal text-[14px] leading-[22px]
+        text-[#444] rounded-3xl;
+
+  background: linear-gradient(90deg, #dbffe5 0%, #ebf4fc 100%);
+
+  :global(.mobile) & {
+    @apply px-2 py-0;
+  }
+}
+
+.actionButton {
+  @apply py-[6px] px-[14px]
+        font-medium text-[16px] leading-[24px] text-center
+        text-[#666] bg-transparent rounded-3xl;
+  border: 2px solid #f4f4f4;
+  transition: all 0.2s ease-in-out;
+
+  &:not(:disabled) {
+    @apply cursor-pointer;
+  }
+  &:focus,
+  &:hover {
+    @apply bg-[#f4f4f4];
+  }
+  &:active {
+    @apply bg-[#f4f4f4];
+  }
+
+  :global(.mobile) & {
+    @apply py-[3px]
+          text-[14px] leading-[22px];
+  }
+}

@@ -1,0 +1,58 @@
+.roomCard {
+  @apply cursor-pointer;
+  @apply transition-all duration-200;
+  @apply hover:shadow-lg;
+  @apply border-2 border-gray-200;
+  @apply hover:border-blue-400;
+  @apply bg-white;
+  @apply rounded-lg;
+  @apply min-h-[120px];
+  @apply w-[280px];
+
+  :global(.mobile) & {
+    @apply min-h-0;
+  }
+
+  &:hover {
+    @apply transform scale-105;
+  }
+
+  // Reduce card padding
+  :global(.ant-card-body) {
+    @apply p-2;
+  }
+
+  :global(.ant-card-head) {
+    @apply p-2;
+    @apply min-h-0;
+  }
+}
+
+.roomContent {
+  @apply w-full;
+  @apply text-center;
+}
+
+.roomHeader {
+  @apply flex justify-between items-start;
+}
+
+.roomName {
+  @apply text-lg font-semibold;
+  @apply text-gray-800;
+  @apply text-center;
+  @apply line-clamp-2;
+}
+
+.roomDate {
+  @apply text-xs;
+  @apply text-gray-500;
+  @apply font-medium;
+}
+
+.roomAttendants {
+  @apply text-xs;
+  @apply text-gray-500;
+  @apply font-medium;
+  @apply flex items-center;
+}

@@ -1,0 +1,150 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.welcomeDialog {
+  width: 791px !important;
+
+  & :global(.ant-modal-content) {
+    padding: 80px;
+    border-radius: 16px;
+  }
+
+  &:global(.mobile) {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    position: absolute;
+    top: auto !important;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    & :global(.ant-modal-content) {
+      padding: 40px 20px;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+  }
+
+  &:global(.tablet) {
+    width: 720px !important;
+
+    & :global(.ant-modal-content) {
+      padding: 40px;
+    }
+  }
+}
+
+.welcomeDialogBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+
+  :global(.mobile) & {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+.coverBackgroundWrapper {
+  position: relative;
+  width: 360px;
+  height: 360px;
+  text-align: center;
+
+  > img {
+    width: 100%;
+    height: 100%;
+  }
+
+  :global(.mobile) & {
+    width: 280px;
+    height: 280px;
+  }
+  :global(.tablet) & {
+    width: 320px;
+    height: 320px;
+  }
+}
+
+.coverImageWrapper {
+  position: absolute;
+  top: 0;
+  // left: -16px;
+  left: 50%;
+  width: 280px;
+  height: 360px;
+  transform: translateX(-50%);
+
+  > img {
+    width: 100%;
+    height: 100%;
+  }
+
+  :global(.mobile) & {
+    // top: 8px;
+    // left: -8px;
+    width: 200px;
+    height: 280px;
+  }
+  :global(.tablet) & {
+    // top: 8px;
+    // left: -8px;
+    width: 240px;
+    height: 320px;
+  }
+}
+
+.welcomeContentMain {
+  margin-top: 40px;
+
+  :global(.mobile) & {
+    margin-top: 20px;
+  }
+}
+
+.welcomeDialogTitle {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  text-align: center;
+
+  :global(.mobile) & {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+
+.gamePointContainer {
+  padding: 16px 24px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  color: $color-secondary-500;
+  background-color: $color-secondary-50;
+  border-radius: 12px;
+
+  :global(.mobile) & {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+  }
+}
+
+.welcomeContentFooter {
+  margin-top: 64px;
+
+  :global(.mobile) & {
+    margin-top: 16px;
+  }
+  :global(.tablet) & {
+    margin-top: 32px;
+  }
+}
+
+.startLessonButton {
+  min-width: 210px;
+}

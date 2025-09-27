@@ -1,0 +1,81 @@
+@import '/src/styles/theme/theme.module.scss';
+@import '/src/styles/theme/color.module.scss';
+
+.container {
+  display: flex;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  height: -webkit-fill-available;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: -webkit-fill-available;
+  max-height: 100dvh;
+  flex-direction: column;
+}
+
+.content {
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+
+  .pageContent {
+    display: flex;
+    overflow: auto;
+    flex: 1;
+    flex-direction: column;
+    background-color: $page-bg;
+    .pageContentChildren {
+      flex-grow: 1;
+    }
+
+    .rightClaim {
+      margin-top: 10px;
+      margin-bottom: 10px;
+      color: $right-claim;
+      font-size: 16px;
+      text-align: center;
+    }
+  }
+}
+
+.dark_content {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: row;
+  background-color: $page-bg;
+  overflow-y: auto;
+
+  .pageContent {
+    display: flex;
+    overflow: auto;
+    flex: 1;
+    flex-direction: column;
+    overflow-y: auto;
+
+    .pageContentChildren {
+      flex-grow: 1;
+      overflow-y: auto;
+    }
+  }
+
+  .fullPageContent {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    .pageContentChildren {
+      flex: 1;
+    }
+  }
+
+  .rightClaim {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    color: $right-claim;
+    font-size: 14px;
+    text-align: center;
+  }
+}

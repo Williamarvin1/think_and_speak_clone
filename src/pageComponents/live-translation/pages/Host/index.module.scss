@@ -1,0 +1,333 @@
+.page {
+  @apply relative w-full h-full overflow-hidden;
+}
+
+.pageBg {
+  @apply absolute top-0 left-0 w-full h-full overflow-hidden;
+
+  img {
+    @apply w-full h-full object-fill;
+  }
+}
+
+.pageContainer {
+  @apply absolute top-0 left-0 w-full h-full overflow-hidden;
+
+  > .layout {
+    @apply h-full flex flex-col;
+
+    > * {
+      @apply flex-none;
+    }
+
+    > .main {
+      @apply flex-auto overflow-hidden;
+    }
+  }
+}
+
+// Header styles - Flat UI
+.header {
+  @apply px-6 pt-4 relative;
+  border: none; // borderless as requested
+  box-shadow: none;
+  background: transparent;
+}
+
+.headerContent {
+  @apply flex items-center justify-center;
+  @apply relative;
+  @apply w-full;
+}
+
+.headerLeft {
+  @apply flex items-center gap-3;
+}
+
+.headerLeftActions {
+  @apply flex items-center gap-2;
+  @apply absolute;
+  @apply left-0;
+  @apply top-[6px];
+
+  :global(.mobile) & {
+    @apply top-[2px];
+  }
+}
+
+.headerRightActions {
+  @apply flex items-center gap-2;
+  @apply absolute;
+  @apply right-0;
+  @apply top-[6px];
+
+  :global(.mobile) & {
+    @apply top-[2px];
+  }
+}
+
+.titleContainer {
+  @apply flex items-center justify-center;
+  @apply w-full;
+}
+
+.exitButton {
+  @apply text-gray-500 hover:text-gray-700;
+  @apply h-8 px-3 flex items-center justify-center;
+  border: none;
+  box-shadow: none;
+
+  &:hover {
+    @apply bg-gray-100;
+  }
+}
+
+.clearMessagesButton {
+  @apply text-blue-500 hover:text-blue-700;
+  @apply h-8 px-3 flex items-center justify-center;
+  border: none;
+  box-shadow: none;
+
+  &:hover {
+    @apply bg-blue-50;
+  }
+}
+
+.endRoomButton {
+  @apply text-red-500 hover:text-red-700;
+  @apply h-8 px-3 flex items-center justify-center;
+  border: none;
+  box-shadow: none;
+
+  &:hover {
+    @apply bg-red-50;
+  }
+}
+
+.headerIcon {
+  @apply text-xl text-gray-700;
+}
+
+.title {
+  @apply text-xl font-medium text-gray-800;
+  @apply bg-white px-6 py-2 rounded-full;
+  @apply shadow-sm border border-gray-200;
+  @apply relative flex items-center justify-center;
+  min-width: 200px;
+
+  :global(.mobile) & {
+    @apply text-sm;
+    @apply px-4;
+  }
+}
+
+.greenDot {
+  @apply w-2 h-2 bg-green-400 rounded-full;
+  box-shadow: 0 0 4px rgba(34, 197, 94, 0.6);
+  margin-left: 8px;
+}
+
+.connectionDot {
+  @apply w-2 h-2 rounded-full;
+  margin-left: 8px;
+}
+
+.connectedDot {
+  @apply bg-green-400;
+  box-shadow: 0 0 4px rgba(34, 197, 94, 0.6);
+}
+
+.connectingDot {
+  @apply bg-blue-400;
+  box-shadow: 0 0 4px rgba(59, 130, 246, 0.6);
+  animation: pulse 1.5s infinite;
+}
+
+.disconnectedDot {
+  @apply bg-red-400;
+  box-shadow: 0 0 4px rgba(239, 68, 68, 0.6);
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.connectionTooltip {
+  @apply text-white text-sm;
+  @apply font-medium;
+}
+
+// Main content styles - Flat UI
+.main {
+  @apply border-2 border-gray-200 bg-white; // bordered as requested
+  @apply flex items-center justify-center;
+  @apply mx-4 my-4 rounded-lg;
+  @apply relative;
+  box-shadow: none;
+}
+
+.inactiveContent {
+  @apply flex flex-col items-center justify-center h-full;
+}
+
+.roomSelection {
+  @apply flex flex-col items-center justify-center h-full;
+  @apply gap-8;
+  @apply w-full max-w-4xl;
+}
+
+.roomGrid {
+  @apply flex flex-wrap justify-center gap-4;
+  @apply w-full;
+  @apply max-w-3xl;
+}
+
+.startButton {
+  @apply text-lg font-medium;
+  height: 48px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: none;
+
+  :global(.mobile) & {
+    @apply text-sm;
+  }
+}
+
+.activeContent {
+  @apply w-full h-full flex flex-col;
+}
+
+// Footer styles - Flat UI
+.footer {
+  @apply px-6 pb-4; // borderless as requested
+  @apply flex justify-between items-center;
+  @apply relative;
+  background: transparent;
+  box-shadow: none;
+}
+
+.footerLeft {
+  @apply flex items-center;
+}
+
+.footerCenter {
+  @apply flex items-center justify-center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.footerRight {
+  @apply flex items-center;
+}
+
+.attendantsButton {
+  @apply text-gray-700 border-gray-300;
+  height: 36px;
+  border-radius: 6px;
+  box-shadow: none;
+  border: 1px solid #d1d5db;
+
+  &:hover {
+    @apply bg-gray-50 border-gray-400;
+  }
+}
+
+.connectionTag {
+  @apply rounded-full px-3 py-1;
+  @apply text-white font-medium;
+  @apply border-0 shadow-sm;
+
+  // Override Ant Design Tag default styles
+  &.ant-tag {
+    @apply rounded-full px-3 py-1;
+    @apply text-white;
+    @apply font-medium;
+    @apply border-0;
+    @apply shadow-sm;
+  }
+
+  // Green tag for connected state
+  &.ant-tag-green {
+    @apply bg-green-500;
+    &:hover {
+      @apply bg-green-600;
+    }
+  }
+
+  // Blue tag for connecting state
+  &.ant-tag-blue {
+    @apply bg-blue-500;
+    &:hover {
+      @apply bg-blue-600;
+    }
+  }
+
+  // Red tag for disconnected state
+  &.ant-tag-red {
+    @apply bg-red-500;
+    &:hover {
+      @apply bg-red-600;
+    }
+  }
+}
+
+.connectedIcon {
+  @apply text-white;
+}
+
+.connectingIcon {
+  @apply text-white;
+  animation: spin 1s linear infinite;
+}
+
+.disconnectedIcon {
+  @apply text-white;
+}
+
+.statusText {
+  @apply text-sm text-white;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.footerRight {
+  @apply flex items-center;
+}
+
+.liveTranslationText {
+  @apply text-sm text-gray-700;
+}
+
+.liveTranslationSwitch {
+  @apply ml-3;
+}
+
+.reconnectTooltip {
+  @apply text-white text-sm;
+  @apply font-medium;
+}
+
+.endRoomTooltip {
+  @apply text-white text-sm;
+  @apply font-medium;
+}
+
+.clearMessagesTooltip {
+  @apply text-white text-sm;
+  @apply font-medium;
+}

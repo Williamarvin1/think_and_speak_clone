@@ -1,0 +1,61 @@
+.lessonNavMenu {
+  @apply flex items-center;
+
+  > * {
+    @apply flex-none;
+  }
+  > .lessonNavMenuMain {
+    @apply flex-auto;
+  }
+}
+.lessonNavMenuHeading {
+}
+.lessonNavMenuMain {
+  @apply flex items-center gap-2 px-2 overflow-x-hidden overflow-y-hidden;
+}
+.lessonNavMenuTrailing {
+}
+.lessonNavMenuAction {
+  @apply flex items-center justify-center w-[40px] h-[40px]
+        text-[24px] text-[#78B8EE] rounded-full cursor-pointer;
+  transition: all 0.2s ease-out;
+
+  &:hover {
+    @apply bg-[#dfdfdf];
+  }
+
+  :global(.mobile) & {
+    @apply w-[24px] h-[24px]
+          text-[16px];
+  }
+
+  &:disabled,
+  &.disabled {
+    @apply cursor-not-allowed opacity-60;
+    color: #ccc;
+    pointer-events: none;
+
+    &:hover {
+      background: transparent;
+    }
+  }
+}
+.lessonNavMenuItem {
+  @apply px-2 py-1
+        font-medium text-[16px] leading-[24px] whitespace-nowrap
+        text-[#444] rounded-full cursor-pointer;
+  transition: all 0.2s ease-out;
+
+  &:not(.active):not(.disabled):hover {
+    @apply bg-[#dfdfdf];
+  }
+
+  &.active {
+    @apply bg-[#E8F7FF];
+  }
+
+  &.disabled {
+    @apply cursor-default text-[#999] opacity-60;
+    // pointer-events: none;
+  }
+}

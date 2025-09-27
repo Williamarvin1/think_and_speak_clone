@@ -1,0 +1,48 @@
+.listContainer {
+  @apply h-full overflow-hidden
+      bg-white rounded-2xl;
+
+  > .layout {
+    @apply flex flex-col h-full overflow-hidden;
+
+    > .heading {
+      @apply flex-none px-4 pt-4 pb-2
+            font-medium text-[16px] leading-[24px]
+            text-[#666] border-0 border-b-[1px] border-solid border-[#f0f0f0];
+    }
+    > .main {
+      @apply flex-auto overflow-hidden;
+    }
+  }
+}
+
+.list {
+  @apply flex flex-col h-full overflow-auto
+        font-medium text-[14px] leading-[22px]
+        text-[#444];
+}
+.listItem {
+  @apply px-4 cursor-pointer;
+
+  &.active {
+    @apply bg-[#EDFFF6];
+
+    .primary {
+      @apply text-[#26A347];
+    }
+  }
+}
+
+.listItemContent {
+  @apply py-2
+          border-0 border-b-[1px] border-solid border-[#f0f0f0];
+
+  .primary {
+    @apply text-[16px] leading-[24px]
+          text-[#000];
+  }
+  .secondary {
+    @apply font-normal
+            text-[#999];
+  }
+}

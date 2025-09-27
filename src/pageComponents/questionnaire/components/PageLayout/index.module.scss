@@ -1,0 +1,16 @@
+.pageLayout {
+  @apply relative w-full h-full overflow-hidden
+        flex flex-col;
+}
+
+.pageHeading {
+  @apply absolute top-0 left-0 w-full;
+}
+
+.pageMain {
+  @apply flex-auto pt-[24px] pb-[24px] overflow-auto;
+}
+
+.pageTrailing {
+  @apply absolute bottom-0 left-0 w-full;
+}

@@ -1,0 +1,93 @@
+{
+  "formValidation": {
+    "required": "Required",
+    "numberRequired": "Must be a number",
+    "atLeastOne": "At least one",
+    "email": "Invalid email format",
+    "duplicated": "Cannot duplicate"
+  },
+  "language": {
+    "language": "Language",
+    "en": "English",
+    "zh": "中文"
+  },
+  "account": {
+    "account": "Account",
+    "logout": "Logout"
+  },
+  "settings": {
+    "settings": "Settings",
+    "weatherMetricSettings": "Weather Metric Settings",
+    "role": "Role",
+    "sensorAlert": "Sensor Alert"
+  },
+  "nav": {
+    "login": "Login",
+    "user": "User",
+    "main": "Main",
+    "lesson": "Lesson",
+    "course": "Course",
+    "courseEnrollment": "Course Enrollment"
+  },
+  "renderer": {
+    "detail": "Detail",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "btn": {
+    "add": "Add",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "prev": "Previous",
+    "next": "Next",
+    "back": "Back",
+    "file": "Choose file"
+  },
+  "select": {
+    "noOption": "No Option"
+  },
+  "success": {
+    "submitSuccess": "Submit Success",
+    "createSuccess": "Create Success",
+    "updateSuccess": "Update Success",
+    "deleteSuccess": "Delete Success",
+    "importSuccess": "Import Success"
+  },
+  "table": {
+    "emptyDataSourceMessage": "No records",
+    "firstTooltip": "First page",
+    "firstAriaLabel": "First page",
+    "previousTooltip": "Previous Page",
+    "previousAriaLabel": "Previous Page",
+    "nextTooltip": "Next Page",
+    "nextAriaLabel": "Next Page",
+    "labelDisplayedRows": "of",
+    "labelRowsPerPage": "Rows Per Page",
+    "lastTooltip": "Last Page",
+    "lastAriaLabel": "Last Page",
+    "labelRows": "Rows"
+  },
+  "entityBase": {
+    "Id": "ID",
+    "CreatedBy": "Created By",
+    "CreatedDate": "Create Date",
+    "IsActive": "Active",
+    "LastModifiedBy": "Last Modified By",
+    "LastModifiedDate": "Last Modified Date"
+  },
+  "apiError": {
+    "cannot-connect": "Cannot connect to the server",
+    "timeout": "Request Timeout",
+    "server": "Server error. Please report your case to the system admin",
+    "unauthorized": "Unauthorized user, please login again",
+    "unknown": "Unknown error. Please report your case to the system admin"
+  },
+  "noPermission": "This account do not have permission",
+  "failToValidateUser": "Fail to validate user from external user",
+  "noSuchUser": "No such user",
+  "title_{{pageName}}": "{{pageName}} - See Change Platform",
+  "rightClaim_{{version}}": "See Change Prototype (v{{version}})",
+  "failToUpdateAnImmortalAccount": "This account does not allow editing",
+  "noSound": "Audio has no sound"
+}

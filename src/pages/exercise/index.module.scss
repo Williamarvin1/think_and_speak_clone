@@ -1,0 +1,11 @@
+.chatViewport {
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  background-color: #fdfdfd;
+
+  &:global(.mobile),
+  &:global(.tablet) {
+    padding: 0;
+  }
+}

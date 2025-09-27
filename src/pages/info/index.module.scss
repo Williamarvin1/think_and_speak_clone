@@ -1,0 +1,187 @@
+@use '/src/styles/theme/theme.module.scss' as *;
+
+.page {
+  @apply h-full;
+
+  padding: 40px;
+
+  :global(.mobile) & {
+    padding: 24px 16px;
+  }
+}
+
+.pageTitle {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  color: $color-neutral-900;
+
+  :global(.mobile) & {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+
+.list {
+}
+
+.listItem {
+  position: relative;
+  // padding: 32px 40px;
+  height: 100%;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  color: #000;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease-out;
+  cursor: pointer;
+  overflow: hidden;
+
+  &:hover {
+    // transform: scale(1.05);
+  }
+
+  :global(.mobile) & {
+    // padding: 32px 24px 16px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+}
+
+.listItemLayout {
+  @apply h-full flex flex-col;
+
+  :global(.mobile) & {
+  }
+}
+
+.listItemBody {
+  .listItemCover {
+    min-height: 180px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    :global(.tablet) &,
+    :global(.mobile) & {
+      min-height: 160px;
+    }
+  }
+}
+
+.listItemFooter {
+  @apply flex-1 flex justify-center items-center;
+
+  padding: 24px;
+  text-align: center;
+
+  :global(.mobile) & {
+    padding: 18px;
+  }
+}
+
+.tour {
+  :global(.mobile) &:global(.ant-tour) {
+    width: 360px;
+  }
+
+  :global(.ant-tour-arrow) {
+    // width: 48px;
+    // height: 48px;
+  }
+  :global(.ant-tour-inner) {
+    background: linear-gradient(318deg, #d0f3ff 34.43%, #fffee5 74.65%);
+    border-radius: 32px;
+  }
+  :global(.ant-tour-inner .ant-tour-header) {
+    @apply w-full;
+
+    padding: 24px 32px 8px;
+    border-radius: 32px;
+  }
+  :global(.ant-tour-inner .ant-tour-footer) {
+    // @apply hidden;
+
+    @apply justify-center;
+  }
+  // :global(.ant-tour-inner .ant-tour-footer .ant-tour-indicators) {
+  //   @apply hidden;
+  // }
+  :global(.ant-tour-inner .ant-tour-footer .ant-tour-buttons) {
+    margin-inline-start: 0;
+  }
+  :global(
+      .ant-tour-inner .ant-tour-footer .ant-tour-buttons .ant-btn:last-child
+    ) {
+    margin-inline-start: 0;
+  }
+
+  :global(.ant-tour-prev-btn) {
+    @apply hidden;
+  }
+}
+
+.tourStepContainer {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: $color-neutral-800;
+
+  .layout {
+    @apply flex flex-col gap-4;
+  }
+
+  .titleWrapper {
+  }
+  .title {
+    @apply relative;
+
+    font-size: 32px;
+    line-height: 1;
+    font-weight: 700;
+    color: $color-neutral-900;
+
+    .decorator {
+      @apply absolute;
+
+      top: -4px;
+      left: -20px;
+
+      width: 178px;
+      height: 42px;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+    }
+  }
+
+  .content {
+    @apply flex flex-col gap-2;
+  }
+
+  .highlight {
+    // font-size: 24px;
+    font-weight: 600;
+    color: #1296db;
+  }
+  .highlight-lg {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1296db;
+  }
+}
+
+.layoutInfo {
+  @apply relative;
+}
